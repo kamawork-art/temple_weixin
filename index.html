@@ -49,7 +49,7 @@ header{background:var(--redbg);color:#fff}
 .top{position:relative}
 .tabs button{white-space:nowrap;flex:0 0 auto}
 .acct{margin-left:auto}
-html.bigtext header{zoom:.8}
+html.bigtext header{zoom:.8}html.bigtext header .wrap{max-width:1500px;padding-inline:20px}
 @media (max-width:900px){.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;min-height:0;padding-block:6px}.brand{font-size:17px;gap:8px}.brand svg{width:30px;height:30px}.brand small{display:none}.acct>button{min-height:40px;padding:0 12px;font-size:15px}.tabs button{min-height:44px;font-size:16px}.tabs button{padding:0 9px}.tabs{grid-column:1/-1;order:3;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.brand{min-width:0}}
 .acct{position:relative}
 .acct>button{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
@@ -58,7 +58,7 @@ html.bigtext header{zoom:.8}
 .menu button{width:100%;text-align:left;border:0;display:flex;justify-content:space-between}
 .menu .out{color:var(--red)}
 .note{background:var(--pane);border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
-.note summary{cursor:pointer;min-height:36px;display:flex;align-items:center}.note .wrap{padding-block:2px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.note summary{cursor:pointer;min-height:36px;display:flex;align-items:center}.note .wrap{padding-block:2px;display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
 </style>
 <header><div class="wrap top">
 <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M4 14 18 5l14 9" fill="none" stroke="#e2b54a" stroke-width="3"/><rect x="8" y="14" width="20" height="16" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="18" cy="22" r="3.5" fill="#e2b54a"/></svg><div>唯心聖教和美道場<small id="who-line">官方網站</small></div></div>
