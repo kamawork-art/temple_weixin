@@ -490,11 +490,11 @@ function vHome(){
  return `<section class="hero"><div><p style="color:var(--red);font-weight:700;margin:0 0 6px">禪機山唯心聖教分寺道場・彰化縣和美鎮</p><h1>${T.name}</h1>
  <p>唯心聖教在彰化和美的道場，辦理祈安消災法會、易經風水課程與心靈講座（內容依公開資料整理，正式介紹請道場提供）。法會、課程、活動都可以先在網站登記，再到道場或轉帳繳費。</p>
  <div class="row"><button class="pri" data-tab="dharma">法會登記</button><button data-tab="about">認識道場</button>${S.loggedIn?'':'<button data-act="login">用 LINE／Google 登入</button>'}</div></div>${lanternSvg()}</section>
+ <section class="sec split"><div><h2>最新消息</h2><ul class="news">${S.news.filter(n=>n.on).sort((a,b)=>a.date<b.date?1:-1).slice(0,6).map(n=>`<li><time>${n.date}</time>${esc(n.text)}</li>`).join('')||'<li class="meta">目前沒有消息。</li>'}</ul></div>
+ <div class="panel"><h2>年度法會（農曆）</h2>${S.fests.filter(f=>f.on).map(f=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(f.date)}</span><b>${esc(f.name)}</b></div>`).join('')||'<p class="meta">目前沒有法會。</p>'}</div></section>
  <section class="sec"><h2>服務</h2><div class="grid">
   ${kindsOn().map(k=>[k.id,k.title||k.name,k.home||'']).map(([k,t,d])=>`<div class="card"><h3>${esc(t)}</h3><p class="meta" style="flex:1">${esc(d)}</p><button data-tab="${k}">看${kn(k)}項目</button></div>`).join('')}
  </div></section>
- <section class="sec split"><div><h2>最新消息</h2><ul class="news">${S.news.filter(n=>n.on).sort((a,b)=>a.date<b.date?1:-1).slice(0,6).map(n=>`<li><time>${n.date}</time>${esc(n.text)}</li>`).join('')||'<li class="meta">目前沒有消息。</li>'}</ul></div>
- <div class="panel"><h2>年度法會（農曆）</h2>${S.fests.filter(f=>f.on).map(f=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(f.date)}</span><b>${esc(f.name)}</b></div>`).join('')||'<p class="meta">目前沒有法會。</p>'}</div></section>
  <section class="band"><div class="info">
   <div><b>開放時間</b>${tbd(S.info.hours)}<br><span class="meta">${esc(S.info.hoursNote)}</span></div>
   <div><b>地址</b>${esc(S.info.addr)}</div>
