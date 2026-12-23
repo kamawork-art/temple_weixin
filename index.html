@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>唯心聖教和美道場管理原型</title>
+<meta name="claude:search" content="唯心聖教和美道場官方網站與管理系統的可操作原型：前台有道場介紹、最新消息、法會登記、課程與活動報名、常見問題；後台有收款、記帳、列印、匯入、交班與關帳。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17110e);--ink:light-dark(#2a1a12,#f3e9df);--mute:light-dark(#6f5a4c,#bba796);--line:light-dark(#eadfd4,#3a2c24);--red:light-dark(#a3221b,#e0594f);--redbg:light-dark(#a3221b,#5e1510);--gold:light-dark(#b8860b,#e2b54a);--pane:light-dark(#fbf6f0,#211813);--ok:light-dark(#1f7a3e,#5fcf86);--warn:light-dark(#a35a00,#f0a650)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+html.bigtext body{zoom:1.25}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.15;margin:0 0 .4em}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+button.sm{min-height:36px;padding:0 12px;font-size:14px}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select,textarea{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.lmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:4px;margin-top:10px;max-height:60vh;overflow:auto}
+.lm{border:1px solid var(--line);border-radius:8px;padding:4px 6px;min-height:56px;display:flex;flex-direction:column;gap:1px;background:#fff;color:var(--ink);text-align:left;font-size:13px;cursor:pointer}
+.lm b{font-size:12px;color:var(--mute)}.lm span{font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.lm small{font-size:11px;color:var(--mute)}
+.gridw{overflow:auto;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:6px;max-height:70vh}.gg{display:grid;grid-template-columns:repeat(var(--c),minmax(66px,1fr));gap:3px;min-width:calc(var(--c)*66px)}.gg .lm{min-height:62px;align-items:flex-start;overflow:hidden}.gg .lm span{display:block;max-width:100%}.lm-done{background:#e8e8f4}
+.lm-empty{background:#fafafa;cursor:default;color:var(--mute)}
+.lm-ok{background:#e3f1e4}.lm-soon{background:#fff0d0}.lm-exp,.lm-arr{background:#f8dcdc}.lm-new{background:#eee}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--redbg);color:#fff}
+.top{display:flex;align-items:center;gap:12px 16px;min-height:64px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.brand small{display:block;font-weight:400;opacity:.85;font-size:13px}
+.tabs{display:flex;gap:2px;flex-wrap:wrap;flex:1}
+.tabs button{background:transparent;border:0;color:#fff;opacity:.85;padding:0 12px}
+.tabs button[aria-current=page]{opacity:1;background:#fff;color:#7a1712;font-weight:700;box-shadow:inset 0 -4px 0 #e2b54a}
+.tabs button:not([aria-current=page]):hover{background:rgba(255,255,255,.14);opacity:1}
+.moremenu{position:absolute;right:0;top:100%;z-index:25;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;min-width:200px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.moremenu button{width:100%;text-align:left;border:0}
+.moremenu button[aria-current=page]{background:var(--pane);font-weight:700;box-shadow:inset 4px 0 0 var(--red)}
+.top{position:relative}
+.tabs button{white-space:nowrap;flex:0 0 auto}
+.acct{margin-left:auto}
+html.bigtext header{zoom:.8}
+@media (max-width:900px){.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;min-height:0;padding-block:6px}.brand{font-size:17px;gap:8px}.brand svg{width:30px;height:30px}.brand small{display:none}.acct>button{min-height:40px;padding:0 12px;font-size:15px}.tabs button{min-height:44px;font-size:16px}.tabs button{padding:0 9px}.tabs{grid-column:1/-1;order:3;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.brand{min-width:0}}
+.acct{position:relative}
+.acct>button{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.menu{position:absolute;right:0;top:52px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;min-width:240px;padding:8px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.menu h4{margin:6px 8px;font-size:13px;color:var(--mute)}
+.menu button{width:100%;text-align:left;border:0;display:flex;justify-content:space-between}
+.menu .out{color:var(--red)}
+.note{background:var(--pane);border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.note summary{cursor:pointer;min-height:36px;display:flex;align-items:center}.note .wrap{padding-block:2px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+</style>
+<header><div class="wrap top">
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M4 14 18 5l14 9" fill="none" stroke="#e2b54a" stroke-width="3"/><rect x="8" y="14" width="20" height="16" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="18" cy="22" r="3.5" fill="#e2b54a"/></svg><div>唯心聖教和美道場<small id="who-line">官方網站</small></div></div>
+<nav class="tabs" id="tabs"></nav>
+<div class="moremenu" id="more" hidden></div>
+<div class="acct"><button id="acct-btn" aria-haspopup="true">登入 ▾</button><div class="menu" id="menu" hidden></div></div>
+</div></header>
+<div class="note"><div class="wrap"><details><summary>示範原型・點開看說明</summary><p style="margin:6px 0 0">示範原型：道場名稱、地址、電話來自公開資料（Google 地圖、唯心電視台）；金額、名額、消息和信眾資料都是示範，資料只存在這個畫面裡，沒有接登入、資料庫或管理系統。</p></details><button class="sm" id="big-btn" aria-pressed="false">大字模式</button></div></div>
+
+<style>
+main{padding-block:24px 48px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero p{color:var(--mute);font-size:17px}
+.hero h1{font-size:clamp(34px,5.5vw,52px)}
+.lantern{width:100%;max-height:300px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.lantern{max-height:180px}}
+.band{background:var(--pane);border-block:1px solid var(--line);margin:28px calc(50% - 50vw) 0;padding:20px calc(50vw - 50%)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.info b{display:block;color:var(--red);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.card .price{font-size:22px;font-weight:700;color:var(--red)}
+.meta{font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
+.st-pending,.st-partial{color:var(--warn);border-color:currentColor}.st-paid,.st-fulfilled{color:var(--ok);border-color:currentColor}.st-cancelled{color:var(--mute)}.st-waitlisted{color:var(--gold);border-color:currentColor}
+.sec{margin-top:36px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.row>label{flex:1 1 160px}
+label{display:block;font-size:14px;color:var(--mute)}
+.news li{padding:10px 0;border-bottom:1px solid var(--line);list-style:none}
+.news{padding:0;margin:0}
+.news time{color:var(--red);font-size:14px;margin-right:10px}
+.walk{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.walk>div{flex:0 0 min(100%,520px);scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.walk svg{display:block;width:100%;height:auto;background:light-dark(#fbeee0,#2a1a12)}
+.walk .txt{padding:14px 16px}
+.gods{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.gods .card h3{color:var(--red)}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+.warnbox{border:2px solid var(--red);border-radius:12px;padding:12px 16px;background:light-dark(#fff5f3,#2a1210)}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--pane)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}
+tr.sel td{background:light-dark(#fdeeea,#3a1c17)}
+tr[data-pick]{cursor:pointer}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.strike td{text-decoration:line-through;color:var(--mute)}
+.big{font-size:28px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.stats>div{border:1px solid var(--line);border-radius:12px;padding:12px}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.empty{color:var(--mute);padding:16px 0}
+.log{font-size:14px;color:var(--mute);margin:0;padding-left:18px}
+.chk{display:flex;gap:8px;align-items:center;padding:6px 0;color:var(--ink);font-size:16px}
+.chk input{width:22px;min-height:22px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+dialog{border:1px solid var(--line);border-radius:14px;max-width:560px;width:calc(100% - 32px);max-height:90vh;background:var(--bg);color:var(--ink);padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.lab{display:inline-block;border:1px dashed #888;padding:10px 14px;margin:4px;vertical-align:top;font-size:18px;line-height:1.6;break-inside:avoid;background:#fff;color:#000}.lab.v{writing-mode:vertical-rl;height:300px}.lab.h{width:300px}.lab b{font-size:22px}
+.rcpt{border:2px solid var(--red);border-radius:8px;padding:16px}
+.rcpt h3{text-align:center;color:var(--red)}
+.rcpt dl{display:grid;grid-template-columns:6em 1fr;gap:4px 8px;margin:0}
+.rcpt dt{color:var(--mute)}
+.cert{border:6px double var(--gold);padding:24px;text-align:center;background:light-dark(#fffaf0,#22180f)}
+.cert h2{color:var(--red);font-size:34px;letter-spacing:.2em}
+.cert p{font-size:18px;line-height:2}
+.glow{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 4px #f4c46a)}50%{filter:drop-shadow(0 0 22px #ffcf5a)}}
+.lit{animation:lit 1.6s ease-out forwards;opacity:.25}
+@keyframes lit{to{opacity:1}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:50}
+footer{background:var(--redbg);color:#fff;font-size:14px}
+footer .wrap{padding-block:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+footer b{display:block;color:#f4d58a;margin-bottom:4px}
+footer button{background:transparent;border:0;color:#fff;text-decoration:underline;padding:0;min-height:32px}
+</style>
+<style>
+body.posmode{font-size:22px}body.posmode footer{display:none}
+.posw{max-width:860px;margin:0 auto}
+.posw h1{font-size:40px;margin-bottom:12px}
+.lb{border:0;padding:0;margin:8px 0}.lb legend{font-size:14px;color:var(--mute);padding:0}.lb .row label{flex:1 1 44%}
+.pin{font-size:32px;min-height:72px;margin-top:8px}
+.plabel{font-size:22px;color:var(--ink)}
+.pbig{display:block;min-height:76px;font-size:26px;width:100%;margin-top:14px;border-width:2px;border-radius:14px;font-weight:700}
+.pbig.go{background:var(--ok);border-color:var(--ok);color:#fff}
+.pbig.on{background:var(--red);border-color:var(--red);color:#fff}
+.pbig.ghost{border-style:dashed}
+.pcard{display:flex;width:100%;align-items:center;gap:16px;text-align:left;min-height:88px;font-size:22px;margin-top:12px;border:3px solid var(--line);border-radius:14px;padding:12px 16px}
+.pcard.on{border-color:var(--red);background:light-dark(#fff5f3,#2a1210)}
+.pcheck{flex:none;width:44px;height:44px;border:3px solid currentColor;border-radius:8px;display:grid;place-items:center;font-size:28px;font-weight:700}
+.pc-main{flex:1}.pc-main small{display:block;font-size:17px;color:var(--mute)}
+.pcard b{font-size:28px;white-space:nowrap}
+.pamt{font-size:clamp(40px,8vw,56px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.pkeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.pkeys button{min-height:76px;font-size:32px;font-weight:700}
+.pquick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.pquick button{min-height:64px;font-size:22px}
+.steps{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 20px;flex-wrap:wrap;font-size:17px}
+.steps li{padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.steps li.now{background:var(--red);color:#fff;border-color:var(--red)}
+.steps li.past{color:var(--ok);border-color:var(--ok)}
+.pbar{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--line);padding:12px 0;margin-top:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.pbar .pbig{margin:0}
+.pback{min-height:60px;font-size:20px;margin-top:12px;border:0;text-decoration:underline;background:none;padding:0}
+.pnote{font-size:20px;color:var(--mute)}
+.psum{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px 16px;font-size:24px;border:3px solid var(--red);border-radius:14px;padding:20px}
+.psum>div{color:var(--mute)}
+.pmsg{font-size:30px;font-weight:700;margin:12px 0}
+.pbad{color:var(--red)}.pgood{color:var(--ok)}
+.pgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pgrid2 .pbig{margin-top:0}
+.pdone{font-size:120px;line-height:1;color:var(--ok);text-align:center}
+</style>
+<style>
+#pr{display:none}
+.sheet table{width:100%;border-collapse:collapse}.sheet th,.sheet td{border:1px solid currentColor;padding:4px 8px;text-align:left;font-size:14px}
+.tagcard{border:2px solid currentColor;border-radius:8px;padding:12px;margin:0 6px 10px;text-align:center;break-inside:avoid;display:inline-block;width:calc(50% - 16px);vertical-align:top}
+.tg-name{display:block;font-family:"Noto Serif TC",serif;font-size:30px;margin:6px 0}.tg-sm{font-size:12px;color:#777}
+.prv{max-height:60vh;overflow:auto;border:1px dashed var(--line);border-radius:8px;padding:12px}
+@media print{body>*:not(#pr){display:none!important}#pr{display:block!important;color:#000;background:#fff}#pr .meta{color:#444}html.bigtext body{zoom:1}}
+</style>
+<main class="wrap" id="app"></main>
+<dialog id="dlg"><div id="dlg-body"></div></dialog>
+<div id="pr" aria-hidden="true"></div>
+<footer><div class="wrap">
+<div id="foot-info"></div>
+<div><b>網站導覽</b><span id="foot-nav"></span></div>
+<div><b>防詐提醒</b>本道場只收現場繳費，或轉帳到網站上公告的道場官方帳戶；不會打電話或傳訊息要你轉帳到其他帳戶。有疑問請打上面的電話問櫃檯。</div>
+<div><b>收據說明</b>有對價的服務（課程、法會登記）和捐款分開開立收據；能否扣除請以道場公告與財政部規定為準。</div>
+</div></footer>
+
+<script>
+{
+const S0={
+ v:13,mode:'devotee',hh:null,view:'home',loggedIn:true,meId:'D-0001',adminTab:'dharma',filter:'all',selOrder:null,big:false,
+ seq:{O:7,R:4,L:5,D:6,F:1,S:1,N:5,E:6,A:1},
+ news:[
+  {id:'N1',date:'2026-12-15',text:'丁未年點燈開始受理：太歲燈、事業光明燈、文昌光明燈、藥師燈、闔家平安燈，功德金隨喜（依道場啟事）',on:true},
+  {id:'N2',date:'2026-12-15',text:'週年祈安消災大法會開放登記，日期請以道場公告為準',on:true}
+ ],
+ fests:[
+  {id:'E1',date:'農曆臘月初十至十一',name:'週年祈安消災法會（2024 年公告的日期，每年以道場最新公告為準）',on:true},
+  {id:'E2',date:'農曆正月初九',name:'點燈：誦經開燈（丁未年啟事）',on:true},
+  {id:'E3',date:'農曆十二月廿四日（子時）',name:'點燈：圓燈（丁未年啟事）',on:true},
+  {id:'E4',date:'每月農曆初一、十五',name:'道場誦經祈福（啟事）',on:true}
+ ],
+ info:{rcptTitle:'禪機山唯心聖教仙佛寺彰化和美道場',hours:'',hoursNote:'',addr:'彰化縣和美鎮大佃路799巷41弄15號',tel:'04-756-6590',telNote:'',traffic:''},
+ audit:[],closedThru:'',closings:[],shifts:[],rcptVoid:{},reprints:{},
+ items:[
+  {id:'T1',kind:'lamp',name:'太歲燈',price:0,free:true,cap:null,needBirth:true,period:'農曆正月初九誦經開燈，十二月廿四日（子時）圓燈',desc:'功德金隨喜。丁未年啟事：屬羊坐太歲、屬牛正沖。'},
+  {id:'T2',kind:'lamp',name:'事業光明燈',price:0,free:true,cap:null,needBirth:true,period:'農曆正月初九誦經開燈，十二月廿四日（子時）圓燈',desc:'功德金隨喜。'},
+  {id:'T3',kind:'lamp',name:'文昌光明燈',price:0,free:true,cap:null,needBirth:true,period:'農曆正月初九誦經開燈，十二月廿四日（子時）圓燈',desc:'功德金隨喜。'},
+  {id:'T4',kind:'lamp',name:'藥師燈',price:0,free:true,cap:null,needBirth:true,period:'農曆正月初九誦經開燈，十二月廿四日（子時）圓燈',desc:'功德金隨喜。'},
+  {id:'T5',kind:'lamp',name:'闔家平安燈',price:0,free:true,cap:null,needBirth:true,period:'農曆正月初九誦經開燈，十二月廿四日（子時）圓燈',desc:'功德金隨喜。'},
+  {id:'I1',kind:'dharma',name:'拔薦祖先牌位',price:0,free:true,plaque:true,cap:null,needBirth:false,period:'週年祈安消災大法會（日期待道場公告）',desc:'供養金隨喜。'},
+  {id:'I2',kind:'dharma',name:'個人牌位',price:0,free:true,plaque:true,cap:null,needBirth:false,period:'週年祈安消災大法會（日期待道場公告）',desc:'供養金隨喜。'},
+  {id:'I3',kind:'dharma',name:'大蓮位',price:0,free:true,plaque:true,cap:null,needBirth:false,period:'週年祈安消災大法會（日期待道場公告）',desc:'啟事註明需供養普渡桌三桌；供養金隨喜。'},
+  {id:'I4',kind:'dharma',name:'超渡家宅／工廠地基主',price:0,free:true,cap:null,needBirth:false,period:'週年祈安消災大法會（日期待道場公告）',desc:'供養金隨喜。'},
+  {id:'I9',kind:'dharma',name:'超渡嬰靈',price:0,free:true,plaque:true,cap:null,needBirth:false,period:'週年祈安消災大法會（日期待道場公告）',desc:'供養金隨喜。'},
+  {id:'Y1',kind:'yuan',name:'元神燈・年繳（一次付清）',price:1000,months:12,times:1,cap:null,needBirth:false,period:'有效一年（國曆）',desc:'一次繳一年，到期前請來續點。'},
+  {id:'Y2',kind:'yuan',name:'元神燈・月繳（訂一年，每月繳）',price:100,months:12,times:12,cap:null,needBirth:false,period:'訂一年，每月繳一期（國曆）',desc:'每期 100 元，共 12 期；每個月到道場或匯款繳一次。'},
+  {id:'Y3',kind:'yuan',name:'元神燈・三個月一次',price:300,months:3,times:1,cap:null,needBirth:false,period:'有效三個月（國曆）',desc:'三個月繳一次，到期後可以續點。'},
+  {id:'I10',kind:'dharma',name:'參加普渡桌',price:2000,qtyAsk:true,cap:null,needBirth:false,period:'週年祈安消災大法會（日期待道場公告）',desc:'一桌 2,000 元（依啟事）。'}
+ ],
+ devotees:[
+  {id:'D-0001',name:'王小明',phone:'0900-000-001',addr:'示範縣和美鎮示範路 9 號',zip:'508',mail:true,code:'00000001'},
+  {id:'D-0002',name:'陳美玲',phone:'0900-000-002',addr:'示範市示範路 1 號',zip:'508',mail:true,code:'00000002'},
+  {id:'D-0003',name:'林志豪',phone:'0900-000-003',addr:'',zip:'',mail:false,code:'00000003'},
+  {id:'D-0004',name:'張雅婷',phone:'0900-000-004',addr:'',zip:'',mail:false,code:'00000004'},
+  {id:'D-0005',name:'李大同',phone:'0900-000-005',addr:'示範市福安路 88 號',zip:'508',mail:true,code:'00000005'}
+ ],
+ family:{
+  'D-0001':[{name:'王小明',rel:'本人',birth:'丙辰年 十月二十日'},{name:'李秀英',rel:'配偶',birth:''},{name:'王小安',rel:'孩子',birth:'乙巳年 閏六月初八'}],
+  'D-0002':[{name:'陳美玲',rel:'本人',birth:'乙巳年 三月十二日'},{name:'陳小安',rel:'孩子',birth:'己丑年 八月初一'}],
+  'D-0004':[{name:'張雅婷',rel:'本人',birth:'丁卯年 五月初五'},{name:'張爸爸',rel:'父親',birth:'乙酉年 正月十五'},{name:'張阿嬤',rel:'祖母',birth:''}],
+  'D-0005':[{name:'李大同',rel:'本人',birth:'戊申年 九月初九'},{name:'林秀琴',rel:'配偶',birth:'庚戌年 二月十六'},{name:'李志明',rel:'兒子',birth:'丙子年 六月初三',sex:'男',sol:'1996-07-18'},{name:'李佳穎',rel:'女兒',birth:'己卯年 十一月廿二',sex:'女',addr:'（示範）海外地址'},{name:'李阿公',rel:'父親',birth:'丙戌年 四月十八'}]
+ },
+ orders:[
+  {id:'O-2027-0001',devId:'D-0002',source:'道場代登記',created:'2026-12-10',cancelled:false,fulfilled:false,lines:[{itemId:'I1',ben:'陳氏歷代祖先',birth:'',qty:1,price:600,free:true,cat:'一般',st:'active',seat:''},{itemId:'I2',ben:'陳先生（示範亡者）',birth:'',qty:1,price:600,free:true,cat:'亡生他鄉',st:'active',seat:''}]},
+  {id:'O-2027-0002',devId:'D-0001',source:'信眾線上',created:'2026-12-15',cancelled:false,fulfilled:false,lines:[{itemId:'T4',ben:'王小明',birth:'丙辰年 十月二十日',qty:1,price:0,free:true,st:'active',seat:''}]},
+  {id:'O-2027-0000',devId:'D-0001',source:'信眾線上',created:'2026-12-01',cancelled:false,fulfilled:false,lines:[{itemId:'I1',ben:'王氏歷代祖先',birth:'',qty:1,price:600,free:true,cat:'一般',st:'active',seat:''}]},
+  {id:'O-2027-0006',devId:'D-0005',source:'郵寄登記',created:'2026-12-19',cancelled:false,fulfilled:false,lines:[{itemId:'T1',ben:'李大同',birth:'戊申年 九月初九',qty:1,price:0,free:true,st:'active',seat:''},{itemId:'I10',ben:'李大同',birth:'',qty:2,price:2000,st:'active',seat:''}]}
+ ],
+ payments:[{orderId:'O-2027-0001',amount:1200,method:'現金',date:'2026-12-10',ledgerId:'L-0001'},{orderId:'O-2027-0000',amount:600,method:'轉帳',date:'2026-12-02',ledgerId:'L-0000'}],
+ ledger:[
+  {id:'L-0000',date:'2026-12-02',dir:'in',subject:'法會',amount:600,method:'轉帳',by:'總務（示範）',ref:'O-2027-0000',payer:'王小明',receipt:'R-2027-0000',rtype:'service'},
+  {id:'L-0001',date:'2026-12-10',dir:'in',subject:'法會',amount:1200,method:'現金',by:'總務（示範）',ref:'O-2027-0001',payer:'陳美玲',receipt:'R-2027-0001',rtype:'service'},
+  {id:'L-0003',date:'2026-12-18',dir:'in',subject:'捐款',amount:2000,method:'現金',by:'總務（示範）',ref:'',payer:'善心人士',receipt:'R-2027-0003',rtype:'donation'},
+  {id:'L-0004',date:'2026-12-18',dir:'out',subject:'祭品',amount:3500,method:'現金',by:'總務（示範）',ref:'',payer:'',receipt:'',rtype:''}
+ ],
+ kinds:[
+  {id:'lamp',name:'點燈',title:'點燈祈福',home:'太歲燈、事業光明燈、文昌光明燈、藥師燈、闔家平安燈，功德金隨喜。',tip:'功德金隨喜，不定價。可以到道場、郵寄、傳真或電話登記，要提供姓名、住址、生辰八字。',extra:'',slotLabel:'',slotPh:'',cert:false,verb:'點燈',on:true},
+  {id:'yuan',name:'元神燈',title:'元神燈（長年燈）',home:'長年供奉的元神燈：年繳、月繳（訂一年，每月繳）、三個月一次，到期前提醒續點。',tip:'選一種繳費方式。月繳是訂一年、每個月繳一次；三個月一次到期後可以續點。燈位由道場安排。',extra:'slot',slotLabel:'燈位',slotPh:'例：12',slotMax:300,cert:false,verb:'點燈',on:true},
+  {id:'dharma',name:'法會',title:'法會祈福',home:'週年祈安消災大法會：牌位、蓮位、超渡、普渡桌。供養金隨喜，普渡桌一桌 2,000 元。',tip:'法會日期以道場公告為準。可到道場、郵寄、傳真或電話登記；法會前可列印名單、簽到表與薦牌。',extra:'attend',slotLabel:'',slotPh:'',cert:false,verb:'登記',on:true},
+  {id:'event',name:'活動',title:'講座與活動',home:'道場辦理的講座與活動（內容請道場提供）。',tip:'報名後依道場通知繳費；名額滿了可以排候補。',extra:'attend',slotLabel:'',slotPh:'',cert:false,verb:'報名',on:true},
+  {id:'course',name:'課程',title:'易經風水課程',home:'道場辦理的課程（內容請道場提供）。',tip:'名額滿了可以排候補，有人取消會依順序遞補並通知你繳費。',extra:'attend',slotLabel:'',slotPh:'',cert:false,verb:'報名',on:true}
+ ],
+ payMethods:[
+  {id:'cash',name:'現金',type:'cash',on:true},
+  {id:'post',name:'郵寄／匯款',type:'ref',refLabel:'匯款末五碼',refLen:5,hint:'郵寄或匯款來的，對照帳單輸入末五碼',on:true},
+  {id:'transfer',name:'轉帳',type:'ref',refLabel:'對方帳號末五碼',refLen:5,hint:'先在網銀確認款項入帳',on:true},
+  {id:'linepay',name:'LINE Pay',type:'ref',refLabel:'交易序號末 4 碼',refLen:4,hint:'看收款手機的入帳通知',on:false},
+  {id:'card',name:'刷卡',type:'ref',refLabel:'簽單末 4 碼',refLen:4,hint:'刷卡機印出簽單後再輸入',on:false}
+ ],
+ cart:[],taisui:{y:'丁未年',sit:'羊',clash:'牛'},books:[],log:[]
+};
+let S;
+const T={name:'唯心聖教和美道場',god:''};
+const gods=[['天上聖母','主祀','俗稱媽祖，護佑航海平安、風調雨順。正殿中央。'],['觀世音菩薩','配祀','慈悲救苦。後殿。'],['註生娘娘','配祀','求子、護佑孩童。左側殿。'],['福德正神','配祀','俗稱土地公，守護地方、財運。右側殿。']];
+const walk=[['廟門','整理衣著，從右邊龍門進、左邊虎門出。','door'],['天公爐','先面向廟外拜天公，自我介紹姓名、住址。','urn'],['正殿','向天上聖母說明來意，誠心祈願。','hall'],['點燈區','光明燈、太歲燈在東西兩側；可在網站先登記。','lamp'],['離開前','從虎門出，回頭再拜一次，平安回家。','out']];
+const faqs=[
+ ['線上和現場的名額一樣嗎？','分開計算。線上名額滿了，還是可以到道場現場登記，反過來也一樣。'],
+ ['不知道農曆生日怎麼辦？','填家人資料時選國曆生日，系統會自動換成農曆；換好後請再看一次對不對。'],
+ ['登記錯了可以退費嗎？','還沒繳費的登記，可以在「我的登記」自己取消。已繳費要退費，請帶收據到道場櫃檯辦理（示範規則，正式規則請道場訂）。'],
+ ['收據可以報稅嗎？','有對價的服務（課程、法會登記）和捐款的收據分開開立。能不能扣除，請以道場公告和財政部規定為準（示範說明，請道場會計確認）。'],
+ ['點燈和法會要多少錢？','點燈與法會的供養金採隨喜，不定價；只有普渡桌一桌 2,000 元（依道場啟事）。'],
+ ['不方便到道場可以怎麼登記？','可以用郵寄、傳真或電話登記，要提供姓名、住址、生辰八字。供養金怎麼繳，請以道場啟事為準（示範說明，請道場確認）。'],
+ ['一次可以幫全家登記嗎？','可以。先在「我的登記」建好家人名冊，登記時勾選要登記的人就好，不用每次重打。'],
+ ['要怎麼繳費？','到道場櫃檯繳現金，或轉帳到網站公告的官方帳戶。道場登記收款後，「我的登記」會顯示已繳費並附收據。'],
+ ['接到電話說要轉帳到別的帳戶？','那是詐騙。本道場不會打電話或傳訊息要你轉帳到其他帳戶；請掛掉，打網站上的電話向櫃檯確認。']
+];
+const kd=id=>S.kinds.find(k=>k.id===id)||{name:'（已刪除的分類）'};const kn=id=>kd(id).name;const kindsOn=()=>S.kinds.filter(k=>k.on!==false);
+const subjOut=['祭品','水電','修繕','人事','課程講師','其他支出'];
+const stName={pending:'待繳費',partial:'部分繳費',paid:'已繳費',cancelled:'已取消',fulfilled:'已完成',waitlisted:'候補'};
+const $=i=>document.getElementById(i);
+const tbd=v=>v?esc(v):'<span class="meta">（待道場提供）</span>';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('zh-TW');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const item=id=>S.items.find(x=>x.id===id);
+const dev=id=>S.devotees.find(x=>x.id===id);
+const pad=n=>String(n).padStart(4,'0');
+const next=k=>k+'-'+(k==='D'?'':'2027-')+pad(S.seq[k]++);
+const chOf=o=>o.source==='信眾線上'?'online':'onsite';
+const chName={online:'線上',onsite:'現場'};
+const capFor=(it,ch)=>it.cap==null?null:it.cap.all!=null?it.cap.all:it.cap[ch];
+const usedFor=(it,ch)=>S.orders.reduce((a,o)=>o.cancelled||(it.cap?.all==null&&ch&&chOf(o)!==ch)?a:a+o.lines.filter(l=>l.itemId===it.id&&l.st==='active').reduce((b,l)=>b+l.qty,0),0);
+const left=(it,ch)=>{const c=capFor(it,ch);return c==null?null:Math.max(0,c-usedFor(it,ch))};
+const total=o=>o.lines.filter(l=>l.st==='active').reduce((a,l)=>a+l.price*l.qty,0);
+const paidOf=o=>S.payments.filter(p=>p.orderId===o.id).reduce((a,p)=>a+p.amount,0);
+const noAmt=o=>o.lines.some(l=>l.st==='active'&&l.free&&!l.price);
+const amtText=it=>it.free?'功德金隨喜':it.price?(it.times>1?money(it.price)+' / 期，共 '+it.times+' 期':money(it.price)):'免費';
+const perText=it=>it.free?'功德金隨喜':it.price?(it.times>1?money(it.price)+' / 期，共 '+it.times+' 期（合計 '+money(it.price*it.times)+'）':money(it.price)+(it.qtyAsk?' / 桌':' / 位')+(it.months?'，有效 '+it.months+' 個月':'')):'免費';
+const lineAmt=l=>l.free&&!l.price?'隨喜（金額待填）':money(l.price*l.qty);
+const addM=(iso,n)=>{const [y,m,d]=iso.split('-').map(Number),t=new Date(y,m-1+n,1),last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(Math.min(d,last)).padStart(2,'0')};
+const addD=(iso,n)=>{const t=new Date(iso+'T00:00:00');t.setDate(t.getDate()+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const dayDiff=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5);
+const monthsBetween=(a,b)=>{const [y1,m1,d1]=a.split('-').map(Number),[y2,m2,d2]=b.split('-').map(Number);let n=(y2-y1)*12+m2-m1;if(d2<d1)n--;return n};
+const termOf=it=>it.months?(()=>{const s=today();return {start:s,end:addM(s,it.months),unit:it.price,times:it.times||1}})():{};
+const instOf=o=>o.lines.filter(l=>l.st==='active'&&l.times>1);
+const nonInst=o=>total(o)-instOf(o).reduce((a,l)=>a+l.price*l.qty,0);
+const nextDue=o=>{const r=Math.max(0,total(o)-paidOf(o)),ins=instOf(o);if(!ins.length||r<=0)return r;const unit=ins.reduce((a,l)=>a+l.unit,0);return paidOf(o)===0?Math.min(r,nonInst(o)+unit):Math.min(r,unit)};
+const paidTimes=(o,l)=>{const ins=instOf(o),unit=ins.reduce((a,x)=>a+x.unit,0);return unit?Math.max(0,Math.min(l.times,Math.floor((paidOf(o)-nonInst(o))/unit))):0};
+const renewed=(o,l)=>S.orders.some(x=>!x.cancelled&&x.devId===o.devId&&x.lines.some(m=>m!==l&&m.st==='active'&&m.ben===l.ben&&m.end&&m.start>=l.end&&item(m.itemId).kind===item(l.itemId).kind));
+const HSTAT=['待聯絡','已電話通知','已用 LINE／簡訊通知','說會續點','已匯款待確認','聯絡不上','不續點','已處理完成'];
+const lastCase=l=>l.cases?.length?l.cases[l.cases.length-1]:null;
+const caseOpen=l=>{const c=lastCase(l);return !c||!['已處理完成','不續點'].includes(c.status)};
+const attnLines=k=>linesOf(k).filter(x=>{const t=termSt(x.o,x.l);return t&&['soon','exp','arr'].includes(t.k)});
+function termSt(o,l){
+ if(o.cancelled||l.st!=='active'||!l.end)return null;
+ if(paidOf(o)===0)return {k:'new',t:'尚未繳費'};
+ const td=today();
+ if(renewed(o,l))return {k:'done',t:'已續點'};
+ if(l.end<td)return {k:'exp',t:'已到期'};
+ if(l.times>1){const exp=Math.min(l.times,monthsBetween(l.start,td)+1),pt=paidTimes(o,l);if(pt<exp)return {k:'arr',t:'欠繳 '+(exp-pt)+' 期'}}
+ const d=dayDiff(td,l.end);if(d<=(S.noticeDays||30))return {k:'soon',t:'還有 '+d+' 天到期'};
+ return {k:'ok',t:'使用中'}}
+const stTag=x=>x?`<span class="tag" style="background:${{ok:'#e3f1e4',soon:'#fff0d0',exp:'#f8dcdc',arr:'#f8dcdc',new:'#eee',done:'#e8e8f4'}[x.k]};color:#222">${esc(x.t)}</span>`:'';
+const seatBusy=(it,v,self)=>S.orders.some(x=>!x.cancelled&&x.lines.some(m=>m!==self&&m.st!=='cancelled'&&m.seat===v&&item(m.itemId).kind===it.kind&&(it.months||item(m.itemId).months?(!self.end||!m.end||(self.start<m.end&&m.start<self.end)):m.itemId===self.itemId)));
+const srcName=o=>o.source==='信眾線上'?'線上':o.source==='道場代登記'?'現場':String(o.source).replace('登記','');
+const roc=iso=>{const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?`民國${+m[1]-1911}/${m[2]}/${m[3]}`:''};
+const zod=b=>{const m=String(b||'').match(/([子丑寅卯辰巳午未申酉戌亥])年/);return m?'鼠牛虎兔龍蛇馬羊猴雞狗豬'['子丑寅卯辰巳午未申酉戌亥'.indexOf(m[1])]:''};
+const ageOf=iso=>{const m=String(iso||'').match(/^(\d{4})/);return m?new Date().getFullYear()-+m[1]:''};
+const tsTag=(l,it)=>{if(!it||!/太歲/.test(it.name)||!l.birth)return'';const z=zod(l.birth),t=S.taisui;return z&&z===t.sit?`・${t.y}屬${z}坐太歲`:z&&z===t.clash?`・${t.y}屬${z}正沖`:''};
+(function seedYuan(){
+ const td=today(),mk=(devId,ben,item,seat,start,paidN,src)=>{const it=S0.items.find(x=>x.id===item),oid='O-2027-'+pad(S0.seq.O++);
+  S0.orders.push({id:oid,devId,source:src||'道場代登記',created:start,cancelled:false,fulfilled:false,lines:[{itemId:item,ben,birth:'',qty:1,price:it.price*it.times,free:false,cat:'',st:'active',seat,table:'',start,end:addM(start,it.months),unit:it.price,times:it.times}]});
+  const dn=S0.devotees.find(d=>d.id===devId).name;
+  for(let i=0;i<paidN;i++){const dt=it.times>1?addM(start,i):start,lid='L-2027-'+pad(S0.seq.L++),rn='R-2027-'+pad(S0.seq.R++);
+   S0.ledger.push({id:lid,date:dt,dir:'in',subject:'元神燈',amount:it.price,method:'現金',pm:'現金',by:'總務（示範）',ref:oid,payer:dn,receipt:rn,rtype:'service'});
+   S0.payments.push({orderId:oid,amount:it.price,method:'現金',date:dt,ledgerId:lid})}};
+ mk('D-0001','（示範）甲','Y1','1',addD(addM(td,-12),25),1);
+ mk('D-0002','（示範）乙','Y1','2',addM(td,-6),1);
+ mk('D-0003','（示範）丙','Y1','3',addD(addM(td,-12),-35),1);
+ mk('D-0004','（示範）丁','Y2','4',addD(addM(td,-4),-3),5);
+ mk('D-0005','（示範）戊','Y2','5',addD(addM(td,-3),-3),2);
+ mk('D-0001','（示範）己','Y3','6',addD(td,-20),1);
+ mk('D-0002','（示範）庚','Y3','',td,0,'信眾線上');
+})();
+function ost(o){if(o.cancelled)return'cancelled';if(o.lines.every(l=>l.st!=='active'))return o.lines.some(l=>l.st==='waitlisted')?'waitlisted':'cancelled';if(noAmt(o))return'pending';const t=total(o),p=paidOf(o);if(o.fulfilled&&p>=t)return'fulfilled';if(p>=t)return'paid';if(p>0)return'partial';return'pending'}
+const tag=s=>`<span class="tag st-${s}">${stName[s]}</span>`;
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)}
+function save(){window.claude?.hot?.snapshot?.(()=>S)}
+function addLedger(e){const id=next('L');S.ledger.push({id,...e});return id}
+
+/* ---------- v11 共用小工具：操作紀錄、月份、收據作廢、CSV、列印 ---------- */
+const nid=k=>k+(S.seq[k]++);
+const actor=()=>S.mode==='admin'?'總務（示範）':S.mode==='pos'?POS_BY:'信眾本人';
+function audit(act,detail=''){S.audit.unshift({id:nid('A'),at:today()+' '+new Date().toTimeString().slice(0,5),by:actor(),act,detail});if(S.audit.length>300)S.audit.length=300}
+const monthOf=d=>String(d).slice(0,7);
+const isClosed=d=>!!S.closedThru&&monthOf(d)<=S.closedThru;
+const mons=()=>[...new Set([today().slice(0,7),...S.ledger.map(e=>monthOf(e.date))])].sort().reverse();
+/* 收據作廢重開後，同一批帳要看到最新的那張；舊號碼留紀錄 */
+function rcptCur(no){let n=no,hist=[],g=0;while(S.rcptVoid[n]&&g++<20){hist.push(n);n=S.rcptVoid[n].newNo}return{no:n,hist,payer:hist.length?S.rcptVoid[hist[hist.length-1]].payer:''}}
+const rcptNo=e=>e.receipt?rcptCur(e.receipt).no:'';
+/* 匯出 CSV（Excel 可開；文字欄開頭是 = + - @ 時加單引號，避免被當公式） */
+const csvCell=v=>{if(typeof v==='number')return String(v);let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+function ledgerCsv(pre){const head=['編號','日期','收支','科目','金額','收款方式','對象','來源單號','收據號','退款單','經手人','備註','更正的帳'];
+ return '\ufeff'+[head,...S.ledger.filter(e=>e.date.startsWith(pre)).map(e=>[e.id,e.date,e.dir==='in'?'收入':'支出',e.subject,e.amount,e.pm||e.method,e.payer,e.ref,rcptNo(e),e.refundNo||'',e.by,e.note||e.reason||'',e.corrects||''])].map(r=>r.map(csvCell).join(',')).join('\r\n')}
+async function download(name,text,type='text/csv;charset=utf-8'){
+ try{const dl=await window.claude?.use?.('downloads');
+  if(dl){await dl.save({filename:name,data:new Blob([text],{type})});toast('已存好：'+name);return}}
+ catch(e){toast(e&&e.code==='declined'?'沒有儲存':'這裡不能下載，請用瀏覽器開啟再試');return}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove()}catch{toast('這個環境不能下載，正式版會直接下載檔案')}}
+/* 列印：把內容放進 #pr，列印時只印這一塊 */
+function printHtml(html){$('pr').innerHTML=html;try{window.print()}catch{toast('這個環境不能直接列印')}}
+const prHead=(t,sub='')=>`<h2 style="margin:0">${esc(T.name)}（示範）</h2><h3 style="margin:2px 0 10px">${esc(t)}</h3>${sub?`<p class="meta">${esc(sub)}</p>`:''}`;
+function kindLines(k,paidOnly){return linesOf(k).filter(({o,l})=>!o.cancelled&&(l.st==='active'||(!paidOnly&&l.st==='waitlisted'))&&(!paidOnly||['paid','fulfilled'].includes(ost(o))))
+ .sort((a,b)=>item(a.l.itemId).name.localeCompare(item(b.l.itemId).name,'zh-TW')||String(a.l.seat||'').localeCompare(String(b.l.seat||''),'zh-TW',{numeric:true}))}
+function listHtml(k){
+ const K=kd(k),rows=kindLines(k,false),sign=K.extra==='attend',slot=K.extra==='slot';
+ return `<div class="sheet">${prHead(K.name+(sign?'簽到表':'名單'),'列印日期 '+today())}<table><thead><tr>${slot?`<th>${esc(K.slotLabel||'位置')}</th>`:''}<th>項目</th><th>${sign?'姓名':'祈福對象'}</th><th>農曆生日</th><th>信眾</th><th>狀態</th>${sign?'<th style="width:22%">簽到</th>':''}</tr></thead><tbody>${rows.map(({o,l})=>`<tr>${slot?`<td>${esc(l.seat||'')}</td>`:''}<td>${esc(item(l.itemId).name)}</td><td>${esc(l.ben)}</td><td>${esc(l.birth||'')}</td><td>${esc(dev(o.devId).name)}</td><td>${l.st==='waitlisted'?'候補':['paid','fulfilled'].includes(ost(o))?'已繳費':'未繳費'}</td>${sign?'<td></td>':''}</tr>`).join('')||'<tr><td colspan="7">沒有資料</td></tr>'}</tbody></table></div>`;
+}
+function tagsHtml(k){
+ const K=kd(k),rows=kindLines(k,true);
+ return `<div class="sheet">${rows.map(({l})=>`<div class="tagcard"><div>${esc(T.name)}　${esc(item(l.itemId).name)}</div><b class="tg-name">${esc(l.ben)}</b>${l.birth?`<div>${esc(l.birth)}</div>`:''}${l.seat?`<div>${esc(K.slotLabel||'位置')}　${esc(l.seat)}</div>`:''}<div class="tg-sm">${esc(item(l.itemId).period)}</div></div>`).join('')}</div>`;
+}
+function printDlg(html,note){openDlg(`<div class="prv">${html}</div><p class="meta">${note||''}</p><div class="row"><button class="pri" data-pr="1">列印</button></div>`,null)}
+function rcptBody(en,copy){
+ const cur=rcptCur(en.receipt),don=en.rtype==='donation',all=S.ledger.filter(x=>x.receipt===en.receipt&&!x.corrects),payer=cur.payer||en.payer;
+ return `<div class="rcpt"><div style="text-align:center;font-weight:700">${esc(S.info.rcptTitle)}</div><h3>${don?'捐贈收據':'服務收據'}${copy?'（副本・第 '+copy+' 次補印）':''}</h3><dl><dt>收據編號</dt><dd>${cur.no}</dd><dt>報名編號</dt><dd>${esc(en.ref||'—')}</dd><dt>報恩姓名</dt><dd>${esc(payer)}</dd><dt>項目</dt><dd>${all.map(x=>esc(x.subject)+' '+money(x.amount)).join('<br>')}</dd><dt>供養金額</dt><dd><b>${money(all.reduce((t,x)=>t+x.amount,0))}</b></dd><dt>經手人</dt><dd>${esc(en.by)}</dd><dt>備註</dt><dd>${esc(en.note||'')}</dd><dt>轉交人</dt><dd>　</dd><dt>年月日</dt><dd>${en.date}</dd></dl>${cur.hist.length?`<p class="meta">取代已作廢的收據 ${cur.hist.join('、')}</p>`:''}<p class="meta">${don?'捐贈收據要寫清楚捐贈人與金額並蓋道場印章；能不能列舉扣除，依道場或基金會是否完成登記而定。':'法會登記、課程這類有對價的收據不是捐贈，不能列舉扣除（示範說明，請道場會計確認）。'}</p></div>`;
+}
+function rcptDlg(id){
+ const en=S.ledger.find(x=>x.id===id),cur=rcptCur(en.receipt),n=S.reprints[cur.no]||0;
+ openDlg(`<div class="prv">${rcptBody(en,n)}</div>${n?`<p class="meta">這張已印過 ${n} 次，再印會標示「副本」。</p>`:''}<div class="row"><button class="pri" data-rp="${id}">列印</button>${S.mode==='admin'?`<button data-rv="${id}">作廢重開</button>`:''}</div>`,null);
+}
+function rcptVoidDlg(id){
+ const en=S.ledger.find(x=>x.id===id),cur=rcptCur(en.receipt);
+ openDlg(`<h2>作廢重開 ${cur.no}</h2><p class="meta">用在收據寫錯（抬頭、字）。舊號碼作廢但留紀錄，另開一張新號碼；錢的部分不變。</p><label>作廢原因（必填）<input id="f-why"></label><label>新的抬頭<input id="f-who" value="${esc(cur.payer||en.payer)}"></label><p id="f-err" style="color:var(--red)"></p>`,()=>{
+  const why=$('f-why').value.trim(),who=$('f-who').value.trim();
+  if(!why){$('f-err').textContent='請寫作廢原因';return false}if(!who){$('f-err').textContent='抬頭不能空白';return false}
+  const nn=next('R');S.rcptVoid[cur.no]={reason:why,date:today(),newNo:nn,payer:who};audit('收據作廢重開',cur.no+' → '+nn+'：'+why);render();toast('已作廢 '+cur.no+'，新收據 '+nn)},'作廢並重開');
+}
+const RELS=['本人','配偶','父親','母親','兒子','女兒','孫子','孫女','祖父','祖母','外祖父','外祖母','兄弟','姊妹','岳父','岳母','公公','婆婆','親戚','朋友','家人'];
+const relSel=(v,c)=>{const l=RELS.includes(v)||!v?RELS:[...RELS,v];return `<select id="f-r" class="${c}">${!v?'<option value="">請選關係</option>':''}${l.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`};
+const fam=()=>{const k=S.mode==='admin'&&S.hh?S.hh:S.meId;return S.family[k]||(S.family[k]=[])};
+
+/* 國曆換農曆：用瀏覽器內建農曆 */
+const cnum=['','一','二','三','四','五','六','七','八','九','十'];
+const cday=n=>n<=10?'初'+cnum[n]:n<20?'十'+cnum[n-10]:n===20?'二十':n<30?'廿'+cnum[n-20]:'三十';
+function toLunar(iso){
+ try{const p=new Intl.DateTimeFormat('zh-TW-u-ca-chinese',{year:'numeric',month:'long',day:'numeric'}).formatToParts(new Date(iso+'T12:00:00'));
+  const g=t=>p.find(x=>x.type===t)?.value||'';const y=g('yearName'),m=g('month'),d=+g('day');
+  if(!y||!m||!d)return'';return `${y}年 ${m}${cday(d)}`}catch{return''}
+}
+
+function receive(o,amount,method,by='總務（示範）',pm=''){
+ /* 一張收據；帳本依法會、活動、課程分科目各記一筆（全額繳清時），部分繳費記在第一個項目的科目 */
+ const rno=next('R'),base={date:today(),dir:'in',method,pm:pm||method,by,ref:o.id,payer:dev(o.devId).name,receipt:rno,rtype:'service'};
+ const groups={};o.lines.filter(l=>l.st==='active').forEach(l=>{const k=kn(item(l.itemId).kind);groups[k]=(groups[k]||0)+l.price*l.qty});
+ let lid;
+ if(paidOf(o)===0&&amount===total(o)&&Object.keys(groups).length>1){Object.entries(groups).forEach(([k,v],i)=>{const id=addLedger({...base,subject:k,amount:v});if(!i)lid=id})}
+ else lid=addLedger({...base,subject:kn(item(o.lines.find(l=>l.st==='active').itemId).kind),amount});
+ S.payments.push({orderId:o.id,amount,method,date:today(),ledgerId:lid});
+}
+function promote(itemId){
+ const it=item(itemId);if(it.cap==null)return;
+ for(const ch of ['online','onsite']){
+  while(left(it,ch)>0){
+   const cand=S.orders.filter(o=>!o.cancelled&&(it.cap.all!=null||chOf(o)===ch)).flatMap(o=>o.lines.filter(l=>l.itemId===itemId&&l.st==='waitlisted').map(l=>({o,l}))).sort((a,b)=>a.o.created<b.o.created?-1:1)[0];
+   if(!cand)break;cand.l.st='active';S.log.unshift(`${today().slice(5)} ${cand.l.ben} 遞補 ${it.name}，已通知繳費（之後用 LINE）`);
+  }
+  if(it.cap.all!=null)break;
+ }
+}
+
+/* ---------- 頂列 ---------- */
+let moreOpen=false;
+function renderTop(){
+ const dv=[['home','首頁'],...kindsOn().map(k=>[k.id,k.name])];
+ if(S.loggedIn)dv.push(['mine','我的登記']);
+ const av=[...S.kinds.map(k=>{const c=S.items.some(i=>i.kind===k.id&&i.months)?attnLines(k.id).filter(x=>caseOpen(x.l)).length:0;return [k.id,k.name+(c?` (${c})`:'')]}),['ledger','記帳'],['books','收據本'],['devotees','歸戶名冊'],['items','品項'],['kinds','種類'],['paym','收款方式'],['site','官網內容'],['audit','操作紀錄']];
+ $('foot-info').innerHTML=`<b>${T.name}（示範）</b>${esc(S.info.addr)}<br>電話：${esc(S.info.tel)}<br>開放時間：${S.info.hours?esc(S.info.hours):'待道場提供'}`;
+ $('foot-nav').innerHTML=[['about','關於道場'],...kindsOn().map(k=>[k.id,k.name]),['faq','常見問題']].map(([k,n])=>`<button data-tab="${k}">${esc(n)}</button>`).join('　');
+ const pv=[['pay','收款'],['sum','今日小結']];
+ const list=S.mode==='devotee'?dv:S.mode==='pos'?pv:av,cur=S.mode==='devotee'?S.view:S.mode==='pos'?S.posTab:S.adminTab;
+ document.body.classList.toggle('posmode',S.mode==='pos');
+ let vis=list,more=[];if(list.length>6){const pin=S.mode==='devotee'?list.filter(x=>x[0]==='mine'):[],rest=list.filter(x=>!pin.includes(x));vis=[...rest.slice(0,5-pin.length),...pin];more=rest.slice(5-pin.length)}
+ const tb=([k,n])=>`<button data-tab="${k}"${k===cur?' aria-current="page"':''}>${n}${k==='mine'&&S.cart.length?` (${S.cart.length})`:''}</button>`;
+ const inMore=more.some(([k])=>k===cur);
+ $('tabs').innerHTML=vis.map(tb).join('')+(more.length?`<button data-act="more" aria-haspopup="true" aria-expanded="${moreOpen}"${inMore?' aria-current="page"':''}>${inMore?esc(more.find(([k])=>k===cur)[1]):'更多'} ▾</button>`:'');
+ $('more').hidden=!(more.length&&moreOpen);$('more').innerHTML=more.map(tb).join('');
+ const allp=[...list,['about','關於道場'],['faq','常見問題']];const curName=((allp.find(([k])=>k===cur)||[0,'道場'])[1]).replace(/ \(\d+\)$/,'');
+ document.title=curName+'｜'+T.name;
+ $('who-line').textContent=S.mode==='devotee'?'官方網站（示範）':S.mode==='pos'?'櫃檯收款（示範人員）':'🔒 管理員（總務示範）';
+ const me=dev(S.meId);
+ $('acct-btn').textContent=S.loggedIn?me.name+' ▾':'登入 ▾';
+ $('menu').innerHTML=S.loggedIn?`<h4>🏠 我的登記 ${S.mode==='devotee'?'· 目前在這裡':''}</h4><button data-act="mode" data-v="devotee">回到網站 <span>${S.mode==='devotee'?'':'切換 ›'}</span></button><h4>🔒 管理員 ${S.mode==='admin'?'· 目前在這裡':''}</h4><button data-act="mode" data-v="admin">後台 <span>${S.mode==='admin'?'':'切換 ›'}</span></button><button data-act="mode" data-v="pos">櫃檯收款 <span>${S.mode==='pos'?'目前在這裡':'切換 ›'}</span></button><hr style="border:0;border-top:1px solid var(--line)"><button class="out" data-act="logout">登出</button>`:`<button data-act="login">用 LINE／Google 登入（示範）</button>`;
+ $('big-btn').setAttribute('aria-pressed',S.big);$('big-btn').textContent=S.big?'一般字體':'大字模式';
+ document.documentElement.classList.toggle('bigtext',S.big);
+}
+
+/* ---------- 前台：道場官網 ---------- */
+const lanternSvg=(cls='')=>`<svg class="lantern ${cls}" viewBox="0 0 320 240" role="img" aria-label="八角圖樣"><polygon points="160,20 226,47 253,113 226,179 160,206 94,179 67,113 94,47" fill="var(--red)" stroke="var(--gold)" stroke-width="5"/><polygon points="160,44 209,64 229,113 209,162 160,182 111,162 91,113 111,64" fill="none" stroke="#f4c46a" stroke-width="2" opacity=".7"/><text x="160" y="128" text-anchor="middle" font-size="44" fill="#fff4d6" font-family="Noto Serif TC,serif">唯心</text></svg>`;
+function sceneSvg(k){
+ const roof='<path d="M40 70 160 25 280 70" fill="none" stroke="var(--red)" stroke-width="10" stroke-linecap="round"/><rect x="70" y="70" width="180" height="90" fill="none" stroke="var(--red)" stroke-width="5"/>';
+ const s={door:roof+'<rect x="135" y="100" width="50" height="60" fill="var(--red)"/><circle cx="175" cy="132" r="3" fill="var(--gold)"/>',
+  urn:'<ellipse cx="160" cy="130" rx="60" ry="22" fill="var(--gold)"/><rect x="110" y="80" width="100" height="50" rx="10" fill="var(--gold)"/>'+[140,160,180].map(x=>`<line x1="${x}" y1="80" x2="${x}" y2="40" stroke="var(--red)" stroke-width="3"/><circle cx="${x}" cy="38" r="3" fill="#e0594f"/>`).join(''),
+  hall:roof+'<circle cx="160" cy="110" r="24" fill="var(--gold)"/><rect x="130" y="135" width="60" height="25" fill="var(--red)"/>',
+  lamp:[60,110,160,210,260].map(x=>`<ellipse cx="${x}" cy="100" rx="20" ry="26" fill="var(--red)"/><circle cx="${x}" cy="100" r="6" fill="#ffd77a"/>`).join('')+'<line x1="30" y1="70" x2="290" y2="70" stroke="var(--gold)" stroke-width="3"/>',
+  out:roof+'<path d="M160 165 C120 175 100 178 60 178" fill="none" stroke="var(--gold)" stroke-width="5" stroke-dasharray="10 8"/>'};
+ return `<svg viewBox="0 0 320 190" aria-hidden="true">${s[k]}</svg>`;
+}
+function itemCard(it){
+ const l=left(it,'online');
+ return `<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(it.name)}</h3><span class="tag">${kn(it.kind)}</span></div>
+ <div class="meta">${esc(it.period)}　${esc(it.desc)}</div>
+ <div class="price">${amtText(it)}${it.free?'':'<span class="meta">　示範金額，正式金額請道場填</span>'}</div>
+ <div class="meta">${l==null?'不限名額':l>0?`線上剩 ${l} 個名額`:'線上名額已滿，可以排候補或到道場現場登記'}</div>
+ ${S.loggedIn?`<button class="pri" data-act="add" data-id="${it.id}">${l===0?'排候補':'選要祈福的人'}</button>`:`<button data-act="login">登入後登記</button>`}</div>`;
+}
+function vHome(){
+ return `<section class="hero"><div><p style="color:var(--red);font-weight:700;margin:0 0 6px">禪機山唯心聖教分寺道場・彰化縣和美鎮</p><h1>${T.name}</h1>
+ <p>唯心聖教在彰化和美的道場，辦理祈安消災法會、易經風水課程與心靈講座（內容依公開資料整理，正式介紹請道場提供）。法會、課程、活動都可以先在網站登記，再到道場或轉帳繳費。</p>
+ <div class="row"><button class="pri" data-tab="dharma">法會登記</button><button data-tab="about">認識道場</button>${S.loggedIn?'':'<button data-act="login">用 LINE／Google 登入</button>'}</div></div>${lanternSvg()}</section>
+ <section class="band"><div class="info">
+  <div><b>開放時間</b>${tbd(S.info.hours)}<br><span class="meta">${esc(S.info.hoursNote)}</span></div>
+  <div><b>地址</b>${esc(S.info.addr)}</div>
+  <div><b>電話</b>${esc(S.info.tel)}<br><span class="meta">${esc(S.info.telNote)}</span></div>
+  <div><b>交通</b>${tbd(S.info.traffic)}</div>
+ </div></section>
+ <section class="sec"><h2>服務</h2><div class="grid">
+  ${kindsOn().map(k=>[k.id,k.title||k.name,k.home||'']).map(([k,t,d])=>`<div class="card"><h3>${esc(t)}</h3><p class="meta" style="flex:1">${esc(d)}</p><button data-tab="${k}">看${kn(k)}項目</button></div>`).join('')}
+ </div></section>
+ <section class="sec split"><div><h2>最新消息</h2><ul class="news">${S.news.filter(n=>n.on).sort((a,b)=>a.date<b.date?1:-1).slice(0,6).map(n=>`<li><time>${n.date}</time>${esc(n.text)}</li>`).join('')||'<li class="meta">目前沒有消息。</li>'}</ul></div>
+ <div class="panel"><h2>年度法會（農曆）</h2>${S.fests.filter(f=>f.on).map(f=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(f.date)}</span><b>${esc(f.name)}</b></div>`).join('')||'<p class="meta">目前沒有法會。</p>'}</div></section>`;
+}
+function vAbout(){
+ return `<h1>關於${T.name}</h1>
+ <section class="split"><div><h2>道場簡介</h2><p>${T.name}（英文名 Weixin Shengjiao Hemei Branch Temple）是唯心聖教在彰化縣和美鎮的分寺道場。公開資料顯示，道場辦理週年祈安消災法會、祈福餐會、易經風水學初級班、鬼谷文化古智今用暨心靈昇華講座與戶外教學。</p>
+ <p class="meta">成立時間、住持與法師、開放時間、交通與參拜規矩，目前沒有查到可靠來源，先空白，請道場提供後填入。</p>
+ <h2>唯心聖教</h2><p>唯心聖教由混元禪師在 1984 年於台中創立，以易經風水學為核心。教團在台灣設有約四十處分寺道場；總本山為南投縣國姓鄉的禪機山仙佛寺（這一點目前只有 Google 摘要與維基百科可佐證，請道場確認）。</p></div>
+ <div class="panel"><h2>聯絡資料</h2><div style="line-height:2"><b>地址</b>　${esc(S.info.addr)}<br><b>電話</b>　${esc(S.info.tel)}<br><b>開放時間</b>　${tbd(S.info.hours)}</div></div></section>
+ <section class="sec"><h2>常辦活動</h2><div class="gods">
+  <div class="card"><span class="tag" style="align-self:start">法會</span><h3>週年祈安消災法會</h3><p class="meta">2024 年公告的日期是國曆 1 月 12 日至 14 日（農曆臘月初十至十一），每年日期以道場最新公告為準。</p></div>
+  <div class="card"><span class="tag" style="align-self:start">點燈</span><h3>點燈祈福</h3><p class="meta">太歲燈、事業光明燈、文昌光明燈、藥師燈、闔家平安燈，功德金隨喜。農曆正月初九誦經開燈，十二月廿四日（子時）圓燈（依丁未年啟事，每年以道場公告為準）。</p></div>
+  <div class="card"><span class="tag" style="align-self:start">課程</span><h3>易經風水學初級班</h3><p class="meta">隸屬易經大學系統，曾在這個地址開班。開課日期與費用待道場提供。</p></div>
+  <div class="card"><span class="tag" style="align-self:start">講座</span><h3>鬼谷文化與心靈昇華講座</h3><p class="meta">古智今用主題講座。日期與費用待道場提供。</p></div>
+  <div class="card"><span class="tag" style="align-self:start">活動</span><h3>祈福餐會・戶外教學</h3><p class="meta">道場過往辦理過，是否固定舉辦待道場確認。</p></div>
+ </div></section>`;
+}
+function vKind(k){
+ return `<h1>${kn(k)}</h1><p style="color:var(--mute)">${esc(kd(k).tip||'')}</p><div class="grid">${S.items.filter(i=>i.kind===k&&i.on!==false).map(itemCard).join('')||'<p class="empty">目前沒有開放的項目。</p>'}</div>`;
+}
+function vFaq(){
+ return `<h1>常見問題</h1><div class="warnbox" style="margin-bottom:16px"><b>防詐提醒</b>：本道場不會打電話或傳訊息要你轉帳到其他帳戶。只收現場繳費，或網站公告的道場官方帳戶（帳戶待道場提供）。有疑問請打 04-756-6590 問櫃檯。</div>
+ ${faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}`;
+}
+function vMine(){
+ const me=dev(S.meId),mine=S.orders.filter(o=>o.devId===S.meId).slice().reverse();
+ const ct=S.cart.reduce((a,l)=>a+l.price*l.qty,0);
+ return `<h1>我的登記</h1>
+ <section class="split"><div class="panel"><h2>還沒送出（${S.cart.length} 項）</h2>
+ ${S.cart.length?`<div class="scroll"><table class="stack"><thead><tr><th>項目</th><th>祈福對象</th><th>備註</th><th class="num">金額</th><th></th></tr></thead><tbody>${S.cart.map((l,i)=>`<tr><td>${esc(item(l.itemId).name)}</td><td>${esc(l.ben)}</td><td>${esc([l.birth,l.pickup&&'供品'+l.pickup].filter(Boolean).join('，'))}</td><td class="num">${lineAmt(l)}</td><td><button class="sm" data-act="rmcart" data-i="${i}">移除</button></td></tr>`).join('')}</tbody></table></div>
+ <div class="row" style="justify-content:space-between;margin-top:12px"><div>合計 <span class="big">${money(ct)}</span></div><button class="pri" id="submit" data-act="submit">送出登記</button></div>`:`<p class="empty">還沒有選項目。到「點燈」「普渡」「課程」選要祈福的人。</p>`}
+ </div>
+ <div class="panel"><div class="row" style="justify-content:space-between"><h2 style="margin:0">家人名冊</h2><button class="sm" data-act="famadd">新增家人</button></div>
+ <p class="meta">建一次，之後登記直接勾選。只記姓名、關係、農曆生日。</p>
+ ${fam().map((f,i)=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span><b>${esc(f.name)}</b>　<span class="meta">${esc(f.rel)}・${f.birth?esc(f.birth):'<span style="color:var(--warn)">還沒填農曆生日</span>'}</span></span><span><button class="sm" data-act="famedit" data-i="${i}">修改</button> <button class="sm" data-act="famdel" data-i="${i}">刪除</button></span></div>`).join('')||'<p class="empty">還沒有家人資料。</p>'}
+ </div></section>
+ <section class="sec"><h2>已送出</h2>
+ <p class="meta">繳費方式：到道場櫃檯繳現金，或轉帳到網站公告的官方帳戶。本道場不會打電話要你轉帳到其他帳戶。</p>
+ ${mine.length?mine.map(o=>{const s=ost(o),t=total(o),p=paidOf(o),paid=['paid','fulfilled'].includes(s);return `<div class="card" style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><b>${o.id}</b>${tag(s)}</div>
+ <div>${o.lines.map(l=>`${esc(item(l.itemId).name)}・${esc(l.ben)}${l.st==='waitlisted'?'（候補中）':l.st==='cancelled'?'（已取消）':''}${l.seat?'・'+esc(kd(item(l.itemId).kind).slotLabel||'位置')+' '+esc(l.seat):''}${l.end?'・'+esc(l.start)+' ～ '+esc(l.end)+(l.times>1?'（已繳 '+paidTimes(o,l)+'／'+l.times+' 期）':''):''}`).join('<br>')}</div>
+ <div class="meta">合計 ${money(t)}，已繳 ${money(p)}　${s==='pending'?'請到道場或轉帳繳費，道場登記後會開收據。':''}${o.cancelled?'取消原因：'+esc(o.reason):''}</div>
+ <div class="row">${S.payments.filter(x=>x.orderId===o.id&&x.amount>0).map(x=>`<button class="sm" data-act="rcpt" data-id="${x.ledgerId}">收據 ${rcptNo(S.ledger.find(e=>e.id===x.ledgerId))}</button>`).join('')}
+ ${paid?o.lines.map((l,i)=>kd(item(l.itemId).kind).cert&&l.st==='active'?`<button class="sm" data-act="cert" data-o="${o.id}" data-i="${i}">感謝狀・${esc(l.ben)}</button>`:'').join(''):''}
+ ${['pending','waitlisted'].includes(s)?`<button class="sm" data-act="cancel" data-id="${o.id}">取消這張登記</button>`:''}</div></div>`}).join(''):'<p class="empty">還沒有登記紀錄。</p>'}</section>
+ <p class="meta">登入身分：${esc(me.name)}（${me.id}）</p>`;
+}
+
+/* ---------- 後台 ---------- */
+function linesOf(k){return S.orders.flatMap(o=>o.lines.map((l,i)=>({o,l,i}))).filter(x=>item(x.l.itemId).kind===k)}
+function capCell(it){if(it.cap==null)return'<div class="meta">不限名額</div>';if(it.cap.all!=null){const u=usedFor(it);return `<div class="big">${u} / ${it.cap.all}</div><div class="bar"><i style="width:${Math.min(100,u/it.cap.all*100)}%"></i></div>`}
+ return ['online','onsite'].map(ch=>{const u=usedFor(it,ch),c=it.cap[ch];return `<div class="meta">${chName[ch]} ${u} / ${c}</div><div class="bar" style="margin-bottom:4px"><i style="width:${c?Math.min(100,u/c*100):0}%"></i></div>`}).join('')}
+function vAdminKind(k){
+ const timed=S.items.some(i=>i.kind===k&&i.months),f=(['soon','exp','arr'].includes(S.filter)&&!timed)?'all':S.filter;
+ let rows=linesOf(k).filter(x=>f==='all'||(f==='cancelled'?(ost(x.o)==='cancelled'||x.l.st==='cancelled'):ost(x.o)===f)||(f==='waitlisted'&&x.l.st==='waitlisted')||(['soon','exp','arr'].includes(f)&&termSt(x.o,x.l)?.k===f));
+ const cnt={ok:0,soon:0,exp:0,arr:0,new:0,done:0};if(timed)linesOf(k).forEach(x=>{const t=termSt(x.o,x.l);if(t)cnt[t.k]++});
+ const seatMax=kd(k).slotMax||0,seatUsed=new Set(linesOf(k).filter(x=>!x.o.cancelled&&x.l.st==='active'&&x.l.seat&&(!x.l.end||x.l.end>=today())).map(x=>x.l.seat)).size;
+ const yv=S.yview||'grid';if(timed&&(yv==='grid'||yv==='notice'))return `<div class="row" style="justify-content:space-between"><h1>${kn(k)}登記</h1><div class="row"><button class="pri" data-act="proxy" data-k="${k}">代登記（現場／郵寄／傳真／電話）</button></div></div>${yStats(k)}${yTabs(k)}${yv==='grid'?yGrid(k):yNotice(k)}`;
+ const K=kd(k),extra=K.extra==='slot'?(K.slotLabel||'位置'):K.extra==='attend'?'出席':'備註';
+ const sel=S.orders.find(o=>o.id===S.selOrder);
+ return `<div class="row" style="justify-content:space-between"><h1>${kn(k)}登記</h1><div class="row"><button class="sm" data-act="print-list" data-k="${k}">${K.extra==='attend'?'列印簽到表':'列印名單'}</button>${S.items.some(i=>i.kind===k&&i.plaque)?`<button class="sm" data-act="print-plaque" data-v="sum">列印薦牌總表</button><button class="sm" data-act="print-plaque" data-v="card">列印薦牌</button>`:''}${K.extra==='slot'?`<button class="sm" data-act="print-tags" data-k="${k}">列印名牌</button>`:''}<button class="pri" data-act="proxy" data-k="${k}">代登記（現場／郵寄／傳真／電話）</button></div></div>
+ ${timed?yStats(k)+yTabs(k):''}
+ <div class="stats">${S.items.filter(i=>i.kind===k).map(it=>`<div><div><b>${esc(it.name)}</b></div>${capCell(it)}</div>`).join('')}</div>
+ <div class="chips">${['all','pending','partial','paid','waitlisted','cancelled',...(timed?['soon','exp','arr']:[])].map(s=>`<button class="sm" data-act="filter" data-v="${s}" aria-pressed="${f===s}">${s==='all'?'全部':s==='soon'?(S.noticeDays||30)+' 天內到期':s==='exp'?'已到期':s==='arr'?'欠繳':stName[s]}</button>`).join('')}</div>
+ <div class="split"><div class="scroll"><table class="stack"><thead><tr><th>單號</th><th>信眾・管道</th><th>項目・祈福對象</th><th>${extra}</th>${timed?'<th>到期（國曆）</th>':''}<th>狀態</th></tr></thead><tbody>
+ ${rows.length?rows.map(({o,l})=>`<tr data-pick="${o.id}" class="${o.id===S.selOrder?'sel':''}"><td>${o.id}</td><td>${esc(dev(o.devId).name)}<br><span class="meta">${srcName(o)}</span></td><td>${esc(item(l.itemId).name)}・${esc(l.ben)}</td><td>${K.extra==='slot'?esc(l.seat||'未指定'):K.extra==='attend'?(l.att?'✓ 已出席':'—'):'—'}</td>${timed?`<td>${l.end?esc(l.end)+'<br>'+stTag(termSt(o,l)):'—'}</td>`:''}<td>${l.st==='cancelled'?tag('cancelled'):l.st==='waitlisted'?tag('waitlisted'):tag(ost(o))}</td></tr>`).join(''):`<tr><td colspan="6" class="empty">沒有符合的登記。</td></tr>`}
+ </tbody></table></div>
+ <aside class="panel">${sel?vOrderDetail(sel):'<p class="empty">點左邊一筆，看登記單內容、登記收款。</p>'}
+ <h3 style="margin-top:20px">最近通知</h3><ul class="log">${S.log.slice(0,5).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></aside></div>`;
+}
+function vOrderDetail(o){
+ const s=ost(o),t=total(o),p=paidOf(o),d=dev(o.devId);
+ return `<div class="row" style="justify-content:space-between"><h2 style="margin:0">${o.id}</h2>${tag(s)}</div>
+ <p class="meta">${esc(d.name)}・${esc(d.phone||'')}・${esc(o.source)}・${o.created}</p>
+ ${o.lines.map((l,i)=>{const it=item(l.itemId);return `<div class="card" style="margin-bottom:8px"><b>${esc(it.name)}</b><div class="meta">${it.plaque?'牌位':it.qtyAsk?'報名人':'祈福對象'} ${esc(l.ben)}${l.birth?'・'+esc(l.birth):''}・${lineAmt(l)}${l.end?'・'+esc(l.start)+' ～ '+esc(l.end)+(l.times>1?'・已繳 '+paidTimes(o,l)+'／'+l.times+' 期'+(paidTimes(o,l)<l.times&&paidOf(o)>0?'，下次繳費日 '+addM(l.start,paidTimes(o,l)):''):''):''}${l.qty>1?'（'+l.qty+(it.qtyAsk?' 桌':' 份')+'）':''}${l.cat&&l.cat!=='一般'?'・'+esc(l.cat):''}${tsTag(l,it)}${l.st==='waitlisted'?'・候補中（不計入金額）':''}${l.st==='cancelled'?'・已取消：'+esc(l.reason||''):''}${l.pickup?'・供品'+esc(l.pickup):''}</div>
+ ${l.free&&l.st==='active'&&!o.cancelled&&paidOf(o)===0?`<button class="sm" data-act="amt" data-o="${o.id}" data-i="${i}">${l.price?'改供養金':'填供養金'}</button>`:''}${!o.cancelled&&l.st!=='cancelled'?` <button class="sm" data-act="line-edit" data-o="${o.id}" data-i="${i}">改姓名</button>`:''}
+ ${l.end&&!o.cancelled&&l.st==='active'?`<div class="row"><label>開始日（國曆）<input id="ts-${i}" type="date" value="${esc(l.start)}"></label><label>到期日（國曆）<input id="te-${i}" type="date" value="${esc(l.end)}"></label><button class="sm" data-act="term-save" data-o="${o.id}" data-i="${i}">存日期</button><button class="sm" data-act="renew" data-o="${o.id}" data-i="${i}">續點</button></div>`:''}
+ ${(()=>{const K=kd(it.kind);if(o.cancelled||l.st==='cancelled')return '';if(K.extra==='slot')return `<div class="row"><label>${esc(K.slotLabel||'位置')}<input id="seat-${i}" value="${esc(l.seat||'')}" placeholder="${esc(K.slotPh||'')}"></label>${K.slotMax?`<button class="sm" data-act="seat-auto" data-o="${o.id}" data-i="${i}">排下一個空位</button>`:''}<button class="sm" data-act="seat" data-o="${o.id}" data-i="${i}">存${esc(K.slotLabel||'位置')}</button><button class="sm" data-act="cancel-line" data-o="${o.id}" data-i="${i}">取消這一位</button></div>`;if(K.extra==='attend'&&l.st==='active')return `<div class="row"><label class="chk"><input type="checkbox" data-act="att" data-o="${o.id}" data-i="${i}" ${l.att?'checked':''}> 已出席</label><button class="sm" data-act="cancel-line" data-o="${o.id}" data-i="${i}">取消這一位</button></div>`;return `<button class="sm" data-act="cancel-line" data-o="${o.id}" data-i="${i}">取消這一位</button>`})()}</div>`}).join('')}
+ ${noAmt(o)&&!o.cancelled?'<p style="color:var(--red)">有隨喜項目還沒填供養金，填好才能收款。</p>':''}
+ <p>合計 <b>${money(t)}</b>　已繳 <b>${money(p)}</b>　${t-p>0&&!o.cancelled?`還差 <b style="color:var(--red)">${money(t-p)}</b>`:''}</p>
+ ${o.cancelled?`<p class="meta">取消原因：${esc(o.reason)}</p>`:`<div class="row">${t-p>0?`<button class="pri" data-act="pay" data-id="${o.id}">登記收款</button>`:''}${s==='paid'?`<button data-act="done" data-id="${o.id}">標記已完成</button>`:''}<button data-act="cancel" data-id="${o.id}">取消</button>${paidOf(o)===0?`<button data-act="ord-del" data-id="${o.id}" style="color:var(--red)">刪除登記</button>`:''}</div>`}
+ ${S.payments.filter(x=>x.orderId===o.id).map(x=>{const e=S.ledger.find(y=>y.id===x.ledgerId);return `<div class="meta" style="margin-top:8px">${x.date} ${x.amount<0?'退款':'收'} ${money(Math.abs(x.amount))}（${x.method}） ${e.receipt?`<button class="sm" data-act="rcpt" data-id="${e.id}">收據 ${rcptNo(e)}</button>`:''}${e.refundNo?' 退款單 '+e.refundNo:''}</div>`}).join('')}`;
+}
+function vLedger(){
+ const cm=today().slice(0,7),ms=mons(),lm=S.lmon==='all'||ms.includes(S.lmon)?S.lmon:cm,yv=S.lview==='year'&&lm!=='all',yr=(lm==='all'?cm:lm).slice(0,4);
+ const pre=yv?yr:lm==='all'?'':lm;
+ const rows=S.ledger.filter(e=>e.date.startsWith(pre));
+ const corrected=new Set(S.ledger.filter(e=>e.corrects).map(e=>e.corrects));
+ const sum=(dir,list=rows)=>list.filter(e=>e.dir===dir).reduce((a,e)=>a+e.amount,0);
+ const inM=sum('in'),outM=sum('out');
+ const bySub={};rows.forEach(e=>{const k=(e.dir==='in'?'收入・':'支出・')+e.subject;bySub[k]=(bySub[k]||0)+e.amount});
+ const mx=Math.max(1,...Object.values(bySub).map(Math.abs));
+ const label=yv?yr+' 年':lm==='all'?'全部':lm;
+ const yearTbl=()=>`<table class="stack"><thead><tr><th>月份</th><th class="num">收入</th><th class="num">支出</th><th class="num">結餘</th><th></th></tr></thead><tbody>${Array.from({length:12},(_,i)=>{const m=yr+'-'+String(i+1).padStart(2,'0'),l=S.ledger.filter(e=>e.date.startsWith(m)),a=sum('in',l),b=sum('out',l);return `<tr><td>${m}</td><td class="num">${money(a)}</td><td class="num">${money(b)}</td><td class="num">${money(a-b)}</td><td>${isClosed(m+'-01')?'🔒 已關帳':''}</td></tr>`}).join('')}<tr><th>${yr} 合計</th><th class="num">${money(inM)}</th><th class="num">${money(outM)}</th><th class="num">${money(inM-outM)}</th><th></th></tr></tbody></table>`;
+ const entTbl=()=>`<table class="stack"><thead><tr><th>編號・日期</th><th>科目</th><th>對象・來源</th><th class="num">金額</th><th></th></tr></thead><tbody>
+ ${rows.slice().reverse().map(e=>`<tr class="${corrected.has(e.id)?'strike':''}"><td>${e.id}<br><span class="meta">${e.date}${isClosed(e.date)?' 🔒':''}</span></td><td>${e.dir==='in'?'收入':'支出'}・${esc(e.subject)}${e.corrects?`<br><span class="meta">更正 ${e.corrects}：${esc(e.reason)}</span>`:''}${e.refundNo?`<br><span class="meta">退款單 ${e.refundNo}</span>`:''}</td><td>${esc(e.payer||'—')}<br><span class="meta">${esc(e.ref||'直接記帳')}・${esc(e.pm||e.method)}・${esc(e.by)}${e.note?'・'+esc(e.note):''}</span></td><td class="num">${money(e.amount)}</td><td>${e.receipt?`<button class="sm" data-act="rcpt" data-id="${e.id}">收據${S.rcptVoid[e.receipt]?'（已重開）':''}</button>`:''}${!e.corrects&&!corrected.has(e.id)?` <button class="sm" data-act="fix" data-id="${e.id}">更正</button>`:''}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">這段期間沒有帳。</td></tr>'}
+ </tbody></table>`;
+ const lastShifts=S.shifts.slice(-5).reverse();
+ return `<div class="row" style="justify-content:space-between"><h1>記帳</h1><div class="row"><button class="pri" data-act="entry" data-v="in">記一筆收入</button><button data-act="entry" data-v="out">記一筆支出</button></div></div>
+ <p style="color:var(--mute)">帳本只能新增、不能改或刪；記錯了按「更正」，系統另記一筆沖銷並寫原因。法會、活動、課程的收款會自動記進來；取消後的退款也會自動記一筆支出。</p>
+ <div class="row" style="margin-bottom:12px"><label style="max-width:200px">看哪一段<select id="l-mon"><option value="all" ${lm==='all'?'selected':''}>全部</option>${ms.map(m=>`<option ${m===lm?'selected':''}>${m}</option>`).join('')}</select></label>
+  <div class="chips" style="align-self:end"><button class="sm" data-act="lview" data-v="month" aria-pressed="${!yv}">月報</button><button class="sm" data-act="lview" data-v="year" aria-pressed="${yv}" ${lm==='all'?'disabled':''}>年報</button></div>
+  <div class="row" style="align-self:end;margin-left:auto"><button class="sm" data-act="rpt-print">列印${yv?'年報':'月報'}</button><button class="sm" data-act="csv">匯出 Excel（CSV）</button></div></div>
+ <div class="stats"><div><div class="meta">${label} 收入</div><div class="big" style="color:var(--ok)">${money(inM)}</div></div><div><div class="meta">${label} 支出</div><div class="big" style="color:var(--red)">${money(outM)}</div></div><div><div class="meta">${label} 結餘</div><div class="big">${money(inM-outM)}</div></div></div>
+ <div class="split"><div class="scroll">${yv?yearTbl():entTbl()}</div>
+ <aside class="panel"><h2>${label} 各科目</h2>${Object.entries(bySub).map(([k,v])=>`<div style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><span>${esc(k)}</span><b>${money(v)}</b></div><div class="bar"><i style="width:${Math.abs(v)/mx*100}%;background:${k.startsWith('收入')?'var(--ok)':'var(--red)'}"></i></div></div>`).join('')||'<p class="empty">沒有資料。</p>'}
+ <p class="meta">科目是示範用，正式使用前請道場會計確認。</p>
+ <h3 style="margin-top:20px">月結關帳</h3>
+ <p class="meta">${S.closedThru?`🔒 已關帳到 <b>${S.closedThru}</b>（含以前）：不能再手動記帳，更正記在本月。`:'還沒有關過帳。'}</p>
+ <div class="row"><button class="sm" data-act="close-new">關帳</button>${S.closedThru?'<button class="sm" data-act="close-undo">解除關帳（最高管理者）</button>':''}</div>
+ ${S.closings.length?`<ul class="log">${S.closings.slice(-4).reverse().map(c=>`<li>${c.month}：收 ${money(c.inc)}・支 ${money(c.out)}・結 ${money(c.inc-c.out)}（${c.at}）</li>`).join('')}</ul>`:''}
+ <h3 style="margin-top:20px">櫃檯交班紀錄</h3>
+ ${lastShifts.length?`<ul class="log">${lastShifts.map(s=>`<li>${s.at}：應有 ${money(s.expected)}，實點 ${money(s.counted)}，${s.diff===0?'<b style="color:var(--ok)">帳對得上</b>':`<b style="color:var(--red)">差 ${money(s.diff)}</b>・${esc(s.note)}`}</li>`).join('')}</ul>`:'<p class="meta">還沒有交班紀錄。</p>'}
+ </aside></div>`;
+}
+const usedAny=it=>S.orders.some(o=>o.lines.some(l=>l.itemId===it.id));
+const capText=it=>it.cap==null?'不限':it.cap.all!=null?`${usedFor(it)} / ${it.cap.all}`:`線上 ${usedFor(it,'online')} / ${it.cap.online}<br>現場 ${usedFor(it,'onsite')} / ${it.cap.onsite}`;
+function vItems(){
+ return `<div class="row" style="justify-content:space-between"><h1>品項</h1><button class="pri" data-act="it-new">新增品項</button></div>
+ <p style="color:var(--mute)">法會、活動、課程共用同一份品項表，按「修改」可以改全部內容。下架後官網和櫃檯就看不到，已登記的不受影響；改價格也不影響已經登記的人。</p>
+ ${S.kinds.map(x=>x.id).map(k=>`<h2 style="margin-top:20px">${esc(kn(k))}${kd(k).on===false?'（種類已下架）':''}</h2><div class="scroll"><table class="stack"><thead><tr><th>名稱</th><th>期間</th><th>價格</th><th>名額（已用／上限）</th><th>要農曆生日</th><th>狀態</th><th></th></tr></thead><tbody>
+ ${S.items.filter(i=>i.kind===k).map(it=>`<tr><td><b>${esc(it.name)}</b><br><span class="meta">${esc(it.desc)}</span></td><td>${esc(it.period)}</td><td>${amtText(it)}</td><td>${capText(it)}</td><td>${it.needBirth?'要':'不用'}</td><td>${it.on===false?'<span class="tag st-cancelled">下架</span>':'<span class="tag st-paid">上架</span>'}</td><td><button class="sm" data-act="it-edit" data-id="${it.id}">修改</button></td></tr>`).join('')||`<tr><td colspan="7" class="empty">還沒有${kn(k)}品項。</td></tr>`}
+ </tbody></table></div>`).join('')}`;
+}
+function itemDlg(it,draft){
+ const isNew=!it;it=it||{kind:S.kinds[0]?.id,name:'',period:'',desc:'',price:0,cap:null,needBirth:false,on:true};
+ const mode=it.cap==null?'none':it.cap.all!=null?'all':'split',used=!isNew&&usedAny(it);
+ openDlg(`<h2>${isNew?'新增品項':'修改品項'}</h2>
+ <div class="row"><label>種類<select id="f-k" ${used?'disabled':''}>${S.kinds.map(x=>[x.id,x.name]).map(([k,v])=>`<option value="${k}" ${it.kind===k?'selected':''}>${v}</option>`).join('')}</select></label><label>價格（元，免費填 0）<input id="f-pr" type="number" min="0" step="10" value="${it.price}"></label></div>
+ ${used?'<p class="meta">已經有人登記，種類不能改。</p>':''}
+ <div class="row" style="margin-top:4px"><button class="sm" data-act="it-knew" ${used?'disabled':''}>＋ 新增種類</button><button class="sm" data-act="it-kedit">修改／刪除這個種類</button></div>
+ <label>名稱<input id="f-nm" value="${esc(it.name)}" placeholder="例：週年祈安消災法會"></label>
+ <label>期間<input id="f-pd" value="${esc(it.period)}" placeholder="例：2027/01/09 起共 4 次"></label>
+ <label>說明（官網和櫃檯會顯示）<input id="f-ds" value="${esc(it.desc)}"></label>
+ <label>名額<select id="f-cm"><option value="none" ${mode==='none'?'selected':''}>不限名額</option><option value="split" ${mode==='split'?'selected':''}>線上、現場分開算</option><option value="all" ${mode==='all'?'selected':''}>線上、現場合計</option></select></label>
+ <div class="row" id="f-capsplit" ${mode==='split'?'':'hidden'}><label>線上上限${isNew?'':`（已用 ${usedFor(it,'online')}）`}<input id="f-co" type="number" min="0" value="${it.cap?.online??''}"></label><label>現場上限${isNew?'':`（已用 ${usedFor(it,'onsite')}）`}<input id="f-cs" type="number" min="0" value="${it.cap?.onsite??''}"></label></div>
+ <div class="row" id="f-capall" ${mode==='all'?'':'hidden'}><label>合計上限${isNew?'':`（已用 ${usedFor(it)}）`}<input id="f-ca" type="number" min="0" value="${it.cap?.all??''}"></label></div>
+ <div class="row"><label>有效期限（月，沒有期限留空）<input id="f-mo" type="number" min="1" value="${it.months||''}"></label><label>分幾期繳（一次付清填 1；價格是每期金額）<input id="f-tm" type="number" min="1" value="${it.times||1}"></label></div>
+ <label class="chk"><input type="checkbox" id="f-nb" ${it.needBirth?'checked':''}> 要填祈福對象的農曆生日</label>
+ <label class="chk"><input type="checkbox" id="f-fr" ${it.free?'checked':''}> 功德金隨喜（不定價，登記時再填金額）</label>
+ <label class="chk"><input type="checkbox" id="f-pq" ${it.plaque?'checked':''}> 會印薦牌（牌位、蓮位）</label>
+ <label class="chk"><input type="checkbox" id="f-on" ${it.on!==false?'checked':''}> 上架（官網和櫃檯看得到）</label>
+ ${!isNew&&!used?`<button class="sm" data-act="it-del" data-id="${it.id}" style="color:var(--red);margin-top:8px">刪除這個品項（還沒有人登記才可以）</button>`:''}
+ <p id="f-err" style="color:var(--red)"></p>`,()=>{
+  const v=id=>$(id).value.trim(),num=id=>v(id)===''?NaN:Math.round(+v(id)),err=m=>{$('f-err').textContent=m;return false};
+  const kind=used?it.kind:v('f-k'),name=v('f-nm'),price=num('f-pr'),cm=v('f-cm');
+  if(!name)return err('請填名稱');
+  if(S.items.some(x=>x!==it&&x.kind===kind&&x.name===name))return err(kn(kind)+'已經有「'+name+'」了');
+  if(!(price>=0))return err('價格要是 0 或正整數');
+  const mo=v('f-mo')===''?0:Math.round(+v('f-mo')),tm=v('f-tm')===''?1:Math.round(+v('f-tm'));
+  if(!(mo>=0))return err('有效期限要是正整數，或留空');if(!(tm>=1))return err('分幾期至少 1 期');if(tm>1&&!mo)return err('分期繳要填有效期限');if(mo&&tm>mo)return err('期數不能比月數多');
+  let cap=null;
+  if(cm==='split'){const o=num('f-co'),c=num('f-cs');if(!(o>=0&&c>=0))return err('請填線上和現場上限');if(!isNew&&(o<usedFor(it,'online')||c<usedFor(it,'onsite')))return err('上限不能比已經登記的人數少');cap={online:o,onsite:c}}
+  if(cm==='all'){const a=num('f-ca');if(!(a>=1))return err('請填合計上限');if(!isNew&&a<usedFor(it))return err('上限不能比已經登記的人數少（'+usedFor(it)+'）');cap={all:a}}
+  const rec={kind,name,period:v('f-pd'),desc:v('f-ds'),price,cap,needBirth:$('f-nb').checked,on:$('f-on').checked,free:$('f-fr').checked,plaque:$('f-pq').checked,months:mo,times:tm};if(rec.free){rec.price=0;rec.times=1}
+  if(isNew)S.items.push({id:'I'+Date.now(),...rec});else Object.assign(it,rec);
+  if(!isNew&&cap)promote(it.id);
+  render();toast(isNew?'已新增「'+name+'」':'已存「'+name+'」');
+ },isNew?'新增':'存');
+ dlg._item=it&&!isNew?it:null;
+ if(draft){const set=(id,v)=>{if($(id)&&v!=null)$(id).value=v};
+  if($('f-k')&&draft.kind&&S.kinds.some(k=>k.id===draft.kind))$('f-k').value=draft.kind;
+  set('f-nm',draft.name);set('f-mo',draft.mo);set('f-tm',draft.tm);set('f-pr',draft.price);set('f-pd',draft.period);set('f-ds',draft.desc);set('f-co',draft.co);set('f-cs',draft.cs);set('f-ca',draft.ca);
+  if(draft.cm){$('f-cm').value=draft.cm;$('f-capsplit').hidden=draft.cm!=='split';$('f-capall').hidden=draft.cm!=='all'}
+  $('f-nb').checked=!!draft.nb;if($('f-fr'))$('f-fr').checked=!!draft.fr;if($('f-pq'))$('f-pq').checked=!!draft.pq;$('f-on').checked=draft.on!==false;}
+}
+function itemDraft(){const v=id=>$(id)?.value;return {kind:v('f-k'),name:v('f-nm'),price:v('f-pr'),period:v('f-pd'),desc:v('f-ds'),cm:v('f-cm'),co:v('f-co'),cs:v('f-cs'),ca:v('f-ca'),nb:$('f-nb')?.checked,on:$('f-on')?.checked,fr:$('f-fr')?.checked,pq:$('f-pq')?.checked,mo:v('f-mo'),tm:v('f-tm')}}
+
+/* ---------- 櫃檯收款：大字、一步一件事、確認才收 ---------- */
+const P0=()=>({step:'find',q:'',devId:null,sel:[],cart:[],method:'',recv:'',last5:'',addItem:null,done:null});
+const pmOn=()=>S.payMethods.filter(m=>m.on);
+const pmOf=id=>S.payMethods.find(m=>m.id===id);
+const pmText=(m,code)=>m.type==='ref'&&code?`${m.name}（${m.refLabel} ${code}）`:m.name;
+const POS_BY='櫃檯（示範人員）';
+const mask=p=>String(p).replace(/^(\d{4})-?(\d{3})-?(\d{3})$/,'$1-***-$3');
+const dueOf=o=>Math.max(0,total(o)-paidOf(o));
+const unpaid=id=>S.orders.filter(o=>o.devId===id&&!o.cancelled&&dueOf(o)>0);
+const posNoAmt=()=>S.pos.cart.some(c=>c.free&&!c.price);
+const posDue=()=>S.pos.cart.reduce((a,c)=>a+(c.times>1?c.unit:c.price),0)+S.pos.sel.map(i=>S.orders.find(o=>o.id===i)).filter(Boolean).reduce((a,o)=>a+nextDue(o),0);
+const posFam=()=>S.family[S.pos.devId]||(S.family[S.pos.devId]=[]);
+const posLeft=it=>{const l=left(it,'onsite');return l==null?null:l-S.pos.cart.filter(c=>c.itemId===it.id).length};
+function posSteps(){const st=['find','svc','ppl','pay','confirm','done'],nm=['找信眾','選服務','選人','收款','確認','完成'],i=st.indexOf(S.pos.step);return `<ol class="steps">${nm.map((n,j)=>`<li class="${j<i?'past':j===i?'now':''}">${j+1}. ${n}</li>`).join('')}</ol>`}
+function resHtml(q){
+ if(!q)return '<p class="pnote">例如輸入 0001，或輸入名字的一個字。</p>';
+ const res=S.devotees.filter(d=>d.name.includes(q)||d.phone.replace(/\D/g,'').endsWith(q));
+ if(!res.length)return `<p class="pnote">找不到「${esc(q)}」。請再確認，或按下面「新信眾」。</p>`;
+ return res.map(d=>`<button class="pcard" data-act="p-dev" data-id="${d.id}"><span class="pc-main"><b style="font-size:28px">${esc(d.name)}</b><small>${mask(d.phone)}・${d.id}</small></span><span class="pnote">家人 ${(S.family[d.id]||[]).length} 位</span></button>`).join('');
+}
+function vPos(){
+ const P=S.pos,d=P.devId&&dev(P.devId);let h='';
+ if(P.step==='find'){
+  h=`<h1>誰要繳費？</h1><label class="plabel">輸入手機末 4 碼或姓名<input id="p-q" class="pin" value="${esc(P.q)}" autocomplete="off" inputmode="search"></label><div id="p-res">${resHtml(P.q.trim())}</div><button class="pbig ghost" data-act="p-newdev">＋ 新信眾（第一次來）</button>`;
+ }else if(P.step==='svc'){
+  const list=unpaid(d.id),sum=posDue();
+  h=`<h1>${esc(d.name)}：要辦什麼？</h1><p class="pnote">${mask(d.phone)}・點一項服務，下一步選要替誰辦（用現場名額）</p>
+  ${kindsOn().map(x=>x.id).map(k=>`<h2 style="margin-top:20px">${esc(kn(k))}</h2><div class="pgrid2">${S.items.filter(i=>i.kind===k&&i.on!==false).map(it=>{const l=posLeft(it),n=P.cart.filter(c=>c.itemId===it.id).length;return `<button class="pbig ${n?'on':''}" data-act="p-item" data-id="${it.id}" ${l===0?'disabled':''}>${esc(it.name)}<br><span style="font-size:20px;font-weight:400">${perText(it)}${l===0?'・現場名額已滿':''}${n?`・已選 ${n} 位`:''}</span></button>`}).join('')}</div>`).join('')}
+  <h2 style="margin-top:28px">這次要收</h2>
+  ${P.cart.length?P.cart.map((c,i)=>`<div class="pcard"><span class="pc-main">${esc(item(c.itemId).name)}・${esc(c.ben)}<small>${esc(c.birth||'')}</small></span>${c.free?`<button class="sm" data-act="p-amt" data-i="${i}" style="font-size:20px;min-height:48px">${c.price?money(c.price)+'（改）':'填供養金'}</button>`:`<b>${c.times>1?money(c.unit)+'<small>（第 1 期，共 '+c.times+' 期）</small>':money(c.price)}</b>`}<button class="sm" data-act="p-rm" data-i="${i}" aria-label="移除">移除</button></div>`).join(''):''}
+  ${!P.cart.length&&!P.sel.length?'<p class="pnote">還沒選。點上面的服務開始。</p>':''}
+  ${list.length?`<details style="margin-top:24px;font-size:20px" ${P.sel.length?'open':''}><summary>這位有 ${list.length} 筆網路登記還沒繳（少見，信眾有提到才打開）</summary><p class="pnote">要一起收才勾，沒勾就不收。</p>${list.map(o=>{const on=P.sel.includes(o.id);return `<button class="pcard ${on?'on':''}" data-act="p-toggle" data-id="${o.id}" aria-pressed="${on}"><span class="pcheck">${on?'✓':''}</span><span class="pc-main">${o.lines.filter(l=>l.st==='active').map(l=>esc(item(l.itemId).name)+'・'+esc(l.ben)).join('<br>')}<small>${o.id}${paidOf(o)>0?'・已繳 '+money(paidOf(o)):''}</small></span><b>${money(nextDue(o))}</b></button>`}).join('')}</details>`:''}
+  <div class="pbar"><div class="pnote">這次要收<br><span class="pamt" style="color:var(--ink)">${money(sum)}</span>${posNoAmt()?'<br><span style="color:var(--red);font-size:20px">先填供養金</span>':''}</div><button class="pbig go" data-act="p-go" data-v="pay" ${sum&&!posNoAmt()?'':'disabled'}>下一步：收款 ›</button></div>
+  <button class="pback" data-act="p-reset">‹ 換一位信眾（這次選的不會留下）</button>`;
+ }else if(P.step==='ppl'){
+  const it=item(P.addItem),fl=posFam(),inCart=P.cart.filter(c=>c.itemId===it.id).map(c=>c.ben);
+  h=`<h1>${esc(it.name)}：替誰${esc(kd(it.kind).verb||'辦')}？</h1><p class="pnote">從家人資料一位一位勾選，沒有預設。每位 ${amtText(it)}${it.needBirth?'，要有農曆生日':''}。</p>
+  ${fl.length?fl.map((f,i)=>{const nb=it.needBirth&&!f.birth,dup=!it.qtyAsk&&inCart.includes(f.name);return `<div class="pcard"><label style="display:flex;align-items:center;gap:16px;flex:1;cursor:${nb||dup?'default':'pointer'};color:var(--ink);font-size:22px"><input type="checkbox" class="p-fam" value="${i}" ${nb||dup?'disabled':''} style="width:40px;min-height:40px;flex:none"><span class="pc-main">${esc(f.name)}<small>${esc(f.rel)}・${f.birth?esc(f.birth):'<span class="pbad">沒有農曆生日</span>'}${dup?'・已經選過':''}</small></span></label><button class="sm" data-act="p-famedit" data-i="${i}">${nb?'補生日':'修改'}</button></div>`}).join(''):'<p class="pnote">這位還沒有家人資料，按下面新增。</p>'}
+  <button class="pbig ghost" data-act="p-famnew">＋ 新增家人（存進資料庫，下次直接勾）</button>
+  <p class="pmsg pbad" id="p-err"></p>
+  <button class="pbig go" data-act="p-pplok">加入這次要收（<span id="p-cnt">0</span> 位）</button>
+  <button class="pback" data-act="p-go" data-v="svc">‹ 不選了，回選服務</button>`;
+ }else if(P.step==='pay'){
+  const due=posDue(),r=+P.recv||0,m=pmOf(P.method),ms=pmOn();
+  const ok=!m?false:m.type==='cash'?r>=due:m.type==='ref'?P.last5.length===m.refLen:true;
+  h=`<h1>怎麼付？</h1><p class="pnote">應收</p><div class="pamt">${money(due)}</div>
+  <div class="pgrid2" style="margin-top:16px">${ms.map(x=>`<button class="pbig ${P.method===x.id?'on':''}" data-act="p-method" data-v="${x.id}" aria-pressed="${P.method===x.id}">${esc(x.name)}</button>`).join('')}</div>
+  ${m&&m.type==='cash'?`<div class="pgrid2" style="margin-top:20px"><div><p class="pnote" style="margin:0">收到</p><div class="pamt">${money(r)}</div></div><div><p class="pnote" style="margin:0">${r>=due?'要找零':'還差'}</p><div class="pamt ${r>=due?'pgood':'pbad'}">${money(Math.abs(r-due))}</div></div></div>
+   <div class="pquick"><button data-act="p-set" data-v="${due}">剛好 ${money(due)}</button>${[500,1000,2000,5000].filter(v=>v>due).slice(0,3).map(v=>`<button data-act="p-set" data-v="${v}">${money(v)}</button>`).join('')}</div>
+   <div class="pkeys">${['1','2','3','4','5','6','7','8','9','清除','0','00'].map(k=>`<button data-act="p-key" data-v="${k}">${k}</button>`).join('')}</div>`:''}
+  ${m&&m.type==='ref'?`<p class="plabel" style="margin-top:20px">${esc(m.hint||'')}${m.hint?'，':''}再輸入<b>${esc(m.refLabel)}</b></p><div class="pamt" style="letter-spacing:.2em">${(P.last5+'_'.repeat(m.refLen)).slice(0,m.refLen)}</div>
+   <div class="pkeys">${['1','2','3','4','5','6','7','8','9','清除','0','←'].map(k=>`<button data-act="p-key" data-v="${k}">${k}</button>`).join('')}</div>`:''}
+  ${m&&m.type==='plain'?`<p class="plabel" style="margin-top:20px">${esc(m.hint||'確認已經收到款項，再按下一步。')}</p>`:''}
+  ${!m?'<p class="pnote" style="margin-top:16px">先選付款方式。</p>':''}
+  <div class="pbar"><div class="pnote">${ok?'沒問題':!m?'':m.type==='cash'?'收到的錢不夠':m.type==='ref'?esc(m.refLabel)+'要 '+m.refLen+' 位':''}</div><button class="pbig go" data-act="p-go" data-v="confirm" ${ok?'':'disabled'}>下一步：確認 ›</button></div>
+  <button class="pback" data-act="p-go" data-v="svc">‹ 回上一步</button>`;
+ }else if(P.step==='confirm'){
+  const due=posDue(),r=+P.recv||0,os=P.sel.map(i=>S.orders.find(o=>o.id===i));
+  h=`<h1>請再看一次</h1><div class="psum"><div>信眾</div><b>${esc(d.name)}</b><div>項目</div><b>${[...P.cart.map(c=>esc(item(c.itemId).name)+'・'+esc(c.ben)),...os.flatMap(o=>o.lines.filter(l=>l.st==='active').map(l=>esc(item(l.itemId).name)+'・'+esc(l.ben)+'（網路登記）'))].join('<br>')}</b><div>應收</div><b class="pamt">${money(due)}</b><div>方式</div><b>${(()=>{const m=pmOf(P.method);return m.type==='cash'?`${esc(m.name)}，收到 ${money(r)}<br><span class="pgood">找零 ${money(r-due)}</span>`:esc(pmText(m,P.last5))})()}</b></div>
+  <button class="pbig go" id="p-confirm" data-act="p-confirm" style="min-height:96px;font-size:30px">確認收款</button><button class="pback" data-act="p-go" data-v="pay">‹ 有錯，回上一步修改</button>`;
+ }else if(P.step==='done'){
+  const D=P.done;
+  h=`<div class="pdone" aria-hidden="true">✓</div><h1 style="text-align:center">收款完成</h1>
+  ${D.change>0?`<p class="pnote" style="text-align:center;margin:0">請找零</p><div class="pamt pgood" style="text-align:center;font-size:72px">${money(D.change)}</div>`:''}
+  <div class="psum" style="margin-top:16px"><div>信眾</div><b>${esc(D.name)}</b><div>收了</div><b>${money(D.amount)}（${esc(D.method)}）</b><div>收據</div><b>${D.receipts.map(x=>`<button class="sm" data-act="rcpt" data-id="${x}">${rcptNo(S.ledger.find(e=>e.id===x))}</button>`).join(' ')}</b></div>
+  ${D.skipped.length?`<p class="pmsg pbad">${D.skipped.join('、')} 已經有人收過，這次沒有再收。</p>`:''}
+  <p class="pnote">收錯了？不要再收一次，請找總務在後台「記帳」按「更正」。</p>
+  <button class="pbig go" data-act="p-reset" style="min-height:96px;font-size:30px">下一位 ›</button>`;
+ }
+ return `<div class="posw">${posSteps()}${h}</div>`;
+}
+function vPosSum(){
+ const t=today(),es=S.ledger.filter(e=>e.date===t&&e.by===POS_BY&&e.dir==='in');
+ const cashNames=S.payMethods.filter(m=>m.type==='cash').map(m=>m.name),by={};es.forEach(e=>{const k=e.pm||e.method;by[k]=(by[k]||0)+e.amount});
+ const cash=Object.entries(by).filter(([k])=>cashNames.includes(k)).reduce((a,[,v])=>a+v,0);
+ return `<div class="posw"><h1>今日小結</h1><p class="pnote">${t}・這個櫃檯收的款</p>
+ <div class="pgrid2">${(Object.keys(by).length?Object.entries(by):[[cashNames[0]||'現金',0]]).map(([k,v])=>`<div class="panel"><p class="pnote" style="margin:0">${esc(k)}</p><div class="pamt">${money(v)}</div></div>`).join('')}</div>
+ ${(()=>{const x=shiftExpect(),ls=S.shifts.slice(-3).reverse();return `<div class="panel" style="margin:16px 0"><h2>交班</h2><p class="pmsg" style="margin:4px 0">上次交班後，抽屜應該${x.exp<0?'少了 '+money(-x.exp):'多了 '+money(x.exp)}</p><p class="pnote" style="margin:0 0 8px">收現金 ${money(x.inn)}，退現金 ${money(x.out)}（含後台退的現金）</p><button class="pbig go" data-act="p-shift" style="min-height:76px">交班點現金</button>${ls.length?`<p class="pnote" style="margin-top:12px">最近交班</p>`+ls.map(z=>`<div class="pcard"><span class="pc-main">${z.at}<small>應有 ${money(z.expected)}・實點 ${money(z.counted)}${z.note?'・'+esc(z.note):''}</small></span><b class="${z.diff?'pbad':'pgood'}">${z.diff?'差 '+money(z.diff):'對'}</b></div>`).join(''):''}</div>`})()}
+ ${(()=>{const g={};es.forEach(e=>{(g[e.receipt]||(g[e.receipt]={...e,subs:[],amount:0})).subs.push(e.subject);g[e.receipt].amount+=e.amount});const rs=Object.values(g).reverse();return `<p class="pnote">共 ${rs.length} 張收據</p>`+(rs.map(e=>`<div class="pcard"><span class="pc-main">${esc(e.payer)}・${esc([...new Set(e.subs)].join('、'))}<small>${e.receipt}・${esc(e.method)}</small></span><b>${money(e.amount)}</b></div>`).join('')||'<p class="pnote">今天還沒有收款。</p>')})()}
+ </div>`;
+}
+
+const kExtra={slot:'要記位置編號（例如座位、桌位）',attend:'要記出席（課程類）',none:'不用另外記'};
+function vKinds(){
+ return `<div class="row" style="justify-content:space-between"><h1>種類</h1><button class="pri" data-act="k-new">新增種類</button></div>
+ <p style="color:var(--mute)">法會、活動、課程這些種類都可以改。順序就是官網、櫃檯、後台分頁的順序；下架後官網和櫃檯看不到。分類名稱也是記帳的收入科目，改名後新的收據用新名稱，舊帳保留原名。</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>順序</th><th>名稱</th><th>官網卡片</th><th>專屬欄位</th><th>感謝狀</th><th>品項數</th><th>狀態</th><th></th></tr></thead><tbody>
+ ${S.kinds.map((k,i)=>`<tr><td><button class="sm" data-act="k-up" data-i="${i}" ${i?'':'disabled'} aria-label="往上">↑</button> <button class="sm" data-act="k-down" data-i="${i}" ${i<S.kinds.length-1?'':'disabled'} aria-label="往下">↓</button></td>
+ <td><b>${esc(k.name)}</b></td><td>${esc(k.title||k.name)}<br><span class="meta">${esc(k.home||'')}</span></td>
+ <td>${k.extra==='slot'?esc(k.slotLabel||'位置'):k.extra==='attend'?'出席':'—'}</td><td>${k.cert?'給':'不給'}</td>
+ <td class="num">${S.items.filter(x=>x.kind===k.id).length}</td>
+ <td>${k.on===false?'<span class="tag st-cancelled">下架</span>':'<span class="tag st-paid">上架</span>'}</td>
+ <td><button class="sm" data-act="k-edit" data-i="${i}">修改</button></td></tr>`).join('')}
+ </tbody></table></div>`;
+}
+function kindDlg(i,after){
+ const isNew=i==null,k=isNew?{name:'',title:'',home:'',tip:'',extra:'none',slotLabel:'',slotPh:'',cert:false,verb:'辦',on:true}:S.kinds[i],n=isNew?0:S.items.filter(x=>x.kind===k.id).length;
+ openDlg(`<h2>${isNew?'新增種類':'修改種類'}</h2>
+ <div class="row"><label>名稱（分頁、科目）<input id="f-kn" value="${esc(k.name)}" placeholder="例：法會、課程、活動"></label><label>動詞（櫃檯問「替誰○○？」）<input id="f-kv" value="${esc(k.verb||'')}" placeholder="例：點燈、報名、辦"></label></div>
+ <label>官網卡片標題<input id="f-kt" value="${esc(k.title||'')}" placeholder="例：法會祈福"></label>
+ <label>官網卡片說明<input id="f-kh" value="${esc(k.home||'')}"></label>
+ <label>分類頁說明（給信眾看的一句話）<textarea id="f-kp" rows="2">${esc(k.tip||'')}</textarea></label>
+ <label>專屬欄位<select id="f-kx">${Object.entries(kExtra).map(([v,t])=>`<option value="${v}" ${k.extra===v?'selected':''}>${t}</option>`).join('')}</select></label>
+ <div class="row" id="f-kslot" ${k.extra==='slot'?'':'hidden'}><label>位置叫什麼<input id="f-ks" value="${esc(k.slotLabel||'')}" placeholder="例：座位、桌位"></label><label>範例<input id="f-ksp" value="${esc(k.slotPh||'')}" placeholder="例：東 A-12"></label><label>總共幾個（畫位置圖用，不用就空白）<input id="f-ksm" type="number" min="1" value="${k.slotMax||''}"></label></div>
+ <label class="chk"><input type="checkbox" id="f-kc" ${k.cert?'checked':''}> 繳費後給電子感謝狀（沿用示範功能，法會類可關閉）</label>
+ <label class="chk"><input type="checkbox" id="f-ko" ${k.on!==false?'checked':''}> 上架（官網、櫃檯看得到）</label>
+ ${!isNew?(n?`<p class="meta">這個種類有 ${n} 個品項，不能刪除，只能下架；要刪先把品項移到別的種類或刪掉。</p>`:`<button class="sm" data-act="k-del" data-i="${i}" style="color:var(--red);margin-top:8px">刪除這個種類（沒有品項才可以）</button>`):''}
+ <p id="f-err" style="color:var(--red)"></p>`,()=>{
+  const v=id=>$(id).value.trim(),err=m=>{$('f-err').textContent=m;return false};
+  const name=v('f-kn'),extra=v('f-kx'),on=$('f-ko').checked;
+  if(!name)return err('請填名稱');
+  if(S.kinds.some((x,j)=>j!==i&&x.name===name))return err('已經有「'+name+'」這個種類了');
+  if(['香油錢','捐款','其他收入'].includes(name))return err('「'+name+'」是記帳科目，請換一個名稱');
+  if(extra==='slot'&&!v('f-ks'))return err('請填位置叫什麼（例如座位）');
+  if(!on&&!S.kinds.some((x,j)=>j!==i&&x.on!==false))return err('至少要留一個種類上架');
+  const rec={name,verb:v('f-kv')||'辦',title:v('f-kt'),home:v('f-kh'),tip:v('f-kp'),extra,slotLabel:extra==='slot'?v('f-ks'):'',slotPh:extra==='slot'?v('f-ksp'):'',slotMax:extra==='slot'?(Math.round(+v('f-ksm'))||0):0,cert:$('f-kc').checked,on};
+  if(isNew)S.kinds.push({id:'K'+Date.now(),...rec});else Object.assign(k,rec);
+  if(S.mode==='devotee'&&!kindsOn().some(x=>x.id===S.view)&&S.kinds.some(x=>x.id===S.view))S.view='home';
+  render();toast(isNew?'已新增種類「'+name+'」':'已存「'+name+'」');
+  if(after){const id=isNew?S.kinds.at(-1).id:k.id;setTimeout(()=>after(id),0)}
+ },isNew?'新增':'存',after?()=>after(isNew?null:k.id):undefined);
+ dlg._after=after;
+}
+const pmType={cash:'現金：輸入收到金額、自動算找零',ref:'要輸入號碼：例如轉帳末五碼',plain:'直接確認：不用輸入'};
+function vPayMethods(){
+ return `<div class="row" style="justify-content:space-between"><h1>收款方式</h1><button class="pri" data-act="pm-new">新增收款方式</button></div>
+ <p style="color:var(--mute)">櫃檯和後台收款只會出現「啟用」的方式，順序照這裡。用過的方式只能停用、不能刪，舊帳才查得到。至少要留一種啟用。</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>順序</th><th>名稱</th><th>櫃檯怎麼收</th><th>號碼說明・位數</th><th>給櫃檯的提示</th><th>啟用</th><th></th></tr></thead><tbody>
+ ${S.payMethods.map((m,i)=>`<tr><td><button class="sm" data-act="pm-up" data-i="${i}" ${i?'':'disabled'} aria-label="往上">↑</button> <button class="sm" data-act="pm-down" data-i="${i}" ${i<S.payMethods.length-1?'':'disabled'} aria-label="往下">↓</button></td>
+ <td><input id="pm-n-${i}" value="${esc(m.name)}" style="min-width:110px"></td>
+ <td><select id="pm-t-${i}">${Object.entries(pmType).map(([k,v])=>`<option value="${k}" ${m.type===k?'selected':''}>${v}</option>`).join('')}</select></td>
+ <td><div class="row"><input id="pm-l-${i}" value="${esc(m.refLabel||'')}" placeholder="例：對方帳號末五碼" style="min-width:150px"><input id="pm-len-${i}" type="number" min="1" max="10" value="${m.refLen||''}" style="max-width:80px" aria-label="位數"></div></td>
+ <td><input id="pm-h-${i}" value="${esc(m.hint||'')}" placeholder="例：先在網銀確認入帳"></td>
+ <td><label class="chk"><input type="checkbox" id="pm-on-${i}" ${m.on?'checked':''}> ${m.on?'啟用':'停用'}</label></td>
+ <td><button class="sm pri" data-act="pm-save" data-i="${i}">存</button></td></tr>`).join('')}
+ </tbody></table></div>
+ <p class="meta">示範：LINE Pay、刷卡先停用，打勾、按「存」後，櫃檯就會出現。</p>`;
+}
+
+function render(){
+ renderTop();
+ let h;
+ if(S.mode==='pos'){h=S.posTab==='sum'?vPosSum():vPos()}
+ else if(S.mode==='devotee'){const v=S.view;h=v==='home'?vHome():v==='about'?vAbout():v==='faq'?vFaq():v==='mine'?(S.loggedIn?vMine():vHome()):vKind(v)}
+ else{h=S.kinds.some(k=>k.id===S.adminTab)?vAdminKind(S.adminTab):S.adminTab==='kinds'?vKinds():S.adminTab==='ledger'?vLedger():S.adminTab==='books'?vBooks():S.adminTab==='devotees'?vDevotees():S.adminTab==='paym'?vPayMethods():S.adminTab==='site'?vSite():S.adminTab==='audit'?vAudit():vItems()}
+ $('app').innerHTML=h;
+ document.querySelectorAll('#app table.stack').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((td,i)=>{if(hs[i]&&!td.hasAttribute('colspan'))td.setAttribute('data-l',hs[i])}))});
+ save();
+}
+
+/* ---------- 對話框 ---------- */
+const dlg=$('dlg');
+function openDlg(html,onOk,okText='確定',onCancel){$('dlg-body').innerHTML=html+`<div class="row" style="justify-content:flex-end;margin-top:16px"><button data-dlg="no">${onOk?'取消':'關閉'}</button>${onOk?`<button class="pri" data-dlg="ok">${okText}</button>`:''}</div>`;dlg._ok=onOk;dlg._cancel=onCancel;dlg.showModal();dlg.querySelector('input:not([type=checkbox]),select,textarea')?.focus()}
+dlg.addEventListener('click',e=>{const pko=e.target.closest('[data-pickord]');if(pko){S.selOrder=pko.dataset.pickord;dlg._cancel=null;dlg.close();render();return}const rn=e.target.closest('[data-dlgrenew]');if(rn){const [oid,i]=rn.dataset.dlgrenew.split('|');dlg._cancel=null;dlg.close();setTimeout(()=>renewDlg(S.orders.find(y=>y.id===oid),+i),0);return}const kdel=e.target.closest('[data-act=k-del]');if(kdel){const k=S.kinds[+kdel.dataset.i];if(S.items.some(x=>x.kind===k.id)){toast('有品項，只能下架');return}if(S.kinds.length<=1){toast('至少要留一個分類');return}S.kinds=S.kinds.filter(x=>x!==k);if(S.adminTab===k.id)S.adminTab='kinds';const af=dlg._after;dlg._cancel=null;dlg.close();render();toast('已刪除種類「'+k.name+'」');af&&setTimeout(()=>af(null),0);return}
+const kb=e.target.closest('[data-act=it-knew],[data-act=it-kedit]');if(kb){const it=dlg._item,dr=itemDraft(),back=id=>itemDlg(it,{...dr,kind:id||S.kinds[0]?.id});dlg._cancel=null;dlg.close();
+ if(kb.dataset.act==='it-knew')kindDlg(null,back);else{const i=S.kinds.findIndex(x=>x.id===dr.kind);kindDlg(i<0?null:i,back)}return}const del=e.target.closest('[data-act=it-del]');if(del){const it=item(del.dataset.id);if(usedAny(it)){toast('已經有人登記，只能下架');return}S.items=S.items.filter(x=>x!==it);dlg.close();render();toast('已刪除「'+it.name+'」');return}const b=e.target.closest('[data-dlg]');if(!b)return;if(b.dataset.dlg==='ok'){if(dlg._ok&&dlg._ok()===false)return;dlg.close();return}const c=dlg._cancel;dlg.close();c&&setTimeout(c,0)});
+dlg.addEventListener('change',e=>{if(e.target.id==='f-kx'){$('f-kslot').hidden=e.target.value!=='slot';return}if(e.target.id==='f-cm'){$('f-capsplit').hidden=e.target.value!=='split';$('f-capall').hidden=e.target.value!=='all';return}birthChange(e)});
+const LM=['正月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'],GAN='甲乙丙丁戊己庚辛壬癸',ZHI='子丑寅卯辰巳午未申酉戌亥';
+const lyears=()=>{const o=[];for(let y=new Date().getFullYear();y>=1900;y--)o.push([GAN[(y-4)%10]+ZHI[(y-4)%12]+'年',y]);return o};
+function lbParse(t,sol){
+ t=String(t||'');const m=t.match(/^(.{2}年)\s*(閏?(?:十一|十二|正|二|三|四|五|六|七|八|九|十)月)\s*(\S*?)日?(?:\s*(.時))?\s*$/);if(!m)return{};
+ let d=0;for(let i=1;i<=30;i++)if(cday(i)===m[3].replace(/日$/,''))d=i;
+ const sy=+(String(sol||'').slice(0,4))||0;let y=lyears().filter(x=>x[0]===m[1]).map(x=>x[1]);
+ y=y.length?(sy?y.sort((a,b)=>Math.abs(a-sy)-Math.abs(b-sy))[0]:y[0]):0;
+ return{y:y?m[1]+'@'+y:'',m:m[2],d:d||'',h:m[4]||''};
+}
+const birthFields=(val='',sol='')=>{const v=lbParse(val,sol),o=(x,sel,l)=>`<option value="${x}" ${String(x)===String(sel)?'selected':''}>${l||x}</option>`;
+ return `<div class="row"><label>國曆生日（選了會自動換成農曆）<input id="f-sol" type="date" value="${esc(sol||'')}"></label></div><fieldset class="lb"><legend>農曆生日（用選的）</legend><div class="row"><label>年<select id="lb-y"><option value="">請選年</option>${lyears().map(([n,y])=>o(n+'@'+y,v.y,n+'（民國'+(y-1911)+'・'+y+'）')).join('')}</select></label><label>月<select id="lb-m"><option value="">請選月</option>${LM.map(x=>o(x,v.m)).join('')}${LM.map(x=>o('閏'+x,v.m)).join('')}</select></label><label>日<select id="lb-d"><option value="">請選日</option>${Array.from({length:30},(_,i)=>o(i+1,v.d,cday(i+1))).join('')}</select></label><label>時辰（不知道可不選）<select id="lb-h"><option value="">不知道</option>${ZHI.split('').map(z=>o(z+'時',v.h)).join('')}</select></label></div><input type="hidden" id="f-birth" value="${esc(val)}"></fieldset><p class="meta" id="f-conv"></p>`};
+function lbCompose(){const y=$('lb-y').value.split('@')[0],m=$('lb-m').value,d=+$('lb-d').value,h=$('lb-h').value;$('f-birth').value=y&&m&&d?`${y} ${m}${cday(d)}${h?' '+h:''}`:''}
+function birthChange(e){const id=e.target.id||'';
+ if(id.startsWith('lb-')){lbCompose();$('f-conv').textContent='';return}
+ if(id==='f-sol'){const v=toLunar(e.target.value);$('f-birth').value=v;const x=lbParse(v,e.target.value);$('lb-y').value=x.y||'';$('lb-m').value=x.m||'';$('lb-d').value=x.d||'';$('lb-h').value='';$('f-conv').textContent=v?'已換成農曆：'+v+'，請確認':'換算失敗，請用下拉選農曆'}}
+
+function famDlg(i){
+ const f=i==null?{name:'',rel:'',birth:''}:fam()[i];
+ openDlg(`<h2>${i==null?'新增家人':'修改家人'}</h2><div class="row"><label>姓名<input id="f-n" value="${esc(f.name)}"></label><label>關係${relSel(f.rel,"")}</label></div>${birthFields(f.birth,f.sol)}<div class="row"><label>性別<select id="f-sx"><option value="">（不填）</option>${['男','女'].map(x=>`<option ${f.sex===x?'selected':''}>${x}</option>`).join('')}</select></label><label>地址（和戶長不同才填，海外也可）<input id="f-ad" value="${esc(f.addr||'')}"></label></div><p id="f-err" style="color:var(--red)"></p>`,()=>{
+  const n=$('f-n').value.trim();if(!n){$('f-err').textContent='請填姓名';return false}
+  const rec={name:n,rel:$('f-r').value.trim()||'家人',birth:$('f-birth').value.trim(),sex:$('f-sx').value,addr:$('f-ad').value.trim(),sol:$('f-sol')?.value||f.sol||''};
+  if(i==null){if(fam().length>=10){$('f-err').textContent='家人名冊最多 10 位';return false}fam().push(rec)}else fam()[i]=rec;render();toast('已存家人資料')});
+}
+function addDlg(it,forOrder){
+ const ch=forOrder?'onsite':'online',full=left(it,ch)===0,list=forOrder?[]:fam();
+ openDlg(`<h2>${esc(it.name)}</h2><p class="meta">${esc(it.period)}・${perText(it)}${full?`・${chName[ch]}名額已滿，這筆會排候補`:''}</p>
+ ${forOrder?`<label>信眾<select id="f-dev">${S.devotees.map(d=>`<option value="${d.id}">${esc(d.name)}（${d.id}）</option>`).join('')}</select></label>`:`<h3 style="font-size:16px;margin-top:12px">要替誰祈福？（可以勾多位）</h3>
+ ${list.map((f,i)=>`<label class="chk"><input type="checkbox" class="f-pick" value="${i}" ${it.needBirth&&!f.birth?'disabled':''}> ${esc(f.name)}　<span class="meta">${esc(f.rel)}${it.needBirth?'・'+(f.birth?esc(f.birth):'還沒填農曆生日，請先到家人名冊補'):''}</span></label>`).join('')||'<p class="meta">家人名冊是空的，可以在下面直接填。</p>'}
+ <h3 style="font-size:16px;margin-top:12px">或替其他人</h3>`}
+ <label>姓名<input id="f-ben" placeholder="${forOrder?'祈福對象姓名':'不在名冊裡的人'}"></label>
+ ${it.needBirth?birthFields():''}
+ ${it.months?`<p class="meta">有效 ${it.months} 個月，從今天起算，到期日（國曆）${addM(today(),it.months)}。${it.times>1?`分 ${it.times} 期繳，每期 ${money(it.price)}，這次登記共 ${money(it.price*it.times)}，先繳第 1 期即可。`:''}</p>`:''}${it.free?'<label>供養金（隨喜；現在還不知道可以空白，之後再填）<input id="f-amt" type="number" min="0" inputmode="numeric"></label>':''}${it.qtyAsk?'<label>桌數<input id="f-qty" type="number" min="1" value="1"></label>':''}${it.plaque?'<label>薦牌類別<select id="f-cat"><option>一般</option><option>亡生未滿一年</option><option>亡生他鄉</option></select></label>':''}${forOrder?'<label>怎麼登記的<select id="f-via"><option value="道場代登記">現場（本人在場）</option><option value="郵寄登記">郵寄</option><option value="傳真登記">傳真</option><option value="電話登記">電話</option></select></label>':''}
+ ${!forOrder?`<label class="chk"><input type="checkbox" id="f-keep" checked> 這位也存進家人名冊</label>`:''}
+ ${it.id==='I5'?`<label>法會後供品<select id="f-pick"><option>領回</option><option>轉贈</option></select></label>`:''}
+ <p id="f-err" style="color:var(--red)"></p>`,()=>{
+  const picks=[...document.querySelectorAll('.f-pick:checked')].map(c=>fam()[+c.value]);
+  const ben=$('f-ben').value.trim(),birth=$('f-birth')?.value.trim()||'';
+  if(ben&&it.needBirth&&!birth){$('f-err').textContent='這個項目要填農曆生日';return false}
+  const people=picks.map(f=>({ben:f.name,birth:f.birth}));if(ben)people.push({ben,birth});
+  if(!people.length){$('f-err').textContent='請勾選或填寫至少一位';return false}
+  const mk=p=>({itemId:it.id,ben:p.ben,birth:it.needBirth?p.birth:'',qty:it.qtyAsk?Math.max(1,Math.round(+$('f-qty')?.value||1)):1,price:it.free?Math.max(0,Math.round(+$('f-amt')?.value||0)):it.price*(it.times||1),free:!!it.free,cat:$('f-cat')?.value,pickup:$('f-pick')?.value,...termOf(it)});
+  if(forOrder){const o={id:next('O'),devId:$('f-dev').value,source:$('f-via').value,created:today(),cancelled:false,fulfilled:false,lines:people.map(p=>({...mk(p),st:full?'waitlisted':'active',seat:'',table:''}))};S.orders.push(o);S.selOrder=o.id;toast('已代登記 '+o.id+'（'+srcName(o)+'）')}
+  else{if(ben&&$('f-keep')?.checked&&!fam().some(f=>f.name===ben)&&fam().length<10)fam().push({name:ben,rel:'家人',birth});people.forEach(p=>S.cart.push(mk(p)));toast(`已加入 ${people.length} 位，到「我的登記」送出`)}
+  render();
+ },'加入登記');
+}
+function lightUp(o){
+ const lamps=o.lines.filter(l=>kd(item(l.itemId).kind).cert);
+ openDlg(`<div style="text-align:center"><h2>已送出 ${o.id}</h2>${lamps.length?`<svg viewBox="0 0 320 170" style="width:100%;max-width:360px" aria-hidden="true"><line x1="10" y1="16" x2="310" y2="16" stroke="var(--gold)" stroke-width="3"/>${lamps.slice(0,5).map((l,i,a)=>{const x=160+(i-(a.length-1)/2)*60;return `<g class="lit" style="animation-delay:${i*.35}s"><line x1="${x}" y1="16" x2="${x}" y2="40" stroke="var(--gold)" stroke-width="2"/><ellipse class="glow" cx="${x}" cy="80" rx="24" ry="32" fill="var(--red)"/><circle cx="${x}" cy="80" r="8" fill="#ffd77a"/><text x="${x}" y="140" text-anchor="middle" font-size="13" fill="currentColor">${esc(l.ben)}</text></g>`}).join('')}</svg><p>為 ${lamps.map(l=>esc(l.ben)).join('、')} 點的燈已登記，繳費完成後就會正式安奉。</p>`:'<p>登記已送出。</p>'}<p class="meta">狀態：${stName[ost(o)]}。請到道場或轉帳到官方帳戶繳費。</p></div>`,null);
+}
+
+
+/* ---------- v11 新增：官網內容、操作紀錄、取消與退款、匯入、關帳、交班 ---------- */
+function vSite(){
+ const f=S.info,nl=S.news.slice().sort((a,b)=>a.date<b.date?1:-1);
+ const fld=(k,l)=>`<label>${l}<input id="si-${k}" value="${esc(f[k])}" maxlength="60"></label>`;
+ return `<h1>官網內容</h1><p style="color:var(--mute)">這裡改的字，存了就出現在官網首頁與頁尾，不用改程式。</p>
+ <section class="panel"><h2>基本資料</h2><div class="row">${fld('hours','開放時間')}${fld('hoursNote','開放時間補充')}</div><div class="row">${fld('addr','地址')}${fld('tel','電話')}</div><div class="row">${fld('telNote','櫃檯時間')}${fld('traffic','交通')}</div><div class="row">${fld('rcptTitle','收據抬頭')}</div>
+ <div class="row" style="margin-top:8px"><button class="pri" data-act="info-save">存基本資料</button><span class="meta">道場名稱、簡介這類大改的內容，正式版會做成內容管理。</span></div></section>
+ <section class="panel" style="margin-top:16px"><h2>太歲對照（安太歲標示用）</h2><p class="meta">道場啟事每年公布一次，換年時在這裡改。登記太歲燈時，依生肖自動標示。</p><div class="row"><label>年份（例：丁未年）<input id="ts-y" value="${esc(S.taisui.y)}"></label><label>坐太歲，屬<input id="ts-s" value="${esc(S.taisui.sit)}" maxlength="1"></label><label>正沖，屬<input id="ts-c" value="${esc(S.taisui.clash)}" maxlength="1"></label></div><button class="pri" data-act="ts-save">存太歲對照</button></section>
+ <section class="panel" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">最新消息</h2><button class="pri" data-act="news-new">新增消息</button></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>日期</th><th>內容</th><th>官網</th><th></th></tr></thead><tbody>${nl.map(n=>`<tr><td>${n.date}</td><td>${esc(n.text)}</td><td>${n.on?'顯示中':'<span class="meta">已隱藏</span>'}</td><td><button class="sm" data-act="news-edit" data-id="${n.id}">修改</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">還沒有消息。</td></tr>'}</tbody></table></div></section>
+ <section class="panel" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">年度祭典（農曆）</h2><button class="pri" data-act="fest-new">新增祭典</button></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>農曆日期</th><th>名稱</th><th>官網</th><th></th></tr></thead><tbody>${S.fests.map((x,i)=>`<tr><td>${esc(x.date)}</td><td>${esc(x.name)}</td><td>${x.on?'顯示中':'<span class="meta">已隱藏</span>'}</td><td><button class="sm" data-act="fe-up" data-i="${i}" ${i===0?'disabled':''} aria-label="上移">↑</button> <button class="sm" data-act="fe-down" data-i="${i}" ${i===S.fests.length-1?'disabled':''} aria-label="下移">↓</button> <button class="sm" data-act="fest-edit" data-id="${x.id}">修改</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">還沒有祭典。</td></tr>'}</tbody></table></div></section>`;
+}
+function vAudit(){
+ return `<h1>操作紀錄</h1><p style="color:var(--mute)">誰、什麼時候、做了什麼。收款、退款、更正、收據作廢、關帳、交班、匯入、官網修改都會記；只能看，不能改。保留最近 300 筆（內容不記電話、地址等個資）。</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>時間</th><th>人員</th><th>動作</th><th>內容</th></tr></thead><tbody>${S.audit.map(a=>`<tr><td>${a.at}</td><td>${esc(a.by)}</td><td>${esc(a.act)}</td><td>${esc(a.detail)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">還沒有紀錄。</td></tr>'}</tbody></table></div>`;
+}
+function newsDlg(id){
+ const n=id?S.news.find(x=>x.id===id):{date:today(),text:'',on:true};
+ openDlg(`<h2>${id?'修改消息':'新增消息'}</h2><label>日期<input id="f-d" type="date" value="${n.date}"></label><label>內容（80 字內）<textarea id="f-t" rows="2" maxlength="80">${esc(n.text)}</textarea></label><label class="chk"><input type="checkbox" id="f-on" ${n.on?'checked':''}> 顯示在官網</label>${id?`<button class="sm" data-del="news:${id}" style="color:var(--red);margin-top:8px">刪除這則</button>`:''}<p id="f-err" style="color:var(--red)"></p>`,()=>{
+  const d=$('f-d').value,t=$('f-t').value.trim();
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){$('f-err').textContent='請選日期';return false}if(!t){$('f-err').textContent='請填內容';return false}
+  if(id){Object.assign(n,{date:d,text:t,on:$('f-on').checked})}else S.news.push({id:nid('N'),date:d,text:t,on:$('f-on').checked});
+  audit(id?'修改最新消息':'新增最新消息',t.slice(0,20));render();toast('已存，官網首頁馬上更新')});
+}
+function festDlg(id){
+ const n=id?S.fests.find(x=>x.id===id):{date:'',name:'',on:true};
+ openDlg(`<h2>${id?'修改祭典':'新增祭典'}</h2><div class="row"><label>農曆日期<input id="f-d" value="${esc(n.date)}" placeholder="例：正月初九" maxlength="12"></label><label>名稱<input id="f-t" value="${esc(n.name)}" maxlength="20"></label></div><label class="chk"><input type="checkbox" id="f-on" ${n.on?'checked':''}> 顯示在官網</label>${id?`<button class="sm" data-del="fest:${id}" style="color:var(--red);margin-top:8px">刪除這個祭典</button>`:''}<p id="f-err" style="color:var(--red)"></p>`,()=>{
+  const d=$('f-d').value.trim(),t=$('f-t').value.trim();
+  if(!d||!t){$('f-err').textContent='日期和名稱都要填';return false}
+  if(S.fests.some(x=>x!==n&&x.date===d&&x.name===t)){$('f-err').textContent='已經有一樣的祭典了';return false}
+  if(id)Object.assign(n,{date:d,name:t,on:$('f-on').checked});else S.fests.push({id:nid('E'),date:d,name:t,on:$('f-on').checked});
+  audit(id?'修改祭典':'新增祭典',d+' '+t);render();toast('已存')});
+}
+/* 取消整張或取消其中一位；已收的錢可以全退、部分退或不退 */
+function cancelDlg(o,li){
+ const whole=li==null,l=whole?null:o.lines[li],p=paidOf(o);
+ const newTotal=whole?0:total(o)-(l.st==='active'?l.price*l.qty:0),over=Math.max(0,p-newTotal);
+ openDlg(`<h2>${whole?'取消整張 '+o.id:'取消 '+esc(l.ben)+'・'+esc(item(l.itemId).name)}</h2>
+ <label>取消原因（必填）<textarea id="f-why" rows="2"></textarea></label>
+ ${over>0?`<div class="row"><label>退款金額（最多 ${money(over)}）<input id="f-rf" type="number" min="0" max="${over}" value="${over}"></label><label>退款方式<select id="f-m">${pmOn().map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></label></div><p class="meta">全退就維持 ${money(over)}；要扣手續費或不退，就改小或填 0。沒退的錢留在帳上，不另記收入。退款會另記一筆「退款」支出、開退款單。</p>`:'<p class="meta">這筆還沒收過錢（或收的金額剛好抵剩下的項目），不用退款。</p>'}
+ <p id="f-err" style="color:var(--red)"></p>`,()=>{
+  const why=$('f-why').value.trim();if(!why){$('f-err').textContent='請寫取消原因';return false}
+  let rf=0,pm=null;if(over>0){rf=Math.round(+$('f-rf').value);if(!(rf>=0&&rf<=over)){$('f-err').textContent='退款金額要介於 0 和 '+over+' 之間';return false}pm=pmOf($('f-m').value)}
+  if(whole){o.cancelled=true;o.reason=why}else{l.st='cancelled';l.reason=why;if(!o.lines.some(x=>x.st==='active'||x.st==='waitlisted')){o.cancelled=true;o.reason=why}}
+  let fno='';
+  if(rf>0){fno=next('F');const lid=addLedger({date:today(),dir:'out',subject:'退款',amount:rf,method:pm.name,pm:pm.name,by:actor(),ref:o.id,payer:dev(o.devId).name,receipt:'',rtype:'',refundNo:fno,note:why});S.payments.push({orderId:o.id,amount:-rf,method:'退款',date:today(),ledgerId:lid})}
+  audit(whole?'取消登記單':'取消一位',`${o.id}${whole?'':'・第 '+(li+1)+' 位'}・${why}${rf>0?'・退款 '+money(rf)+'（'+fno+'）':p>0&&!rf?'・不退款':''}`);
+  [...new Set((whole?o.lines:[l]).map(x=>x.itemId))].forEach(promote);render();toast(rf>0?'已取消，退款單 '+fno:'已取消')},'確定取消');
+}
+/* 匯入舊名單 */
+function normPhone(raw){const d=String(raw).replace(/\D/g,'');
+ if(/^09\d{8}$/.test(d))return d.replace(/^(\d{4})(\d{3})(\d{3})$/,'$1-$2-$3');
+ if(/^9\d{8}$/.test(d))return normPhone('0'+d);
+ if(/^0\d{8,9}$/.test(d))return d;return''}
+function parseImport(text){
+ const seen=new Map(S.devotees.map(d=>[d.phone,d.name])),out=[];let n=0;
+ text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).forEach((line,i)=>{
+  const c=line.split(/\t|,|，/).map(s=>s.trim().replace(/^"|"$/g,''));
+  if(i===0&&/^(姓名|name)$/i.test(c[0]))return;
+  if(++n>500){if(n===501)out.push({line:i+1,st:'err',name:'',phone:'',why:'一次最多 500 筆，後面的請分批匯入'});return}
+  const name=c[0]||'',phone=normPhone(c[1]||''),addr=c[2]||'';let birth=c[3]||'';
+  if(!name||name.length>20)return out.push({line:i+1,st:'err',name,phone:c[1]||'',why:'姓名空白或太長'});
+  if(!phone)return out.push({line:i+1,st:'err',name,phone:c[1]||'',why:'手機格式不對'});
+  if(seen.has(phone))return out.push({line:i+1,st:'dup',name,phone,why:'手機已在名冊（'+seen.get(phone)+'），略過'});
+  const m=birth.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);if(m)birth=toLunar(`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`)||birth;
+  seen.set(phone,name);out.push({line:i+1,st:'new',name,phone,addr,birth,why:'會新增'+(birth?'（含農曆生日）':'')});
+ });
+ return out;
+}
+function importDlg(){
+ openDlg(`<h2>匯入舊的信眾名單</h2><p class="meta">從 Excel 選好欄位複製、貼在下面（也可貼 CSV）。每行一位，欄位順序：<b>姓名、手機</b>，可再加<b>地址、生日</b>（國曆 2001-03-05 會自動換農曆，也可直接寫農曆）。第一行如果是「姓名」標題會自動略過。手機已在名冊的不會重複建立。</p><textarea id="f-imp" rows="7" placeholder="姓名	手機	地址	生日&#10;王大明	0912345678	示範市示範路 1 號	1980-05-12"></textarea><div id="imp-pv"></div><p id="f-err" style="color:var(--red)"></p>`,()=>{
+  const txt=$('f-imp').value;if(!txt.trim()){$('f-err').textContent='請先貼上名單';return false}
+  const okb=dlg.querySelector('[data-dlg=ok]');
+  if(!dlg._imp||dlg._imp.txt!==txt){const rows=parseImport(txt),nw=rows.filter(r=>r.st==='new').length;dlg._imp={txt,rows};
+   $('imp-pv').innerHTML=`<p><b>預覽：</b>新增 ${nw} 位・略過重複 ${rows.filter(r=>r.st==='dup').length}・有問題 ${rows.filter(r=>r.st==='err').length}（有問題的不會匯入，請改好再貼）</p><div class="scroll" style="max-height:220px;overflow:auto"><table><thead><tr><th>行</th><th>姓名</th><th>手機</th><th>結果</th></tr></thead><tbody>${rows.slice(0,60).map(r=>`<tr><td>${r.line}</td><td>${esc(r.name)}</td><td>${esc(mask(r.phone))}</td><td style="color:${r.st==='new'?'var(--ok)':r.st==='dup'?'var(--mute)':'var(--red)'}">${esc(r.why)}</td></tr>`).join('')}</tbody></table></div>${rows.length>60?'<p class="meta">只顯示前 60 行。</p>':''}`;
+   okb.textContent=nw?`確定匯入 ${nw} 位`:'沒有可匯入的';$('f-err').textContent=nw?'':'沒有可以匯入的資料';return false}
+  const nw=dlg._imp.rows.filter(r=>r.st==='new');if(!nw.length){$('f-err').textContent='沒有可以匯入的資料';return false}
+  nw.forEach(r=>{const id=next('D');S.devotees.push({id,name:r.name,phone:r.phone,addr:r.addr||''});if(r.birth)S.family[id]=[{name:r.name,rel:'本人',birth:r.birth}]});
+  const rows=dlg._imp.rows;audit('匯入信眾名單',`新增 ${nw.length}・略過重複 ${rows.filter(r=>r.st==='dup').length}・有問題 ${rows.filter(r=>r.st==='err').length}`);dlg._imp=null;render();toast('已匯入 '+nw.length+' 位');
+ },'先看預覽');
+ dlg._imp=null;
+}
+
+/* ---------- v13：歸戶名冊、收據本、薦牌、郵寄標籤 ---------- */
+const nextCode=()=>String(Math.max(0,...S.devotees.map(d=>+d.code||0))+1).padStart(8,'0');
+function vDevotees(){
+ const sel=S.hh&&dev(S.hh),fl=sel?(S.family[sel.id]||[]):[],nm=S.devotees.filter(d=>d.mail&&d.addr).length;
+ return `<div class="row" style="justify-content:space-between"><h1>信眾歸戶名冊</h1><div class="row"><button class="sm" data-act="print-labels" data-v="v">郵寄標籤（直式）</button><button class="sm" data-act="print-labels" data-v="h">郵寄標籤（橫式）</button><button class="sm" data-act="legacy">匯入舊系統歸戶</button><button class="sm" data-act="import">匯入簡易名單</button><button class="pri" data-act="newdev">新增歸戶</button></div></div>
+ <p style="color:var(--mute)">一戶一個 8 碼歸戶代號，戶長以外的家人各有自己的生日、性別與地址（海外也可）。「郵寄」是「是」而且有地址的戶，才會印進郵寄標籤（目前 ${nm} 戶）。</p>
+ <div class="split"><div class="scroll"><table class="stack"><thead><tr><th>歸戶代號</th><th>戶長</th><th>郵寄</th><th>地址</th><th class="num">家人</th><th class="num">登記</th><th class="num">累計供養</th><th></th></tr></thead><tbody>
+ ${S.devotees.map(d=>{const os=S.orders.filter(o=>o.devId===d.id);return `<tr class="${d.id===S.hh?'sel':''}"><td>${esc(d.code||'—')}</td><td>${esc(d.name)}</td><td>${d.mail?'是':'否'}</td><td>${esc((d.zip?d.zip+' ':'')+(d.addr||'—'))}</td><td class="num">${(S.family[d.id]||[]).length}</td><td class="num">${os.length}</td><td class="num">${money(os.reduce((a,o)=>a+paidOf(o),0))}</td><td><button class="sm" data-act="hh-pick" data-id="${d.id}">看家人</button></td></tr>`}).join('')}
+ </tbody></table></div>
+ <aside class="panel">${sel?`<div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(sel.name)} 一戶</h2><span class="row"><button class="sm" data-act="hh-edit" data-id="${sel.id}">修改戶長資料</button><button class="sm" data-act="hh-del" data-id="${sel.id}" style="color:var(--red)">刪除這戶</button></span></div>
+ <p class="meta">歸戶代號 ${esc(sel.code||'—')}・郵寄：${sel.mail?'是':'否'}・電話 ${esc(sel.phone||'—')}<br>${esc((sel.zip?sel.zip+' ':'')+(sel.addr||'（沒有地址）'))}</p>
+ <div class="row" style="justify-content:space-between"><h3 style="margin:8px 0">家人（${fl.length}）</h3><button class="sm" data-act="famadd">新增成員</button></div>
+ ${fl.map((f,i)=>`<div class="card" style="margin-bottom:8px"><b>${i+1}. ${esc(f.name)}</b>　<span class="meta">${esc(f.rel)}${f.sex?'・'+esc(f.sex):''}${zod(f.birth)?'・屬'+zod(f.birth):''}${f.sol?'・'+roc(f.sol)+'・'+ageOf(f.sol)+' 歲':''}</span><div class="meta">農曆：${f.birth?esc(f.birth):'（沒有）'}${f.addr?'<br>地址：'+esc(f.addr):''}</div><button class="sm" data-act="famedit" data-i="${i}">修改</button> <button class="sm" data-act="famdel" data-i="${i}" style="color:var(--red)">刪除</button></div>`).join('')||'<p class="empty">還沒有成員。</p>'}`:'<p class="empty">點左邊「看家人」，看這一戶的成員、生日與地址。</p>'}</aside></div>`;
+}
+function devDlg(id){
+ const d=id?dev(id):{name:'',phone:'',zip:'',addr:'',mail:true,code:nextCode()};
+ openDlg(`<h2>${id?'修改戶長資料':'新增歸戶'}</h2><div class="row"><label>歸戶代號（8 碼）<input id="f-cd" value="${esc(d.code||'')}" inputmode="numeric" maxlength="8"></label><label>戶長姓名<input id="f-n" value="${esc(d.name)}"></label></div><div class="row"><label>電話（手機或市話）<input id="f-p" value="${esc(d.phone||'')}"></label><label>郵遞區號<input id="f-z" value="${esc(d.zip||'')}" maxlength="6" inputmode="numeric"></label></div><label>地址<input id="f-a" value="${esc(d.addr||'')}"></label><label class="chk"><input type="checkbox" id="f-ml" ${d.mail?'checked':''}> 要郵寄（啟事、收據；打勾才會印進郵寄標籤）</label><p id="f-err" style="color:var(--red)"></p>`,()=>{
+  const code=$('f-cd').value.trim(),n=$('f-n').value.trim(),ph=$('f-p').value.trim();
+  if(!/^\d{8}$/.test(code)){$('f-err').textContent='歸戶代號要 8 碼數字';return false}
+  if(!n){$('f-err').textContent='請填戶長姓名';return false}
+  if(S.devotees.some(x=>x.code===code&&x.id!==id)){$('f-err').textContent='這個歸戶代號已經有人用了';return false}
+  if(ph&&S.devotees.some(x=>x.phone===ph&&x.id!==id)){$('f-err').textContent='這個電話已經在別戶';return false}
+  const rec={code,name:n,phone:ph,zip:$('f-z').value.trim(),addr:$('f-a').value.trim(),mail:$('f-ml').checked};
+  if(id){Object.assign(d,rec);audit('修改歸戶',code)}else{const nid2=next('D');S.devotees.push({id:nid2,...rec});S.family[nid2]=[{name:n,rel:'本人',birth:''}];S.hh=nid2;audit('新增歸戶',code)}
+  render();toast('已存')},'存');
+}
+function labelsHtml(o){
+ const ds=S.devotees.filter(d=>d.mail&&d.addr);
+ return `<div class="sheet">${ds.map(d=>`<div class="lab ${o}"><div>${esc(d.zip||'')}</div><div>${esc(d.addr)}</div><b>${esc(d.name)}　收</b></div>`).join('')||'<p>沒有「郵寄＝是」而且有地址的戶。</p>'}</div>`;
+}
+function plaqueLines(){return S.orders.filter(o=>!o.cancelled).flatMap(o=>o.lines.filter(l=>l.st==='active'&&item(l.itemId)?.plaque).map(l=>({o,l}))).sort((a,b)=>String(a.l.cat||'一般').localeCompare(String(b.l.cat||'一般'),'zh-TW')||item(a.l.itemId).name.localeCompare(item(b.l.itemId).name,'zh-TW'))}
+function plaqueHtml(mode){
+ const rows=plaqueLines();
+ if(mode==='sum')return `<div class="sheet">${prHead('薦牌總表','列印日期 '+today())}<table><thead><tr><th>類別</th><th>牌位</th><th>亡者／祖先</th><th>陽上報恩人</th><th>供養金</th><th>狀態</th></tr></thead><tbody>${rows.map(({o,l})=>`<tr><td>${esc(l.cat||'一般')}</td><td>${esc(item(l.itemId).name)}</td><td>${esc(l.ben)}</td><td>${esc(dev(o.devId).name)}</td><td>${lineAmt(l)}</td><td>${['paid','fulfilled'].includes(ost(o))?'已繳':'未繳'}</td></tr>`).join('')||'<tr><td colspan="6">還沒有牌位登記。</td></tr>'}</tbody></table></div>`;
+ return `<div class="sheet">${rows.map(({o,l})=>`<div class="tagcard"><div>${esc(T.name)}　${esc(item(l.itemId).name)}</div><b class="tg-name">${esc(l.ben)}</b><div>${esc(l.cat||'一般')}</div><div class="tg-sm">陽上報恩：${esc(dev(o.devId).name)}</div></div>`).join('')||'<p>還沒有牌位登記。</p>'}</div>`;
+}
+function vBooks(){
+ return `<div class="row" style="justify-content:space-between"><h1>收據本</h1><button class="pri" data-act="bk-new">登記領用一本</button></div>
+ <p style="color:var(--mute)">道場用三聯收據本，每本有編號範圍。這裡記誰領去用、哪天繳回、哪幾張作廢，月底對帳用。收據的字樣是「報恩姓名・供養金額」，抬頭是「${esc(S.info.rcptTitle)}」，是依收據本照片整理的，請道場與會計確認。</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>編號範圍</th><th>領用人</th><th>領用日</th><th>狀態</th><th>繳回日</th><th>作廢號碼</th><th></th></tr></thead><tbody>
+ ${S.books.slice().reverse().map(k=>`<tr><td>${esc(k.prefix)}${String(k.from).padStart(6,'0')}–${esc(k.prefix)}${String(k.to).padStart(6,'0')}</td><td>${esc(k.holder)}</td><td>${esc(k.issued)}</td><td>${k.returned?'<span class="tag st-paid">已繳回</span>':'<span class="tag st-pending">使用中</span>'}</td><td>${esc(k.returned||'—')}</td><td>${esc(k.voids||'—')}</td><td><button class="sm" data-act="bk-edit" data-id="${k.id}">修改</button> <button class="sm" data-act="bk-del" data-id="${k.id}" style="color:var(--red)">刪除</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">還沒有收據本紀錄。</td></tr>'}
+ </tbody></table></div>`;
+}
+function bookDlg(id){
+ const k=id&&S.books.find(x=>x.id===id);
+
+ const v=k||{prefix:'B',from:'',to:'',holder:'',issued:today(),returned:'',voids:''};
+ openDlg(`<h2>${k?'修改收據本':'登記領用收據本'}</h2><div class="row"><label>前綴<input id="f-px" value="${esc(v.prefix)}" maxlength="3"></label><label>起號<input id="f-bf" type="number" min="1" value="${v.from}"></label><label>迄號<input id="f-bt" type="number" min="1" value="${v.to}"></label></div><label>領用人<input id="f-ho" value="${esc(v.holder)}"></label><div class="row"><label>領用日<input id="f-dt" type="date" value="${esc(v.issued)}"></label><label>繳回日（還沒繳回就留白）<input id="f-rd" type="date" value="${esc(v.returned||'')}"></label></div><label>作廢號碼（用逗號隔開）<input id="f-vd" value="${esc(v.voids||'')}" placeholder="例：B001833"></label><p id="f-err" style="color:var(--red)"></p>`,()=>{
+  const px=$('f-px').value.trim()||'B',f=Math.round(+$('f-bf').value),t=Math.round(+$('f-bt').value),h=$('f-ho').value.trim();
+  if(!(f>=1&&t>=f)){$('f-err').textContent='起迄號要填，迄號不能小於起號';return false}
+  if(!h){$('f-err').textContent='請填領用人';return false}
+  if(S.books.some(x=>x!==k&&x.prefix===px&&f<=x.to&&t>=x.from)){$('f-err').textContent='這段編號和已登記的收據本重疊';return false}
+  const rec={prefix:px,from:f,to:t,holder:h,issued:$('f-dt').value||today(),returned:$('f-rd').value,voids:$('f-vd').value.trim()};
+  if(k)Object.assign(k,rec);else S.books.push({id:'K'+Date.now(),...rec});
+  audit(k?'修改收據本':'登記領用收據本',px+f+'–'+t);render();toast('已存')},'存');
+}
+function parseLegacy(text){
+ const groups=new Map(),out=[];
+ const rocIso=v=>{const m=String(v).match(/^(\d{2,3})[\/\-.](\d{1,2})[\/\-.](\d{1,2})$/);if(!m)return'';const y=+m[1]+1911,mo=+m[2],d=+m[3],dt=new Date(y,mo-1,d);return dt.getFullYear()===y&&dt.getMonth()===mo-1&&dt.getDate()===d?`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`:''};
+ text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).forEach((line,i)=>{
+  const c=line.split(/\t|,|，/).map(x=>x.trim().replace(/^"|"$/g,''));
+  if(i===0&&!/^\d/.test(c[0]))return;
+  const code=c[0]||'';
+  if(!/^\d{8}$/.test(code))return out.push({line:i+1,st:'err',code,head:c[1]||'',why:'歸戶代號要 8 碼數字'});
+  let g=groups.get(code);
+  if(!g){g={code,head:c[1]||'',mail:/^(1|是|Y)/i.test(c[2]||''),phone:c[3]||'',zip:c[4]||'',addr:c[5]||'',members:[],warn:[],line:i+1};groups.set(code,g)}
+  if(c[6]){const iso=c[7]?rocIso(c[7]):'';if(c[7]&&!iso)g.warn.push('第 '+(i+1)+' 行生日格式不對，已留白');
+   g.members.push({name:c[6],rel:c[6]===g.head&&!g.members.some(m=>m.rel==='戶長')?'戶長':'家人',sol:iso,birth:iso?toLunar(iso)||'':'',sex:/^(男|1|M)/i.test(c[8]||'')?'男':/^(女|2|F)/i.test(c[8]||'')?'女':'',addr:c[9]||''})}
+ });
+ groups.forEach(g=>{const dup=S.devotees.some(d=>d.code===g.code);
+  out.push(!g.head?{line:g.line,st:'err',code:g.code,head:'',why:'戶長姓名空白'}:dup?{line:g.line,st:'dup',code:g.code,head:g.head,why:'歸戶代號已在名冊，略過'}:{line:g.line,st:'new',code:g.code,head:g.head,g,why:'會新增（'+g.members.length+' 位成員'+(g.warn.length?'；'+g.warn.join('；'):'')+'）'})});
+ return out;
+}
+function legacyDlg(){
+ openDlg(`<h2>匯入舊系統歸戶</h2><p class="meta">從舊系統匯出（或 Excel）貼上，每行一位成員。欄位順序：<b>歸戶代號（8 碼）、戶長姓名、郵寄（1 是 2 否）、電話、郵遞區號、地址、成員姓名、生日（民國 yyy/mm/dd）、性別、成員地址</b>。同一個代號的多行會合成一戶。國曆生日會自動換成農曆。請先用假資料試，真實資料不要貼在聊天或放上 GitHub。</p><textarea id="f-lg" rows="7" placeholder="00000101	示範戶長	1	04-000-0000	508	示範縣和美鎮示範路 1 號	示範戶長	065/03/05	男	&#10;00000101	示範戶長	1	04-000-0000	508	示範縣和美鎮示範路 1 號	示範家人	095/07/20	女	"></textarea><div id="lg-pv"></div><p id="f-err" style="color:var(--red)"></p>`,()=>{
+  const txt=$('f-lg').value;if(!txt.trim()){$('f-err').textContent='請先貼上資料';return false}
+  const okb=dlg.querySelector('[data-dlg=ok]');
+  if(!dlg._lg||dlg._lg.txt!==txt){const rows=parseLegacy(txt),nw=rows.filter(r=>r.st==='new').length;dlg._lg={txt,rows};
+   $('lg-pv').innerHTML=`<p><b>預覽：</b>新增 ${nw} 戶・略過重複 ${rows.filter(r=>r.st==='dup').length}・有問題 ${rows.filter(r=>r.st==='err').length}（有問題的不會匯入）</p><div class="scroll" style="max-height:220px;overflow:auto"><table><thead><tr><th>代號</th><th>戶長</th><th>結果</th></tr></thead><tbody>${rows.slice(0,60).map(r=>`<tr><td>${esc(r.code)}</td><td>${esc(r.head)}</td><td style="color:${r.st==='new'?'var(--ok)':r.st==='dup'?'var(--mute)':'var(--red)'}">${esc(r.why)}</td></tr>`).join('')}</tbody></table></div>`;
+   okb.textContent=nw?`確定匯入 ${nw} 戶`:'沒有可匯入的';$('f-err').textContent=nw?'':'沒有可以匯入的資料';return false}
+  const nw=dlg._lg.rows.filter(r=>r.st==='new');if(!nw.length){$('f-err').textContent='沒有可以匯入的資料';return false}
+  nw.forEach(({g})=>{const id=next('D'),ph=normPhone(g.phone)||g.phone;S.devotees.push({id,name:g.head,phone:ph,addr:g.addr,zip:g.zip,mail:g.mail,code:g.code});
+   const ms=g.members.length?g.members:[{name:g.head,rel:'戶長',sol:'',birth:'',sex:'',addr:''}];S.family[id]=ms.map(m=>({...m}))});
+  audit('匯入舊系統歸戶','新增 '+nw.length+' 戶');dlg._lg=null;render();toast('已匯入 '+nw.length+' 戶');
+ },'先看預覽');
+ dlg._lg=null;
+}
+/* 月結關帳 */
+function closeDlg(){
+ const cm=today().slice(0,7),opts=mons().filter(m=>m<cm&&m>S.closedThru).reverse();
+ if(!opts.length){toast('現在沒有可以關帳的月份（要等該月過完，而且還沒關過）');return}
+ const mt=m=>{const l=S.ledger.filter(e=>e.date.startsWith(m)),a=l.filter(e=>e.dir==='in').reduce((x,e)=>x+e.amount,0),b=l.filter(e=>e.dir==='out').reduce((x,e)=>x+e.amount,0);return{a,b}};
+ openDlg(`<h2>月結關帳</h2><label>關到哪個月（含以前）<select id="f-cm">${opts.map(m=>`<option>${m}</option>`).join('')}</select></label>
+ <table><thead><tr><th>月份</th><th class="num">收入</th><th class="num">支出</th><th class="num">結餘</th></tr></thead><tbody>${opts.map(m=>{const t=mt(m);return `<tr><td>${m}</td><td class="num">${money(t.a)}</td><td class="num">${money(t.b)}</td><td class="num">${money(t.a-t.b)}</td></tr>`}).join('')}</tbody></table>
+ <p>關帳後，這個月（和更早的月份）：</p><ul><li>不能再手動記帳</li><li>要更正的話，會記在本月並寫原因</li><li>報表數字固定下來</li></ul>
+ <label class="chk"><input type="checkbox" id="f-ck"> 我已經核對過這幾個月的帳</label><p id="f-err" style="color:var(--red)"></p>`,()=>{
+  if(!$('f-ck').checked){$('f-err').textContent='請先核對，並勾選上面的確認';return false}
+  const m=$('f-cm').value,t=mt(m);S.closings.push({month:m,at:today(),by:actor(),inc:t.a,out:t.b});S.closedThru=m;audit('月結關帳','關到 '+m+'；收 '+money(t.a)+'・支 '+money(t.b));render();toast('已關帳到 '+m)},'確認關帳');
+}
+function unclosedDlg(){
+ openDlg(`<h2>解除關帳</h2><p>目前關到 <b>${S.closedThru}</b>。解除後會退回上一次關帳的月份。這是例外處理，只有最高管理者可以做，會記進操作紀錄。</p><label>原因（必填）<input id="f-why"></label><p id="f-err" style="color:var(--red)"></p>`,()=>{
+  const why=$('f-why').value.trim();if(!why){$('f-err').textContent='請寫原因';return false}
+  const was=S.closedThru;S.closings.pop();S.closedThru=S.closings.at(-1)?.month||'';audit('解除關帳',was+' → '+(S.closedThru||'未關帳')+'：'+why);render();toast('已解除關帳')},'解除');
+}
+/* 報表 */
+function rptHtml(pre,title){
+ const rows=S.ledger.filter(e=>e.date.startsWith(pre));
+ const grp=dir=>{const g={};rows.filter(e=>e.dir===dir).forEach(e=>g[e.subject]=(g[e.subject]||0)+e.amount);return Object.entries(g)};
+ const ti=grp('in').reduce((a,[,v])=>a+v,0),to=grp('out').reduce((a,[,v])=>a+v,0);
+ const meth={};rows.filter(e=>e.dir==='in').forEach(e=>{const k=e.pm||e.method;meth[k]=(meth[k]||0)+e.amount});
+ const tbl=(h,arr,t)=>`<table><thead><tr><th>${h}</th><th style="text-align:right">金額</th></tr></thead><tbody>${arr.map(([k,v])=>`<tr><td>${esc(k)}</td><td style="text-align:right">${money(v)}</td></tr>`).join('')||'<tr><td colspan="2">無</td></tr>'}<tr><th>合計</th><th style="text-align:right">${money(t)}</th></tr></tbody></table>`;
+ const monthly=pre.length===4?`<br>${'<table><thead><tr><th>月份</th><th style="text-align:right">收入</th><th style="text-align:right">支出</th><th style="text-align:right">結餘</th></tr></thead><tbody>'+Array.from({length:12},(_,i)=>{const m=pre+'-'+String(i+1).padStart(2,'0'),l=rows.filter(e=>e.date.startsWith(m)),a=l.filter(e=>e.dir==='in').reduce((x,e)=>x+e.amount,0),b=l.filter(e=>e.dir==='out').reduce((x,e)=>x+e.amount,0);return `<tr><td>${m}</td><td style="text-align:right">${money(a)}</td><td style="text-align:right">${money(b)}</td><td style="text-align:right">${money(a-b)}</td></tr>`}).join('')+'</tbody></table>'}`:'';
+ return `<div class="sheet">${prHead(title,'製表日期 '+today())}${tbl('收入科目',grp('in'),ti)}<br>${tbl('支出科目',grp('out'),to)}<br><p><b>結餘 ${money(ti-to)}</b></p>${tbl('收入依收款方式',Object.entries(meth),ti)}${monthly}<p class="meta">更正與退款已併入各科目淨額。科目與格式為示範，正式版依道場會計要求。</p><p style="margin-top:28px">製表：＿＿＿＿＿　會計：＿＿＿＿＿　負責人：＿＿＿＿＿</p></div>`;
+}
+/* 櫃檯交班 */
+function shiftExpect(){
+ const from=S.shifts.at(-1)?.upto||0,cashN=S.payMethods.filter(m=>m.type==='cash').map(m=>m.name),part=S.ledger.slice(from),isCash=e=>cashN.includes(e.pm||e.method);
+ const inn=part.filter(e=>e.dir==='in'&&e.by===POS_BY&&isCash(e)).reduce((a,e)=>a+e.amount,0),out=part.filter(e=>e.subject==='退款'&&isCash(e)).reduce((a,e)=>a+e.amount,0);
+ return{from,inn,out,exp:inn-out};
+}
+function shiftDlg(){
+ const x=shiftExpect();
+ openDlg(`<h2>交班點現金</h2><div class="psum" style="font-size:20px"><div>收現金</div><b>${money(x.inn)}</b><div>退現金</div><b>${money(x.out)}</b><div>應該${x.exp<0?'少了':'多了'}</div><b>${money(Math.abs(x.exp))}</b></div>
+ <label>抽屜裡的現金實際多了多少（數完再填；比開班時少就填負數，例如 -500）<input id="f-cnt" type="number" inputmode="numeric" style="font-size:28px;min-height:64px"></label><label>差額說明（有差才要填）<input id="f-note" placeholder="例：找錯錢、先墊支"></label><p id="f-err" style="color:var(--red)"></p>`,()=>{
+  const v=$('f-cnt').value;if(v===''||isNaN(+v)){$('f-err').textContent='請填數到的現金，沒有變化就填 0';return false}
+  const c=Math.round(+v),diff=c-x.exp,note=$('f-note').value.trim();
+  if(diff!==0&&!note){$('f-err').textContent='差 '+money(diff)+'，請寫說明（例如找錯錢、先墊支）';return false}
+  S.shifts.push({id:next('S'),at:today()+' '+new Date().toTimeString().slice(0,5),date:today(),by:POS_BY,expected:x.exp,counted:c,diff,note,upto:S.ledger.length});
+  audit('櫃檯交班','應有 '+money(x.exp)+'，實點 '+money(c)+(diff?'，差 '+money(diff)+'：'+note:'，帳對得上'));render();toast(diff===0?'交班完成，帳對得上':'交班完成，差額 '+money(diff)+' 已記錄')},'確認交班');
+}
+/* 後台按鈕（新功能） */
+function yStats(k){
+ const cnt={ok:0,soon:0,exp:0,arr:0,new:0,done:0};linesOf(k).forEach(x=>{const t=termSt(x.o,x.l);if(t)cnt[t.k]++});
+ const mx=kd(k).slotMax||0,used=new Set(linesOf(k).filter(x=>!x.o.cancelled&&x.l.st==='active'&&x.l.seat&&(!x.l.end||x.l.end>=today())).map(x=>x.l.seat)).size;
+ return `<div class="stats"><div><b>使用中</b><div class="big">${cnt.ok}</div></div><div><b>${S.noticeDays||30} 天內到期</b><div class="big">${cnt.soon}</div></div><div><b>已到期</b><div class="big">${cnt.exp}</div></div><div><b>欠繳</b><div class="big">${cnt.arr}</div></div>${mx?`<div><b>${esc(kd(k).slotLabel||'位置')}</b><div class="big">${used} / ${mx}</div><div class="bar"><i style="width:${Math.min(100,used/mx*100)}%"></i></div></div>`:''}</div>`;
+}
+function yTabs(k){
+ const v=S.yview||'grid',n=attnLines(k).filter(x=>caseOpen(x.l)).length;
+ return `<div class="chips">${[['list','名單'],['grid','▦ '+(kd(k).slotLabel||'位置')+'表（格子）'],['notice','到期通知'+(n?`（${n} 筆待處理）`:'')]].map(([a,t])=>`<button class="sm" data-act="yview" data-v="${a}" aria-pressed="${v===a}">${t}</button>`).join('')}</div>`;
+}
+const bestBySeat=k=>{const best={};linesOf(k).filter(x=>!x.o.cancelled&&x.l.st==='active'&&x.l.seat).forEach(x=>{const c=best[x.l.seat];if(!c||(x.l.end||'9')>(c.l.end||'9'))best[x.l.seat]=x});return best};
+const mdOf=iso=>iso?(+iso.slice(5,7))+'/'+(+iso.slice(8,10)):'';
+function yGrid(k){
+ const K=kd(k),N=K.slotMax||300,C=K.slotCols||27,best=bestBySeat(k),lab={ok:'',soon:'將到期',exp:'已到期',arr:'欠繳',new:'未繳',done:''};
+ let h='';for(let n=1;n<=N;n++){const x=best[String(n)];
+  if(!x){h+=`<button class="lm lm-empty" data-act="cell" data-k="${k}" data-seat="${n}"><b>${n}</b></button>`;continue}
+  const t=termSt(x.o,x.l),c=lastCase(x.l),open=t&&['soon','exp','arr'].includes(t.k)&&!c;
+  h+=`<button class="lm lm-${t?t.k:'ok'}" data-act="cell" data-k="${k}" data-seat="${n}" title="${esc(x.l.ben)}"><b>${n}${open?' <span style="color:#b00">●</span>':c?' ✓':''}</b><span>${esc(x.l.ben)}</span><small>${mdOf(x.l.end)} ${lab[t?t.k:'ok']}</small></button>`}
+ const extra=Object.keys(best).filter(v=>!(+v>=1&&+v<=N&&String(+v)===v));
+ return `<p class="meta">每一格＝一個${esc(K.slotLabel||'位置')}：編號、姓名、到期日（國曆）。點格子看聯絡電話、記處理狀況。顏色：綠＝使用中、黃＝快到期、紅＝已到期或欠繳、灰＝尚未繳費、白＝空位。紅點＝到期或欠繳、還沒聯絡過；✓＝已有處理紀錄。每列 ${C} 格，共 ${N} 格。</p><div class="gridw"><div class="gg" style="--c:${C}">${h}</div></div>${extra.length?`<p class="meta">另外有不在 1～${N} 範圍的${esc(K.slotLabel||'位置')}：${extra.map(esc).join('、')}</p>`:''}`;
+}
+function yNotice(k){
+ const nd=S.noticeDays||30,only=S.nopen!==false,sl=kd(k).slotLabel||'位置';
+ let rows=attnLines(k);if(only)rows=rows.filter(x=>caseOpen(x.l));
+ rows.sort((a,b)=>(a.l.end||'').localeCompare(b.l.end||''));
+ return `<p class="meta">到期前 ${nd} 天開始列在這裡；已到期、欠繳的也列。聯絡後按「處理」記下狀況，處理完成或不續點就會從待處理消失。目前的通知要用電話或自己傳訊息；LINE 自動提醒要信眾綁定 LINE 後才能做（正式版）。</p>
+ <div class="chips"><span class="meta" style="align-self:center">提前通知</span>${[14,30,60].map(d=>`<button class="sm" data-act="ndays" data-v="${d}" aria-pressed="${nd===d}">${d} 天</button>`).join('')}<button class="sm" data-act="nopen" aria-pressed="${only}">只看待處理</button></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>${esc(sl)}</th><th>姓名</th><th>電話</th><th>方案</th><th>到期（國曆）</th><th>最近處理</th><th></th></tr></thead><tbody>
+ ${rows.length?rows.map(({o,l})=>{const d=dev(o.devId),c=lastCase(l);return `<tr><td>${esc(l.seat||'未排')}</td><td>${esc(l.ben)}<br><span class="meta">${esc(d?.name||'')}</span></td><td>${d?.phone?`<a href="tel:${esc(d.phone)}">${esc(d.phone)}</a>`:'—'}</td><td>${esc(item(l.itemId).name.replace('元神燈・',''))}</td><td>${esc(l.end)}<br>${stTag(termSt(o,l))}</td><td>${c?esc(c.status)+'<br><span class="meta">'+esc(c.at.slice(5,16))+'</span>':'<span class="meta">還沒處理</span>'}</td><td><button class="sm" data-act="cell" data-k="${k}" data-seat="${esc(l.seat||'')}" data-o="${o.id}" data-i="${o.lines.indexOf(l)}">處理</button></td></tr>`}).join(''):`<tr><td colspan="7" class="empty">${only?'沒有待處理的到期或欠繳。':'沒有到期或欠繳的。'}</td></tr>`}
+ </tbody></table></div>`;
+}
+function cellDlg(k,seat,oid,li){
+ let x=null;
+ if(oid){const o=S.orders.find(y=>y.id===oid);x={o,l:o.lines[li]}}else x=bestBySeat(k)[String(seat)];
+ if(!x){toast((kd(k).slotLabel||'位置')+' '+seat+' 是空位。要使用請先「代登記」，再到登記單排這個位置。');return}
+ const {o,l}=x,it=item(l.itemId),d=dev(o.devId),t=termSt(o,l),td=today(),sl=kd(k).slotLabel||'位置';
+ const msg=`${l.ben} 您好，您在${T.name}點的${kn(k)}（${sl} ${l.seat||'未排'}）${l.end<td?'已於 '+l.end+' 到期':'將於 '+l.end+' 到期'}${t&&t.k==='arr'?'，目前'+t.t:''}，歡迎到道場或匯款續點。（示範文字，正式用語請道場確認）`;
+ openDlg(`<h2>${esc(sl)} ${esc(l.seat||'未排')}：${esc(l.ben)}</h2><p>${stTag(t)}</p>
+ <div class="card" style="margin-bottom:10px"><b>聯絡</b><div class="meta">歸戶 ${esc(d?.name||'')}（${esc(d?.id||'')}）</div>
+ <div>電話　${d?.phone?`<a href="tel:${esc(d.phone)}">${esc(d.phone)}</a>`:'沒有'}</div><div>地址　${d?.addr?esc((d.zip||'')+' '+d.addr):'沒有'}</div></div>
+ <div class="card" style="margin-bottom:10px"><b>${esc(it.name)}</b><div class="meta">${esc(l.start)} ～ ${esc(l.end)}・${l.times>1?'已繳 '+paidTimes(o,l)+'／'+l.times+' 期':'已繳 '+money(paidOf(o))+'／'+money(total(o))}${l.times>1&&paidTimes(o,l)<l.times&&paidOf(o)>0?'・下次繳費日 '+addM(l.start,paidTimes(o,l)):''}・單號 ${o.id}</div>
+ <div class="row" style="margin-top:8px"><button class="sm" data-pickord="${o.id}">看登記單（收款）</button><button class="sm" data-dlgrenew="${o.id}|${o.lines.indexOf(l)}">續點</button></div></div>
+ <h3 style="font-size:16px">處理紀錄</h3>${l.cases?.length?`<ul class="log">${[...l.cases].reverse().map(c=>`<li>${esc(c.at)}・${esc(c.status)}${c.note?'：'+esc(c.note):''}（${esc(c.by)}）</li>`).join('')}</ul>`:'<p class="meta">還沒有紀錄。</p>'}
+ <label>處理狀況<select id="f-cs">${HSTAT.map(v=>`<option>${v}</option>`).join('')}</select></label>
+ <label>備註（例如：說月底會來、電話沒人接）<input id="f-cn"></label>
+ <label class="chk"><input type="checkbox" id="f-crel"> 同時釋出這個${esc(sl)}（清空編號，名單紀錄保留）</label>
+ <label>通知文字（可自己複製去傳）<textarea rows="3" readonly onclick="this.select()">${esc(msg)}</textarea></label><p id="f-err" style="color:var(--red)"></p>`,()=>{
+  const st=$('f-cs').value,note=$('f-cn').value.trim();
+  (l.cases=l.cases||[]).push({at:today()+' '+new Date().toTimeString().slice(0,5),by:actor(),status:st,note});
+  if($('f-crel').checked){l.seat=''}
+  audit('燈位處理',o.id+'・'+l.ben+'・'+st);render();toast('已記下處理狀況');
+ },'存處理紀錄');
+}
+function renewDlg(o,i){
+ const l=o.lines[i],it0=item(l.itemId),its=S.items.filter(x=>x.kind===it0.kind&&x.months&&x.on!==false),st=l.end>today()?l.end:today(),sl=kd(it0.kind).slotLabel||'位置';
+ openDlg(`<h2>續點：${esc(l.ben)}</h2><p class="meta">${esc(sl)} ${esc(l.seat||'（未排）')}・目前到期 ${esc(l.end)}。新的期間從 ${st} 開始（國曆）。</p><label>方案<select id="f-rn">${its.map(x=>`<option value="${x.id}" ${x.id===l.itemId?'selected':''}>${esc(x.name)}　${perText(x)}</option>`).join('')}</select></label><p class="meta">會開一張新的登記單，原本的紀錄保留；建立後請登記收款。</p>`,()=>{
+  const it=item($('f-rn').value),no={id:next('O'),devId:o.devId,source:'道場代登記',created:today(),cancelled:false,fulfilled:false,lines:[{itemId:it.id,ben:l.ben,birth:l.birth||'',qty:1,price:it.price*(it.times||1),free:false,cat:l.cat||'',st:'active',seat:l.seat||'',table:'',start:st,end:addM(st,it.months),unit:it.price,times:it.times||1}]};
+  S.orders.push(no);S.selOrder=no.id;audit('續點',no.id+'・'+l.ben+'・'+it.name);render();toast('已建立續點登記單 '+no.id);
+ },'建立續點登記單');
+}
+function lampMap(k){
+ const K=kd(k),N=K.slotMax||300,td=today(),best={};
+ linesOf(k).filter(x=>!x.o.cancelled&&x.l.st==='active'&&x.l.seat).forEach(x=>{const c=best[x.l.seat];if(!c||(x.l.end||'9')>(c.l.end||'9'))best[x.l.seat]=x});
+ const cls=x=>{const t=termSt(x.o,x.l);return t?t.k:'ok'};
+ let cells='';for(let n=1;n<=N;n++){const x=best[String(n)];cells+=x?`<button class="lm lm-${cls(x)}" data-pickord="${x.o.id}" title="${esc(x.l.ben)}・${esc(x.l.end||'')}"><b>${n}</b><span>${esc(x.l.ben)}</span><small>${esc((x.l.end||'').slice(2))}</small></button>`:`<div class="lm lm-empty"><b>${n}</b></div>`}
+ const extra=Object.keys(best).filter(v=>!(+v>=1&&+v<=N&&String(+v)===v));
+ openDlg(`<h2>${esc(kn(k))}${esc(K.slotLabel||'位置')}圖</h2><p class="meta">點有人的格子，會跳到那一張登記單。綠＝使用中、黃＝30 天內到期、紅＝已到期或欠繳、灰＝尚未繳費、白＝空位。共 ${N} 個。</p><div class="lmg">${cells}</div>${extra.length?`<p class="meta">另外有不在 1～${N} 範圍的${esc(K.slotLabel||'位置')}：${extra.map(esc).join('、')}</p>`:''}`,null);
+}
+function adminAct(a,b){
+ const id=b.dataset.id;
+ if(a==='newdev'){devDlg(null);return true}
+ if(a==='term-save'){const o=S.orders.find(x=>x.id===b.dataset.o),i=+b.dataset.i,l=o.lines[i],st=$('ts-'+i).value,en=$('te-'+i).value;if(!st||!en||en<=st){toast('開始日和到期日都要填，到期日要比開始日晚');return true}l.start=st;l.end=en;audit('改燈的期限',o.id+'・'+l.ben+'・'+st+'～'+en);render();toast('已存日期');return true}
+ if(a==='seat-auto'){const o=S.orders.find(x=>x.id===b.dataset.o),i=+b.dataset.i,l=o.lines[i],it=item(l.itemId),mx=kd(it.kind).slotMax||0;const took=v=>S.orders.some(x=>!x.cancelled&&x.lines.some(m=>m!==l&&m.st!=='cancelled'&&m.seat===v&&item(m.itemId).kind===it.kind));let n=1;while(n<=mx&&took(String(n)))n++;if(n>mx){n=1;while(n<=mx&&seatBusy(it,String(n),l))n++}if(n>mx){toast('燈位都滿了');return true}$('seat-'+i).value=String(n);toast('排在 '+n+'，按「存」才會存');return true}
+ if(a==='renew'){renewDlg(S.orders.find(x=>x.id===b.dataset.o),+b.dataset.i);return true}
+ if(a==='lamp-map'){lampMap(b.dataset.k);return true}
+ if(a==='yview'){S.yview=b.dataset.v;render();return true}
+ if(a==='ndays'){S.noticeDays=+b.dataset.v;render();return true}
+ if(a==='nopen'){S.nopen=S.nopen===false;render();return true}
+ if(a==='cell'){cellDlg(b.dataset.k,b.dataset.seat,b.dataset.o,b.dataset.i==null?undefined:+b.dataset.i);return true}
+ if(a==='hh-edit'){devDlg(id);return true}
+ if(a==='hh-pick'){S.hh=id;render();return true}
+ if(a==='legacy'){legacyDlg();return true}
+ if(a==='print-labels'){const n=S.devotees.filter(d=>d.mail&&d.addr).length;printDlg(labelsHtml(b.dataset.v),'只印「郵寄＝是」而且有地址的戶，共 '+n+' 戶。標籤尺寸依實際標籤紙調整。');return true}
+ if(a==='print-plaque'){printDlg(plaqueHtml(b.dataset.v),'依「會印薦牌」的品項整理；類別可在登記時選（一般、亡生未滿一年、亡生他鄉）。牌位格式每間道場不同，這裡是示範版面。');return true}
+ if(a==='hh-del'){const d=dev(id);if(S.orders.some(o=>o.devId===id)){toast('這一戶已經有登記紀錄，不能刪（可以改成不郵寄、或修改資料）');return true}openDlg(`<h2>刪除這一戶？</h2><p>「${esc(d.name)}」整戶與家人資料都會刪除，無法復原。</p>`,()=>{S.devotees=S.devotees.filter(x=>x.id!==id);delete S.family[id];if(S.hh===id)S.hh=null;audit('刪除歸戶',d.code||'');render();toast('已刪除')},'刪除');return true}
+ if(a==='bk-del'){const k=S.books.find(x=>x.id===id);openDlg(`<h2>刪除這筆收據本紀錄？</h2><p>${esc(k.prefix)}${k.from}–${k.to}，領用人 ${esc(k.holder)}。</p>`,()=>{S.books=S.books.filter(x=>x.id!==id);audit('刪除收據本紀錄',k.prefix+k.from);render();toast('已刪除')},'刪除');return true}
+ if(a==='ord-del'){const o=S.orders.find(x=>x.id===id);if(S.payments.some(x=>x.orderId===id)){toast('已經收過款，不能刪；請用「取消」並退款');return true}openDlg(`<h2>刪除登記 ${o.id}？</h2><p>整張登記單會刪除，無法復原。</p>`,()=>{S.orders=S.orders.filter(x=>x.id!==id);S.selOrder=null;audit('刪除登記',o.id);render();toast('已刪除')},'刪除');return true}
+ if(a==='line-edit'){const o=S.orders.find(x=>x.id===b.dataset.o),l=o.lines[+b.dataset.i],it=item(l.itemId);openDlg(`<h2>修改登記內容</h2><p class="meta">${esc(it.name)}</p><label>${it.plaque?'牌位姓名':'姓名'}<input id="f-ben" value="${esc(l.ben)}"></label>${it.plaque?`<label>薦牌類別<select id="f-cat">${['一般','亡生未滿一年','亡生他鄉'].map(c=>`<option ${l.cat===c?'selected':''}>${c}</option>`).join('')}</select></label>`:''}<p id="f-err" style="color:var(--red)"></p>`,()=>{const n=$('f-ben').value.trim();if(!n){$('f-err').textContent='請填姓名';return false}l.ben=n;if($('f-cat'))l.cat=$('f-cat').value;audit('修改登記內容',o.id);render();toast('已存')},'存');return true}
+ if(a==='bk-new'){bookDlg(null);return true}
+ if(a==='bk-edit'){bookDlg(id);return true}
+ if(a==='amt'){const o=S.orders.find(x=>x.id===b.dataset.o),l=o.lines[+b.dataset.i];openDlg(`<h2>供養金（隨喜）</h2><p class="meta">${esc(item(l.itemId).name)}・${esc(l.ben)}</p><label>金額（元）<input id="f-amt" type="number" min="1" value="${l.price||''}"></label><p id="f-err" style="color:var(--red)"></p>`,()=>{const v=Math.round(+$('f-amt').value);if(!(v>0)){$('f-err').textContent='請填大於 0 的金額';return false}l.price=v;audit('填供養金',o.id+'・'+money(v));render();toast('已存')},'存');return true}
+ if(a==='pay'&&noAmt(S.orders.find(x=>x.id===id))){toast('還有隨喜項目沒填供養金');return true}
+ if(a==='lview'){S.lview=b.dataset.v;render();return true}
+ if(a==='csv'){const lm=S.lmon==='all'?'':(S.lmon||today().slice(0,7)),pre=S.lview==='year'&&lm?lm.slice(0,4):lm;download('記帳-'+(pre||'全部')+'.csv',ledgerCsv(pre));audit('匯出記帳 CSV',pre||'全部');return true}
+ if(a==='rpt-print'){const lm=S.lmon==='all'?'':(S.lmon||today().slice(0,7)),yv=S.lview==='year'&&lm,pre=yv?lm.slice(0,4):lm;printDlg(rptHtml(pre,(pre||'全部')+(yv?' 年報':pre?' 月報':' 總表')),'預覽版面；正式版可輸出 PDF');return true}
+ if(a==='close-new'){closeDlg();return true}
+ if(a==='close-undo'){unclosedDlg();return true}
+ if(a==='import'){importDlg();return true}
+ if(a==='print-list'){printDlg(listHtml(b.dataset.k),kd(b.dataset.k).extra==='attend'?'簽到欄留白，現場親簽。':'顯示已繳費、未繳費與候補。');return true}
+ if(a==='print-tags'){const k=b.dataset.k;if(!kindLines(k,true).length){toast('還沒有「已繳費」的登記可以印名牌');return true}printDlg(tagsHtml(k),'只印已繳費的人。牌位、疏文格式每間道場不同，這裡是示範版面，正式版依道場範本做。');return true}
+ if(a==='cancel-line'){cancelDlg(S.orders.find(x=>x.id===b.dataset.o),+b.dataset.i);return true}
+ if(a==='ts-save'){S.taisui={y:$('ts-y').value.trim(),sit:$('ts-s').value.trim(),clash:$('ts-c').value.trim()};audit('修改太歲對照',S.taisui.y);render();toast('已存');return true}
+ if(a==='info-save'){const v=k=>$('si-'+k).value.trim(),f={hours:v('hours'),hoursNote:v('hoursNote'),addr:v('addr'),tel:v('tel'),telNote:v('telNote'),traffic:v('traffic'),rcptTitle:v('rcptTitle')||S.info.rcptTitle};
+  if(!f.addr||!f.tel){toast('地址、電話不能空白');return true}Object.assign(S.info,f);audit('修改官網基本資料','');render();toast('已存，官網首頁與頁尾已更新');return true}
+ if(a==='news-new'){newsDlg(null);return true}if(a==='news-edit'){newsDlg(id);return true}
+ if(a==='fest-new'){festDlg(null);return true}if(a==='fest-edit'){festDlg(id);return true}
+ if(a==='fe-up'||a==='fe-down'){const i=+b.dataset.i,j=a==='fe-up'?i-1:i+1,L=S.fests;if(j<0||j>=L.length)return true;[L[i],L[j]]=[L[j],L[i]];render();return true}
+ return false;
+}
+/* 對話框內的新按鈕：列印、收據補印／作廢、二段式刪除、匯入預覽重設 */
+dlg.addEventListener('click',e=>{
+ const pr=e.target.closest('[data-pr]');if(pr){printHtml(dlg.querySelector('.prv').innerHTML);audit('列印','');return}
+ const rp=e.target.closest('[data-rp]');if(rp){const en=S.ledger.find(x=>x.id===rp.dataset.rp),cur=rcptCur(en.receipt),n=S.reprints[cur.no]||0;printHtml(rcptBody(en,n));S.reprints[cur.no]=n+1;audit(n?'補印收據':'列印收據',cur.no);dlg._cancel=null;dlg.close();rcptDlg(rp.dataset.rp);save();return}
+ const rv=e.target.closest('[data-rv]');if(rv){const i=rv.dataset.rv;dlg._cancel=null;dlg.close();rcptVoidDlg(i);return}
+ const dl=e.target.closest('[data-del]');if(dl){if(!dl.dataset.sure){dl.dataset.sure='1';dl.textContent='再按一次，確定刪除';return}
+  const [t,i]=dl.dataset.del.split(':');if(t==='news'){const n=S.news.find(x=>x.id===i);S.news=S.news.filter(x=>x!==n);audit('刪除最新消息',n.text.slice(0,20))}else{const f=S.fests.find(x=>x.id===i);S.fests=S.fests.filter(x=>x!==f);audit('刪除祭典',f.date+' '+f.name)}
+  dlg._cancel=null;dlg.close();render();toast('已刪除')}
+});
+dlg.addEventListener('input',e=>{if(e.target.id==='f-imp'){dlg._imp=null;const pv=$('imp-pv');if(pv)pv.innerHTML='';const okb=dlg.querySelector('[data-dlg=ok]');if(okb)okb.textContent='先看預覽'}});
+document.addEventListener('change',e=>{if(e.target.id==='l-mon'){S.lmon=e.target.value;if(S.lmon==='all')S.lview='month';render()}});
+
+/* ---------- 事件 ---------- */
+let sending=false;
+function confirmName(old){toast('「'+old+'」已經有收款紀錄，舊紀錄會保留原名，新收款用新名');return true}
+document.addEventListener('click',e=>{
+ const pick=e.target.closest('tr[data-pick]');if(pick&&!e.target.closest('button,input')){S.selOrder=pick.dataset.pick;render();return}
+ const b=e.target.closest('[data-tab],[data-act]');if(!b||b.closest('dialog'))return;
+ if(!(b.closest('#menu')||b.id==='acct-btn'))$('menu').hidden=true;
+ if(b.dataset.act==='more'){moreOpen=!moreOpen;renderTop();return}
+ moreOpen=false;
+ if(b.dataset.tab){if(b.closest('footer'))S.mode='devotee';if(S.mode==='devotee')S.view=b.dataset.tab;else if(S.mode==='pos')S.posTab=b.dataset.tab;else{S.adminTab=b.dataset.tab;S.selOrder=null;S.filter='all'}render();scrollTo?.(0,0);return}
+ const a=b.dataset.act,id=b.dataset.id;
+ if(adminAct(a,b))return;
+ if(a==='mode'){S.mode=b.dataset.v;$('menu').hidden=true;render();if(S.mode==='pos')$('p-q')?.focus()}
+ else if(a&&a.startsWith('p-'))posAct(a,b);
+ else if(a==='logout'){S.loggedIn=false;S.mode='devotee';S.view='home';$('menu').hidden=true;render();toast('已登出')}
+ else if(a==='login'){S.loggedIn=true;$('menu').hidden=true;render();toast('已用示範帳號登入：王小明')}
+ else if(a==='add')addDlg(item(id),false);
+ else if(a==='famadd')famDlg(null);
+ else if(a==='famedit')famDlg(+b.dataset.i);
+ else if(a==='famdel'){const i=+b.dataset.i,f=fam()[i];if(!f)return;openDlg(`<h2>刪除家人？</h2><p>要從名冊刪除「${esc(f.name)}」。已經登記過的紀錄不受影響。</p>`,()=>{fam().splice(i,1);audit('刪除家人名冊成員','');render();toast('已刪除')},'刪除')}
+ else if(a==='walk'){const w=$('walk'),c=w.firstElementChild;w.scrollBy({left:(+b.dataset.v)*(c.getBoundingClientRect().width+16),behavior:'smooth'})}
+ else if(a==='proxy'){const its=S.items.filter(i=>i.kind===b.dataset.k&&i.on!==false);openDlg(`<h2>現場代登記</h2><p class="meta">用現場名額。</p><label>品項<select id="f-it">${its.map(i=>`<option value="${i.id}">${esc(i.name)}</option>`).join('')}</select></label>`,()=>{const it=item($('f-it').value);setTimeout(()=>addDlg(it,true),0)},'下一步')}
+ else if(a==='rmcart'){S.cart.splice(+b.dataset.i,1);render()}
+ else if(a==='submit'){
+  if(sending||!S.cart.length)return;sending=true;b.disabled=true;b.textContent='送出中…';
+  setTimeout(()=>{const o={id:next('O'),devId:S.meId,source:'信眾線上',created:today(),cancelled:false,fulfilled:false,lines:[]};
+   S.cart.forEach(l=>{const it=item(l.itemId);o.lines.push({...l,st:left(it,'online')===0?'waitlisted':'active',seat:'',table:''})});
+   S.orders.push(o);S.cart=[];sending=false;render();lightUp(o)},500);
+ }
+ else if(a==='cancel')cancelDlg(S.orders.find(x=>x.id===id),null)
+ else if(a==='pay'){const o=S.orders.find(x=>x.id===id),due=total(o)-paidOf(o);openDlg(`<h2>登記收款 ${o.id}</h2><div class="row"><label>金額${nextDue(o)<due?'（這次先收一期）':''}<input id="f-amt" type="number" min="1" value="${nextDue(o)}"></label><label>方式<select id="f-m">${pmOn().map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></label></div><label>號碼（轉帳末五碼等，沒有就空白）<input id="f-ref" inputmode="numeric"></label><p class="meta">確定後自動記一筆帳、開服務收據。</p><p id="f-err" style="color:var(--red)"></p>`,()=>{const amt=Math.round(+$('f-amt').value);if(!(amt>0)||amt>due){$('f-err').textContent='金額要介於 1 和 '+due+' 之間';return false}const pm=pmOf($('f-m').value);receive(o,amt,pmText(pm,$('f-ref').value.trim()),'總務（示範）',pm.name);audit('登記收款',o.id+'・'+money(amt)+'・'+pm.name+'・收據 '+S.ledger.at(-1).receipt);render();toast('已收款，收據 '+S.ledger.at(-1).receipt)})}
+ else if(a==='done'){S.orders.find(x=>x.id===id).fulfilled=true;render()}
+ else if(a==='seat'){const o=S.orders.find(x=>x.id===b.dataset.o),i=+b.dataset.i,v=$(a+'-'+i).value.trim(),key=a;
+  const dup=v&&seatBusy(item(o.lines[i].itemId),v,o.lines[i]);
+  if(dup){toast((kd(item(o.lines[i].itemId).kind).slotLabel||'位置')+' '+v+' 已經有人了');return}o.lines[i][key]=v;render();toast('已存')}
+ else if(a==='rcpt')rcptDlg(id)
+ else if(a==='cert'){const o=S.orders.find(x=>x.id===b.dataset.o),l=o.lines[+b.dataset.i],it=item(l.itemId);openDlg(`<div class="cert"><h2>感謝狀</h2><p>茲感謝<br><b style="font-size:24px">${esc(l.ben)}</b><br>於 ${esc(it.period)} 敬點<b>${esc(it.name)}</b>一盞${l.seat?'（燈位 '+esc(l.seat)+'）':''}<br>祈求${esc(it.desc.replace(/^祈求/,''))}</p><p>${T.name}（示範）　敬謝<br><span class="meta">${o.id}</span></p></div><p class="meta">正式版可以下載 PDF 列印。</p>`,null)}
+ else if(a==='fix'){const en=S.ledger.find(x=>x.id===id);openDlg(`<h2>更正 ${en.id}</h2><p>會另記一筆 ${money(-en.amount)} 沖銷原本這筆，原本的不刪。</p>${isClosed(en.date)?`<p class="meta">這筆在已關帳的 ${monthOf(en.date)}，更正會記在本月（${today()}），不動舊月份。</p>`:''}<label>原因（必填）<input id="f-why"></label><p id="f-err" style="color:var(--red)"></p>`,()=>{const why=$('f-why').value.trim();if(!why){$('f-err').textContent='請寫原因';return false}addLedger({date:today(),dir:en.dir,subject:en.subject,amount:-en.amount,method:en.method,by:'總務（示範）',ref:en.ref,payer:en.payer,receipt:'',rtype:'',corrects:en.id,reason:why});audit('更正帳',en.id+'：'+why);render();toast('已記更正')})}
+ else if(a==='entry'){const dir=b.dataset.v,subs=dir==='in'?['香油錢','捐款','其他收入']:subjOut;openDlg(`<h2>記一筆${dir==='in'?'收入':'支出'}</h2><div class="row"><label>日期<input id="f-dt" type="date" value="${today()}" max="${today()}"></label><label>科目<select id="f-sub">${subs.map(s=>`<option>${s}</option>`).join('')}</select></label></div><div class="row"><label>金額<input id="f-amt" type="number" min="1"></label><label>${dir==='in'?'捐款人':'付給'}<input id="f-who"></label></div><div class="row"><label>方式<select id="f-m">${pmOn().map(m=>`<option>${esc(m.name)}</option>`).join('')}</select></label><label>備註／憑證號碼（選填）<input id="f-note" maxlength="60"></label></div>${S.closedThru?`<p class="meta">已關帳到 ${S.closedThru}，只能記在 ${S.closedThru} 之後。</p>`:''}<p id="f-err" style="color:var(--red)"></p>`,()=>{const amt=Math.round(+$('f-amt').value);if(!(amt>0)){$('f-err').textContent='請填金額';return false}const dt=$('f-dt').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(dt)||dt>today()){$('f-err').textContent='日期不對（不能是未來）';return false}if(isClosed(dt)){$('f-err').textContent=monthOf(dt)+' 已關帳，不能記在這天；請記在本月，備註寫明';return false}const sub=$('f-sub').value,don=dir==='in';addLedger({date:dt,dir,subject:sub,amount:amt,method:$('f-m').value,by:'總務（示範）',ref:'',payer:$('f-who').value.trim()||(don?'善心人士':''),receipt:don?next('R'):'',rtype:don?'donation':'',note:$('f-note').value.trim()});audit('記帳',(don?'收入':'支出')+'・'+sub+'・'+money(amt)+'・'+dt);render();toast('已記帳')})}
+ else if(a==='newdev'){openDlg(`<h2>新增信眾</h2><label>姓名<input id="f-n"></label><label>手機<input id="f-p" inputmode="tel"></label><label>地址（選填，寄收據用）<input id="f-a"></label><p id="f-err" style="color:var(--red)"></p>`,()=>{const n=$('f-n').value.trim(),p=$('f-p').value.trim();if(!n||!p){$('f-err').textContent='姓名和手機必填';return false}if(S.devotees.some(d=>d.phone===p)){$('f-err').textContent='這支手機已經在名冊裡';return false}S.devotees.push({id:next('D'),name:n,phone:p,addr:$('f-a').value.trim()});render()})}
+ else if(a==='price'){const it=item(id),v=Math.round(+$('price-'+id).value);if(!(v>=0)){toast('價格不對');return}it.price=v;render();toast('已存，新登記照新價格')}
+ else if(a==='filter'){S.filter=b.dataset.v;render()}
+ else if(a==='pm-up'||a==='pm-down'){const i=+b.dataset.i,j=a==='pm-up'?i-1:i+1,L=S.payMethods;[L[i],L[j]]=[L[j],L[i]];render()}
+ else if(a==='pm-save'){const i=+b.dataset.i,m=S.payMethods[i],v=k=>$(`pm-${k}-${i}`);
+  const name=v('n').value.trim(),type=v('t').value,on=v('on').checked,len=Math.round(+v('len').value),label=v('l').value.trim();
+  if(!name){toast('名稱不能空白');return}
+  if(S.payMethods.some((x,j)=>j!==i&&x.name===name)){toast('已經有「'+name+'」了');return}
+  if(type==='ref'&&(!label||!(len>=1&&len<=10))){toast('要輸入號碼的方式，請填號碼說明和 1～10 位數');return}
+  if(!on&&!S.payMethods.some((x,j)=>j!==i&&x.on)){toast('至少要留一種啟用');return}
+  const used=S.ledger.some(e=>(e.pm||e.method)===m.name);
+  if(used&&name!==m.name&&!confirmName(m.name)){return}
+  Object.assign(m,{name,type,on,refLabel:type==='ref'?label:'',refLen:type==='ref'?len:0,hint:v('h').value.trim()});render();toast('已存「'+name+'」')}
+ else if(a==='it-new')itemDlg(null);
+ else if(a==='k-new')kindDlg(null);
+ else if(a==='k-edit')kindDlg(+b.dataset.i);
+ else if(a==='k-up'||a==='k-down'){const i=+b.dataset.i,j=a==='k-up'?i-1:i+1,L=S.kinds;[L[i],L[j]]=[L[j],L[i]];render()}
+ else if(a==='it-edit')itemDlg(item(id));
+ else if(a==='pm-new'){S.payMethods.push({id:'pm'+Date.now(),name:'新的收款方式',type:'plain',on:false,hint:''});render();toast('已新增一列，改好名稱、打勾啟用後按「存」')}
+});
+let posBusy=false;
+function posAct(a,b){
+ if(a==='p-shift'){shiftDlg();return}
+ const P=S.pos,go=s=>{P.step=s;render();scrollTo?.(0,0)};
+ if(a==='p-dev'){P.devId=b.dataset.id;P.sel=[];P.cart=[];P.method='';P.recv='';P.last5='';go('svc')}
+ else if(a==='p-reset'){S.pos=P0();render();$('p-q')?.focus()}
+ else if(a==='p-toggle'){const i=P.sel.indexOf(b.dataset.id);i<0?P.sel.push(b.dataset.id):P.sel.splice(i,1);render()}
+ else if(a==='p-go'){go(b.dataset.v)}
+ else if(a==='p-item'){P.addItem=b.dataset.id;go('ppl')}
+ else if(a==='p-amt'){const c=P.cart[+b.dataset.i];openDlg(`<h2>供養金</h2><p class="pnote">${esc(item(c.itemId).name)}・${esc(c.ben)}</p><label>金額（元）<input id="f-amt" class="pin" type="number" inputmode="numeric" min="1" value="${c.price||''}"></label><p id="f-err" style="color:var(--red);font-size:20px"></p>`,()=>{const v=Math.round(+$('f-amt').value);if(!(v>0)){$('f-err').textContent='請填大於 0 的金額';return false}c.price=v;render()},'存')}
+ else if(a==='p-rm'){P.cart.splice(+b.dataset.i,1);render()}
+ else if(a==='p-famnew'||a==='p-famedit'){
+  const i=a==='p-famedit'?+b.dataset.i:null,f=i==null?{name:'',rel:'',birth:''}:posFam()[i];
+  openDlg(`<h2>${i==null?'新增家人':'修改家人資料'}</h2><label>姓名<input id="f-n" class="pin" value="${esc(f.name)}"></label><label>關係${relSel(f.rel,"pin")}</label>${birthFields(f.birth)}<p id="f-err" style="color:var(--red);font-size:20px"></p>`,()=>{
+   const n=$('f-n').value.trim();if(!n){$('f-err').textContent='請填姓名';return false}
+   const fl=posFam();if(fl.some((x,j)=>x.name===n&&j!==i)){$('f-err').textContent='資料庫裡已經有「'+n+'」';return false}
+   const rec={name:n,rel:$('f-r').value.trim()||'家人',birth:$('f-birth').value.trim()};
+   if(i==null){if(fl.length>=10){$('f-err').textContent='一位信眾最多 10 位家人';return false}fl.push(rec)}else fl[i]=rec;render();toast('已存進家人資料');
+  },'存進資料庫');
+ }
+ else if(a==='p-pplok'){
+  const it=item(P.addItem),fl=posFam(),picks=[...document.querySelectorAll('.p-fam:checked')].map(c=>fl[+c.value]);
+  if(!picks.length){$('p-err').textContent='請至少勾選一位';return}
+  const l=posLeft(it);if(l!=null&&picks.length>l){$('p-err').textContent='現場名額只剩 '+l+' 位';return}
+  picks.forEach(f=>P.cart.push({itemId:it.id,ben:f.name,birth:it.needBirth?f.birth:'',price:it.price*(it.times||1),free:!!it.free,cat:'一般',...termOf(it)}));toast('已加入 '+picks.length+' 位');go('svc');
+ }
+ else if(a==='p-newdev'){openDlg(`<h2>新信眾</h2><label>姓名<input id="f-n" class="pin"></label><label>手機<input id="f-p" class="pin" inputmode="tel" placeholder="0900-000-000"></label><p id="f-err" style="color:var(--red);font-size:20px"></p>`,()=>{const n=$('f-n').value.trim(),p=$('f-p').value.trim();if(!n||!/^\d{4}-?\d{3}-?\d{3}$/.test(p)){$('f-err').textContent='姓名必填，手機要 10 碼';return false}const ex=S.devotees.find(d=>d.phone.replace(/\D/g,'')===p.replace(/\D/g,''));if(ex){$('f-err').textContent='這支手機已經是「'+ex.name+'」，請直接搜尋';return false}const id=next('D');S.devotees.push({id,name:n,phone:p,addr:''});P.devId=id;P.sel=[];P.cart=[];P.step='svc';render()},'建立')}
+ else if(a==='p-method'){if(P.method!==b.dataset.v){P.method=b.dataset.v;P.recv='';P.last5=''}render()}
+ else if(a==='p-set'){P.recv=String(b.dataset.v);render()}
+ else if(a==='p-key'){const k=b.dataset.v,m=pmOf(P.method);if(m.type==='cash'){if(k==='清除')P.recv='';else if((P.recv+k).replace(/^0+/,'').length<=6)P.recv=(P.recv+k).replace(/^0+/,'')}else{if(k==='清除')P.last5='';else if(k==='←')P.last5=P.last5.slice(0,-1);else if(P.last5.length<m.refLen)P.last5+=k}render()}
+ else if(a==='p-confirm'){
+  if(posBusy)return;posBusy=true;b.disabled=true;b.textContent='收款中…';
+  setTimeout(()=>{
+   const pm=pmOf(P.method);if(!pm||!pm.on){posBusy=false;toast('這個收款方式剛被後台關閉，請重選');go('pay');return}
+   const method=pmText(pm,P.last5),receipts=[],skipped=[];let amount=0;
+   const ids=[...P.sel];
+   if(P.cart.length){const short=[...new Set(P.cart.map(c=>c.itemId))].map(item).find(it=>{const l=left(it,'onsite');return l!=null&&P.cart.filter(c=>c.itemId===it.id).length>l});
+    if(short){posBusy=false;toast(short.name+' 現場名額剛剛被登記走了，請回上一步調整');go('svc');return}
+    const o={id:next('O'),devId:P.devId,source:'道場代登記',created:today(),cancelled:false,fulfilled:false,lines:P.cart.map(c=>({itemId:c.itemId,ben:c.ben,birth:c.birth,qty:1,price:c.price,free:c.free,cat:c.cat,st:'active',seat:'',table:'',start:c.start,end:c.end,unit:c.unit,times:c.times}))};S.orders.push(o);ids.unshift(o.id);P.cart=[]}
+   ids.forEach(id=>{const o=S.orders.find(x=>x.id===id),due=o?nextDue(o):0;if(!o||o.cancelled||due<=0){skipped.push(id);return}receive(o,due,method,POS_BY,pm.name);receipts.push(S.ledger.at(-1).id);amount+=due});
+   if(receipts.length)audit('櫃檯收款',dev(P.devId).name.slice(0,1)+'○○・'+money(amount)+'・'+pm.name+'・'+receipts.length+' 張收據');
+   P.done={name:dev(P.devId).name,amount,method:pm.name,change:pm.type==='cash'?Math.max(0,(+P.recv||0)-amount):0,receipts,skipped};
+   posBusy=false;go('done');
+  },400);
+ }
+}
+document.addEventListener('change',e=>{if(e.target.classList?.contains('p-fam')&&$('p-cnt'))$('p-cnt').textContent=document.querySelectorAll('.p-fam:checked').length});
+document.addEventListener('input',e=>{if(e.target.id==='p-q'){S.pos.q=e.target.value;$('p-res').innerHTML=resHtml(e.target.value.trim());save()}});
+document.addEventListener('change',e=>{if(!e.target.closest('dialog'))birthChange(e)});
+document.addEventListener('change',e=>{const c=e.target.closest('[data-act=att]');if(!c)return;S.orders.find(x=>x.id===c.dataset.o).lines[+c.dataset.i].att=c.checked;render()});
+$('acct-btn').addEventListener('click',()=>{$('menu').hidden=!$('menu').hidden});
+$('big-btn').addEventListener('click',()=>{S.big=!S.big;render()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('menu').hidden=true;const w=e.target.closest?.('#walk');if(w&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();w.scrollBy({left:(e.key==='ArrowRight'?1:-1)*(w.firstElementChild.getBoundingClientRect().width+16),behavior:'smooth'})}});
+
+function start(d){S=d&&d.v===S0.v?d:JSON.parse(JSON.stringify(S0));S.pos={...P0(),...(S.pos||{})};if(!['find','svc','ppl','pay','confirm','done'].includes(S.pos.step))S.pos=P0();S.posTab=S.posTab||'pay';render()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
