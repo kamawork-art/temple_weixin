@@ -311,10 +311,12 @@ html:has(#enter){overflow:hidden}#enter.out{opacity:0;visibility:hidden}
 #enter .en{letter-spacing:.35em;font-size:13px;opacity:.7;margin:18px 0 8px;animation:enf 1.6s .3s ease both}
 #enter,#enter button,#enter h1{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}#enter h1{font-size:clamp(34px,7vw,56px);letter-spacing:.3em;margin:0;font-weight:600;animation:enf 1.8s .5s ease both}
 #enter .sl{font-size:clamp(17px,3vw,22px);letter-spacing:.5em;margin:18px 0 36px;opacity:.9;animation:enf 1.8s .9s ease both}
-#enter button{position:relative;min-height:56px;padding:0 8px 0 .35em;font-size:21px;letter-spacing:.35em;color:#f4ecd8;background:none;border:0;border-bottom:1px solid rgba(226,181,74,.55);border-radius:0;cursor:pointer;animation:enf 1.8s 1.3s ease both;transition:border-color .3s,letter-spacing .3s,color .3s}
-#enter button:after{content:"→";letter-spacing:0;margin-left:.9em;font-size:18px;opacity:.8;display:inline-block;transition:transform .3s}
-#enter button:hover,#enter button:focus-visible{outline:0;color:#fff;border-bottom-color:#e2b54a}
-#enter button:hover:after,#enter button:focus-visible:after{transform:translateX(6px)}
+#enter button{position:relative;overflow:hidden;isolation:isolate;min-height:56px;padding:0 44px;font-size:20px;letter-spacing:.35em;color:#f4ecd8;background:transparent;border:1px solid rgba(244,236,216,.7);border-radius:2px;cursor:pointer;animation:enf 1.8s 1.3s ease both;transition:color .4s ease,border-color .4s ease,box-shadow .4s ease}
+#enter button:before{content:"";position:absolute;inset:0;background:#f4ecd8;transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:-1}
+#enter button:hover{color:#2b2a22;border-color:#f4ecd8;box-shadow:0 0 28px rgba(244,236,216,.28)}
+#enter button:focus-visible{outline:0}
+#enter button:hover:before{transform:scaleY(1)}
+@media(prefers-reduced-motion:reduce){#enter button,#enter button:before{transition:none}}
 @media(max-width:480px){#enter h1{font-size:30px;letter-spacing:.16em;white-space:nowrap}#enter .en{letter-spacing:.14em;font-size:11px}#enter .sl{letter-spacing:.35em}}
 #enter .fl{position:absolute;z-index:1;width:8px;height:8px;border-radius:50%;background:#ffcf7a;box-shadow:0 0 18px 8px rgba(255,190,90,.45);opacity:0;animation:enu 9s ease-in infinite}
 @keyframes enz{from{transform:scale(1)}to{transform:scale(1.12)}}
@@ -322,16 +324,15 @@ html:has(#enter){overflow:hidden}#enter.out{opacity:0;visibility:hidden}
 @keyframes enu{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-70vh)}}
 @media(prefers-reduced-motion:reduce){#enter *,#enter{animation:none!important;transition:none!important}#enter .fl{display:none}}
 
-/* 信眾端主要按鈕：深色底、淺色字、有動態 */
-body.dv .card>button,body.dv button.pri{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#4d5a3a,#3b4630);border:1px solid #2f3825;color:#f7f1e3;letter-spacing:.12em;box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 3px 0 #2a3220,0 6px 14px rgba(40,48,28,.18);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,background .3s}
-body.dv .card>button:before,body.dv button.pri:before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,244,214,.28),transparent);transform:skewX(-20deg);transition:left .7s ease;z-index:-1}
-body.dv .card>button:after{content:"→";display:inline-block;margin-left:.7em;letter-spacing:0;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
-body.dv .card>button:hover,body.dv button.pri:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 5px 0 #2a3220,0 12px 22px rgba(40,48,28,.26)}
-body.dv .card>button:hover:before,body.dv button.pri:hover:not(:disabled):before{left:120%}
-body.dv .card>button:hover:after{transform:translateX(6px)}
-body.dv .card>button:active,body.dv button.pri:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 1px 0 #2a3220,0 2px 6px rgba(40,48,28,.2)}
-body.dv .card>button:focus-visible,body.dv button.pri:focus-visible{outline:2px solid #8a6d2b;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){body.dv .card>button,body.dv button.pri,body.dv .card>button:before,body.dv button.pri:before,body.dv .card>button:after{transition:none}body.dv .card>button:hover,body.dv button.pri:hover:not(:disabled){transform:none}}
+/* 信眾端按鈕：框不變，只改滑入效果（v14.19） */
+body.dv .card>button{position:relative;overflow:hidden;isolation:isolate;transition:color .35s ease,border-color .35s ease}
+body.dv .card>button:before{content:"";position:absolute;inset:0;background:#3f4a30;transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.8,.2,1);z-index:-1}
+body.dv .card>button:hover{color:#f7f1e3;border-color:#3f4a30}
+body.dv .card>button:focus-visible{outline:2px solid #8a6d2b;outline-offset:2px}
+body.dv .card>button:hover:before{transform:scaleX(1)}
+body.dv button.pri{transition:background .3s ease,box-shadow .3s ease}
+body.dv button.pri:hover:not(:disabled){background:#4b5a38;box-shadow:0 4px 14px rgba(40,48,28,.28)}
+@media(prefers-reduced-motion:reduce){body.dv .card>button,body.dv .card>button:before,body.dv button.pri{transition:none}}
 </style>
 <main class="wrap" id="app"></main>
 <dialog id="dlg"><div id="dlg-body"></div></dialog>
