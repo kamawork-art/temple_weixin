@@ -321,6 +321,17 @@ html:has(#enter){overflow:hidden}#enter.out{opacity:0;visibility:hidden}
 @keyframes enf{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes enu{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-70vh)}}
 @media(prefers-reduced-motion:reduce){#enter *,#enter{animation:none!important;transition:none!important}#enter .fl{display:none}}
+
+/* 信眾端主要按鈕：深色底、淺色字、有動態 */
+body.dv .card>button,body.dv button.pri{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#4d5a3a,#3b4630);border:1px solid #2f3825;color:#f7f1e3;letter-spacing:.12em;box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 3px 0 #2a3220,0 6px 14px rgba(40,48,28,.18);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,background .3s}
+body.dv .card>button:before,body.dv button.pri:before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,244,214,.28),transparent);transform:skewX(-20deg);transition:left .7s ease;z-index:-1}
+body.dv .card>button:after{content:"→";display:inline-block;margin-left:.7em;letter-spacing:0;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+body.dv .card>button:hover,body.dv button.pri:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 5px 0 #2a3220,0 12px 22px rgba(40,48,28,.26)}
+body.dv .card>button:hover:before,body.dv button.pri:hover:not(:disabled):before{left:120%}
+body.dv .card>button:hover:after{transform:translateX(6px)}
+body.dv .card>button:active,body.dv button.pri:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 1px 0 #2a3220,0 2px 6px rgba(40,48,28,.2)}
+body.dv .card>button:focus-visible,body.dv button.pri:focus-visible{outline:2px solid #8a6d2b;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){body.dv .card>button,body.dv button.pri,body.dv .card>button:before,body.dv button.pri:before,body.dv .card>button:after{transition:none}body.dv .card>button:hover,body.dv button.pri:hover:not(:disabled){transform:none}}
 </style>
 <main class="wrap" id="app"></main>
 <dialog id="dlg"><div id="dlg-body"></div></dialog>
