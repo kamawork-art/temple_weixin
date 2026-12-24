@@ -181,7 +181,7 @@ body.dv input[type=radio],body.dv input[type=checkbox]{accent-color:#3b3a22}
 .hero2 .hl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-content:center}
 .hero2 .vt{writing-mode:vertical-rl;font-size:clamp(44px,6vw,72px);letter-spacing:.28em;margin:0;grid-row:1/4}
 .hero2 .slogan{font-family:"Noto Serif TC",serif;letter-spacing:.2em;font-size:18px;margin:0;align-self:end;border-left:1px solid var(--ink);padding-left:12px}
-.hero2 .intro{color:var(--mute);margin:0;line-height:1.9}
+.hero2 .intro{color:var(--mute);margin:0}
 .hero2 .row{align-self:start}
 .himg{width:100%;height:100%;min-height:260px;max-height:520px;object-fit:cover;display:block}
 .nowbar{display:flex;gap:12px 28px;flex-wrap:wrap;align-items:center;border-block:1px solid var(--line);margin-top:28px;padding:14px 0;font-family:"Noto Serif TC",serif}
@@ -209,7 +209,7 @@ button.irow.lk:hover{background:rgba(0,0,0,.04)}
 .abt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:start}
 .abt figure{margin:0}.abt figure img{width:100%;display:block}.abt figcaption{text-align:right;font-size:14px;letter-spacing:.14em;margin-top:8px;color:var(--mute)}
 .lblrule{display:flex;align-items:center;gap:16px;margin-bottom:20px}.lblrule h1{margin:0;font-size:20px;letter-spacing:.2em}.lblrule i{flex:1;height:1px;background:var(--line)}
-.abt p{line-height:2;letter-spacing:.06em}
+
 .applyg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.8fr);gap:0;align-items:start}
 .applyg aside{padding-right:40px;border-right:1px solid var(--line)}.applyg aside img{width:100%;display:block;aspect-ratio:5/4;object-fit:cover}.applyg aside h2{margin:20px 0 4px;font-size:26px}
 .apf{padding-left:40px;display:grid;gap:14px}
@@ -343,6 +343,9 @@ body.dv button,body.dv input,body.dv select,body.dv textarea{border-radius:2px}
 body.dv .card>.ic.big{width:30px;height:30px;margin:0 0 4px;color:#8a6d2b}
 body.dv .band b .ic{color:#8a6d2b}body.dv footer b .ic,body.dv footer .ic{color:#e2b54a}
 body.dv .lb2 .ic{color:#8a6d2b}
+/* 信眾端統一行距：全站一個值，不在各區塊另設 */
+body.dv{line-height:1.8}
+body.dv p,body.dv .meta,body.dv li{line-height:1.8}
 </style>
 <main class="wrap" id="app"></main>
 <dialog id="dlg"><div id="dlg-body"></div></dialog>
@@ -681,7 +684,7 @@ function vAbout(){
  <p class="meta">成立時間、住持與法師、開放時間、交通與參拜規矩，目前沒有查到可靠來源，先空白，請道場提供後填入。</p></div>
  <figure><img src="${IMG.hall}" alt="和美道場大殿正面"><figcaption>和美道場大殿</figcaption></figure></section>
  <section class="sec split"><div><h2>唯心聖教</h2><p>唯心聖教由混元禪師在 1984 年於台中創立，以易經風水學為核心。教團在台灣設有約四十處分寺道場；總本山為南投縣國姓鄉的禪機山仙佛寺（這一點目前只有 Google 摘要與維基百科可佐證，請道場確認）。</p></div>
- <div class="panel"><h2>聯絡資料</h2><div style="line-height:2"><b>${ic('location-dot')}地址</b>　${esc(S.info.addr)}<br><b>${ic('phone')}電話</b>　${esc(S.info.tel)}<br><b>${ic('clock')}開放時間</b>　${tbd(S.info.hours)}</div></div></section>
+ <div class="panel"><h2>聯絡資料</h2><div><b>${ic('location-dot')}地址</b>　${esc(S.info.addr)}<br><b>${ic('phone')}電話</b>　${esc(S.info.tel)}<br><b>${ic('clock')}開放時間</b>　${tbd(S.info.hours)}</div></div></section>
  <section class="sec"><h2>常辦活動</h2><div class="gods">
   <div class="card"><span class="tag" style="align-self:start">法會</span><h3>週年祈安消災法會</h3><p class="meta">2024 年公告的日期是國曆 1 月 12 日至 14 日（農曆臘月初十至十一），每年日期以道場最新公告為準。</p></div>
   <div class="card"><span class="tag" style="align-self:start">點燈</span><h3>點燈祈福</h3><p class="meta">太歲燈、事業光明燈、文昌光明燈、藥師燈、闔家平安燈，功德金隨喜。農曆正月初九誦經開燈，十二月廿四日（子時）圓燈（依丁未年啟事，每年以道場公告為準）。</p></div>
