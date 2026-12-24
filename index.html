@@ -11,7 +11,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#17110e);--ink:light-dark(#2a1a12,#f3e9df);--mute:light-dark(#6f5a4c,#bba796);--line:light-dark(#eadfd4,#3a2c24);--red:light-dark(#a3221b,#e0594f);--redbg:light-dark(#a3221b,#5e1510);--gold:light-dark(#b8860b,#e2b54a);--pane:light-dark(#fbf6f0,#211813);--ok:light-dark(#1f7a3e,#5fcf86);--warn:light-dark(#a35a00,#f0a650)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;overflow-x:clip}
 html.bigtext body{zoom:1.25}
 h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.15;margin:0 0 .4em}
 button,input,select,textarea{font:inherit;font-size:16px}
@@ -143,7 +143,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 footer{background:var(--redbg);color:#fff;font-size:14px}
 footer .wrap{padding-block:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 footer b{display:block;color:#f4d58a;margin-bottom:4px}
-footer button{background:transparent;border:0;color:#fff;text-decoration:underline;padding:0;min-height:32px}
+footer button{background:transparent;border:0;color:#fff;text-decoration:underline;padding:0;min-height:32px;font-size:14px}
 </style>
 <style>
 /* 信眾端：照官網設計稿（12-24） */
@@ -333,6 +333,7 @@ body.dv .card>button:hover:before{transform:scaleX(1)}
 body.dv button.pri{transition:background .3s ease,box-shadow .3s ease}
 body.dv button.pri:hover:not(:disabled){background:#4b5a38;box-shadow:0 4px 14px rgba(40,48,28,.28)}
 @media(prefers-reduced-motion:reduce){body.dv .card>button,body.dv .card>button:before,body.dv button.pri{transition:none}}
+body.dv footer{font-size:15px;line-height:1.8}body.dv footer b{font-size:15px;letter-spacing:.1em}body.dv footer button{font-size:15px;letter-spacing:.04em;min-height:36px}body.dv footer #foot-nav{display:flex;flex-wrap:wrap;gap:0 16px}
 </style>
 <main class="wrap" id="app"></main>
 <dialog id="dlg"><div id="dlg-body"></div></dialog>
@@ -604,7 +605,7 @@ function renderTop(){
  if(S.loggedIn)dv.push(['mine','我的登記']);
  const av=[...S.kinds.map(k=>{const c=S.items.some(i=>i.kind===k.id&&i.months)?attnLines(k.id).filter(x=>caseOpen(x.l)).length:0;return [k.id,k.name+(c?` (${c})`:'')]}),['ledger','記帳'],['books','收據本'],['devotees','歸戶名冊'],['items','品項'],['kinds','種類'],['paym','收款方式'],['site','官網內容'],['audit','操作紀錄']];
  $('foot-info').innerHTML=`<b>${T.name}（示範）</b>${esc(S.info.addr)}<br>電話：${esc(S.info.tel)}<br>開放時間：${S.info.hours?esc(S.info.hours):'待道場提供'}`;
- $('foot-nav').innerHTML=[['about','認識道場'],['service','信眾服務'],...kindsOn().map(k=>[k.id,k.name]),['faq','常見問題']].map(([k,n])=>`<button data-tab="${k}">${esc(n)}</button>`).join('　');
+ $('foot-nav').innerHTML=[['about','認識道場'],['service','信眾服務'],...kindsOn().map(k=>[k.id,k.name]),['faq','常見問題']].map(([k,n])=>`<button data-tab="${k}">${esc(n)}</button>`).join('');
  const pv=[['pay','收款'],['sum','今日小結']];
  const list=S.mode==='devotee'?dv:S.mode==='pos'?pv:av,cur=S.mode==='devotee'?S.view:S.mode==='pos'?S.posTab:S.adminTab;
  document.body.classList.toggle('posmode',S.mode==='pos');
