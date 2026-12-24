@@ -311,8 +311,11 @@ html:has(#enter){overflow:hidden}#enter.out{opacity:0;visibility:hidden}
 #enter .en{letter-spacing:.35em;font-size:13px;opacity:.7;margin:18px 0 8px;animation:enf 1.6s .3s ease both}
 #enter,#enter button,#enter h1{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}#enter h1{font-size:clamp(34px,7vw,56px);letter-spacing:.3em;margin:0;font-weight:600;animation:enf 1.8s .5s ease both}
 #enter .sl{font-size:clamp(17px,3vw,22px);letter-spacing:.5em;margin:18px 0 36px;opacity:.9;animation:enf 1.8s .9s ease both}
-#enter button{min-height:56px;padding:0 44px;font-size:20px;letter-spacing:.35em;color:#f4ecd8;background:transparent;border:1px solid rgba(244,236,216,.7);border-radius:2px;cursor:pointer;animation:enf 1.8s 1.3s ease both;transition:background .3s}
-#enter button:hover,#enter button:focus-visible{background:rgba(244,236,216,.16);outline:2px solid #f4ecd8;outline-offset:4px}
+#enter button{position:relative;min-height:56px;padding:0 8px 0 .35em;font-size:21px;letter-spacing:.35em;color:#f4ecd8;background:none;border:0;border-bottom:1px solid rgba(226,181,74,.55);border-radius:0;cursor:pointer;animation:enf 1.8s 1.3s ease both;transition:border-color .3s,letter-spacing .3s,color .3s}
+#enter button:after{content:"→";letter-spacing:0;margin-left:.9em;font-size:18px;opacity:.8;display:inline-block;transition:transform .3s}
+#enter button:hover,#enter button:focus-visible{outline:0;color:#fff;border-bottom-color:#e2b54a}
+#enter button:hover:after,#enter button:focus-visible:after{transform:translateX(6px)}
+@media(max-width:480px){#enter h1{font-size:30px;letter-spacing:.16em;white-space:nowrap}#enter .en{letter-spacing:.14em;font-size:11px}#enter .sl{letter-spacing:.35em}}
 #enter .fl{position:absolute;z-index:1;width:8px;height:8px;border-radius:50%;background:#ffcf7a;box-shadow:0 0 18px 8px rgba(255,190,90,.45);opacity:0;animation:enu 9s ease-in infinite}
 @keyframes enz{from{transform:scale(1)}to{transform:scale(1.12)}}
 @keyframes enf{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
