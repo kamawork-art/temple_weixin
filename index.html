@@ -6,12 +6,12 @@
 <title>唯心聖教和美道場管理原型</title>
 <meta name="claude:search" content="唯心聖教和美道場官方網站與管理系統的可操作原型：前台有道場介紹、最新消息、法會登記、課程與活動報名、常見問題；後台有收款、記帳、列印、匯入、交班與關帳。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#17110e);--ink:light-dark(#2a1a12,#f3e9df);--mute:light-dark(#6f5a4c,#bba796);--line:light-dark(#eadfd4,#3a2c24);--red:light-dark(#a3221b,#e0594f);--redbg:light-dark(#a3221b,#5e1510);--gold:light-dark(#b8860b,#e2b54a);--pane:light-dark(#fbf6f0,#211813);--ok:light-dark(#1f7a3e,#5fcf86);--warn:light-dark(#a35a00,#f0a650)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;overflow-x:clip}
 html.bigtext body{zoom:1.25}
 h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.15;margin:0 0 .4em}
 button,input,select,textarea{font:inherit;font-size:16px}
@@ -202,7 +202,7 @@ body.dv input[type=radio],body.dv input[type=checkbox]{accent-color:#3b3a22}
 .irow>span{color:var(--mute);letter-spacing:.08em}
 .irow.g{grid-template-columns:minmax(0,1fr) auto auto}
 .irow.g .amt{font-size:17px;font-weight:700;letter-spacing:.06em}
-.irow.g .meta{display:block;font-family:"Noto Sans TC",sans-serif}
+.irow.g .meta{display:block;font-family:inherit}
 button.irow.lk:hover{background:rgba(0,0,0,.04)}
 .cta2{padding:0 36px;min-height:52px;letter-spacing:.2em;margin-top:8px}
 .abt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:start}
