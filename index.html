@@ -457,8 +457,8 @@ const S0={
   {id:'lamp',name:'點燈',title:'點燈祈福',home:'太歲燈、事業光明燈、文昌光明燈、藥師燈、闔家平安燈，功德金隨喜。',tip:'功德金隨喜，登記時填金額。可以到道場、郵寄、傳真或電話登記，要提供姓名、住址、生辰八字。',extra:'',slotLabel:'',slotPh:'',cert:false,verb:'點燈',on:true},
   {id:'yuan',name:'元神燈',title:'元神燈（長年燈）',home:'長年供奉的元神燈：年繳、月繳（訂一年，每月繳）、三個月一次，到期前提醒續點。',tip:'選一種繳費方式。月繳是訂一年、每個月繳一次；三個月一次到期後可以續點。燈位由道場安排。',extra:'slot',slotLabel:'燈位',slotPh:'例：12',slotMax:300,cert:false,verb:'點燈',on:true},
   {id:'dharma',name:'法會',title:'法會祈福',home:'週年祈安消災大法會：牌位、蓮位、超渡、普渡桌。供養金隨喜，普渡桌一桌 2,000 元。',tip:'法會日期以道場公告為準。可到道場、郵寄、傳真或電話登記；法會前可列印名單、簽到表與薦牌。',extra:'attend',slotLabel:'',slotPh:'',cert:false,verb:'登記',on:true},
-  {id:'event',name:'活動',title:'講座與活動',home:'道場辦理的講座與活動（內容請道場提供）。',tip:'報名後依道場通知繳費；名額滿了可以排候補。',extra:'attend',slotLabel:'',slotPh:'',cert:false,verb:'報名',on:true},
-  {id:'course',name:'課程',title:'易經風水課程',home:'道場辦理的課程（內容請道場提供）。',tip:'名額滿了可以排候補，有人取消時將依順序遞補，並通知您繳費。',extra:'attend',slotLabel:'',slotPh:'',cert:false,verb:'報名',on:true}
+  {id:'event',name:'活動',title:'講座與活動',home:'道場辦理的講座與活動。',tip:'報名後依道場通知繳費；名額滿了可以排候補。',extra:'attend',slotLabel:'',slotPh:'',cert:false,verb:'報名',on:true},
+  {id:'course',name:'課程',title:'易經風水課程',home:'道場辦理的課程。',tip:'名額滿了可以排候補，有人取消時將依順序遞補，並通知您繳費。',extra:'attend',slotLabel:'',slotPh:'',cert:false,verb:'報名',on:true}
  ],
  payMethods:[
   {id:'cash',name:'現金',type:'cash',on:true},
@@ -476,10 +476,10 @@ const walk=[['廟門','整理衣著，從右邊龍門進、左邊虎門出。','
 const faqs=[
  ['線上和現場的名額一樣嗎？','分開計算。線上名額滿了，還是可以到道場現場登記，反過來也一樣。'],
  ['不知道農曆生日怎麼辦？','填家人資料時選國曆生日，系統會自動換成農曆；換好後請再看一次對不對。'],
- ['登記錯了可以退費嗎？','還沒繳費的登記，可以在「我的登記」自己取消。已繳費要退費，請帶收據到道場櫃檯辦理（示範規則，正式規則請道場訂）。'],
- ['收據可以報稅嗎？','有對價的服務（課程、法會登記）和捐款的收據分開開立。能不能扣除，請以道場公告和財政部規定為準（示範說明，請道場會計確認）。'],
+ ['登記錯了可以退費嗎？','還沒繳費的登記，可以在「我的登記」自己取消。已繳費要退費，請帶收據到道場櫃檯辦理。'],
+ ['收據可以報稅嗎？','有對價的服務（課程、法會登記）和捐款的收據分開開立。能不能扣除，請以道場公告和財政部規定為準。'],
  ['點燈和法會要多少錢？','點燈與法會的供養金採隨喜，不定價；只有普渡桌一桌 2,000 元（依道場啟事）。'],
- ['不方便到道場可以怎麼登記？','可以用郵寄、傳真或電話登記，要提供姓名、住址、生辰八字。供養金怎麼繳，請以道場啟事為準（示範說明，請道場確認）。'],
+ ['不方便到道場可以怎麼登記？','可以用郵寄、傳真或電話登記，要提供姓名、住址、生辰八字。供養金怎麼繳，請以道場啟事為準。'],
  ['是否可以為全家人一併登記？','可以。先在「我的登記」建好家人名冊，登記時勾選要登記的人就好，不用每次重打。'],
  ['要怎麼繳費？','到道場櫃檯繳現金，或轉帳到網站公告的官方帳戶。道場登記收款後，「我的登記」會顯示已繳費並附收據。'],
  ['接到電話說要轉帳到別的帳戶？','那是詐騙。本道場不會以電話或訊息要求您轉帳至其他帳戶；請結束通話，並撥打本網站公告的電話向櫃檯確認。']
@@ -585,7 +585,7 @@ async function download(name,text,type='text/csv;charset=utf-8'){
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove()}catch{toast('這個環境不能下載，正式版會直接下載檔案')}}
 /* 列印：把內容放進 #pr，列印時只印這一塊 */
 function printHtml(html){$('pr').innerHTML=html;try{window.print()}catch{toast('這個環境不能直接列印')}}
-const prHead=(t,sub='')=>`<h2 style="margin:0">${esc(T.name)}（示範）</h2><h3 style="margin:2px 0 10px">${esc(t)}</h3>${sub?`<p class="meta">${esc(sub)}</p>`:''}`;
+const prHead=(t,sub='')=>`<h2 style="margin:0">${esc(T.name)}</h2><h3 style="margin:2px 0 10px">${esc(t)}</h3>${sub?`<p class="meta">${esc(sub)}</p>`:''}`;
 function kindLines(k,paidOnly){return linesOf(k).filter(({o,l})=>!o.cancelled&&(l.st==='active'||(!paidOnly&&l.st==='waitlisted'))&&(!paidOnly||['paid','fulfilled'].includes(ost(o))))
  .sort((a,b)=>item(a.l.itemId).name.localeCompare(item(b.l.itemId).name,'zh-TW')||String(a.l.seat||'').localeCompare(String(b.l.seat||''),'zh-TW',{numeric:true}))}
 function listHtml(k){
@@ -599,7 +599,7 @@ function tagsHtml(k){
 function printDlg(html,note){openDlg(`<div class="prv">${html}</div><p class="meta">${note||''}</p><div class="row"><button class="pri" data-pr="1">列印</button></div>`,null)}
 function rcptBody(en,copy){
  const cur=rcptCur(en.receipt),don=en.rtype==='donation',all=S.ledger.filter(x=>x.receipt===en.receipt&&!x.corrects),payer=cur.payer||en.payer;
- return `<div class="rcpt"><div style="text-align:center;font-weight:700">${esc(S.info.rcptTitle)}</div><h3>${don?'捐贈收據':'服務收據'}${copy?'（副本・第 '+copy+' 次補印）':''}</h3><dl><dt>收據編號</dt><dd>${cur.no}</dd><dt>報名編號</dt><dd>${esc(en.ref||'—')}</dd><dt>報恩姓名</dt><dd>${esc(payer)}</dd><dt>項目</dt><dd>${all.map(x=>esc(x.subject)+' '+money(x.amount)).join('<br>')}</dd><dt>供養金額</dt><dd><b>${money(all.reduce((t,x)=>t+x.amount,0))}</b></dd><dt>經手人</dt><dd>${esc(en.by)}</dd><dt>備註</dt><dd>${esc(en.note||'')}</dd><dt>轉交人</dt><dd>　</dd><dt>年月日</dt><dd>${en.date}</dd></dl>${cur.hist.length?`<p class="meta">取代已作廢的收據 ${cur.hist.join('、')}</p>`:''}<p class="meta">${don?'捐贈收據要寫清楚捐贈人與金額並蓋道場印章；能不能列舉扣除，依道場或基金會是否完成登記而定。':'法會登記、課程這類有對價的收據不是捐贈，不能列舉扣除（示範說明，請道場會計確認）。'}</p></div>`;
+ return `<div class="rcpt"><div style="text-align:center;font-weight:700">${esc(S.info.rcptTitle)}</div><h3>${don?'捐贈收據':'服務收據'}${copy?'（副本・第 '+copy+' 次補印）':''}</h3><dl><dt>收據編號</dt><dd>${cur.no}</dd><dt>報名編號</dt><dd>${esc(en.ref||'—')}</dd><dt>報恩姓名</dt><dd>${esc(payer)}</dd><dt>項目</dt><dd>${all.map(x=>esc(x.subject)+' '+money(x.amount)).join('<br>')}</dd><dt>供養金額</dt><dd><b>${money(all.reduce((t,x)=>t+x.amount,0))}</b></dd><dt>經手人</dt><dd>${esc(en.by)}</dd><dt>備註</dt><dd>${esc(en.note||'')}</dd><dt>轉交人</dt><dd>　</dd><dt>年月日</dt><dd>${en.date}</dd></dl>${cur.hist.length?`<p class="meta">取代已作廢的收據 ${cur.hist.join('、')}</p>`:''}<p class="meta">${don?'捐贈收據要寫清楚捐贈人與金額並蓋道場印章；能不能列舉扣除，依道場或基金會是否完成登記而定。':'法會登記、課程這類有對價的收據不是捐贈，不能列舉扣除。'}</p></div>`;
 }
 function rcptDlg(id){
  const en=S.ledger.find(x=>x.id===id),cur=rcptCur(en.receipt),n=S.reprints[cur.no]||0;
@@ -655,7 +655,7 @@ function renderTop(){
  const dv=[['home','首頁'],...kindsOn().map(k=>[k.id,k.name])];
  if(S.loggedIn)dv.push(['mine','我的登記']);
  const av=[...S.kinds.map(k=>{const c=S.items.some(i=>i.kind===k.id&&i.months)?attnLines(k.id).filter(x=>caseOpen(x.l)).length:0;return [k.id,k.name+(c?` (${c})`:'')]}),['ledger','記帳'],['books','收據本'],['devotees','歸戶名冊'],['items','品項'],['kinds','種類'],['paym','收款方式'],['site','官網內容'],['audit','操作紀錄']];
- $('foot-info').innerHTML=`<b>${T.name}（示範）</b>${ic('location-dot')}${esc(S.info.addr)}<br>${ic('phone')}${esc(S.info.tel)}<br>${ic('clock')}${S.info.hours?esc(S.info.hours):'開放時間待道場提供'}`;
+ $('foot-info').innerHTML=`<b>${T.name}</b>${ic('location-dot')}${esc(S.info.addr)}<br>${ic('phone')}${esc(S.info.tel)}<br>${ic('clock')}${S.info.hours?esc(S.info.hours):'開放時間待道場提供'}`;
  $('foot-nav').innerHTML=[['about','認識道場'],['service','信眾服務'],...kindsOn().map(k=>[k.id,k.name]),['faq','常見問題']].map(([k,n])=>`<button data-tab="${k}">${esc(n)}</button>`).join('');
  const pv=[['pay','收款'],['sum','今日小結']];
  const list=S.mode==='devotee'?dv:S.mode==='pos'?pv:av,cur=S.mode==='devotee'?S.view:S.mode==='pos'?S.posTab:S.adminTab;
@@ -669,10 +669,10 @@ function renderTop(){
  if(S.mode==='devotee'){const g=dvGroup(S.view);$('tabs').innerHTML=dvNav().map(([id,n,t])=>`<button data-tab="${t}"${id===g?' aria-current="page"':''}>${n}</button>`).join('');$('more').hidden=true;$('cta-btn').dataset.tab=gT('dharma')||'home'}
  const allp=[...list,['about','認識道場'],['faq','常見問題'],['apply','祈福點燈申請'],['service','信眾服務']];const curName=((allp.find(([k])=>k===cur)||[0,'道場'])[1]).replace(/ \(\d+\)$/,'');
  document.title=curName+'｜'+T.name;
- $('who-line').textContent=S.mode==='devotee'?'官方網站（示範）':S.mode==='pos'?'櫃檯收款（示範人員）':'🔒 管理員（總務示範）';
+ $('who-line').textContent=S.mode==='devotee'?'官方網站':S.mode==='pos'?'櫃檯收款（示範人員）':'🔒 管理員（總務示範）';
  const me=dev(S.meId);
  $('acct-btn').textContent=S.loggedIn?me.name+' ▾':'登入 ▾';
- $('menu').innerHTML=S.loggedIn?`<h4>🏠 我的登記 ${S.mode==='devotee'?'· 目前在這裡':''}</h4><button data-act="mode" data-v="devotee">回到網站 <span>${S.mode==='devotee'?'':'切換 ›'}</span></button><h4>🔒 管理員 ${S.mode==='admin'?'· 目前在這裡':''}</h4><button data-act="mode" data-v="admin">後台 <span>${S.mode==='admin'?'':'切換 ›'}</span></button><button data-act="mode" data-v="pos">櫃檯收款 <span>${S.mode==='pos'?'目前在這裡':'切換 ›'}</span></button><hr style="border:0;border-top:1px solid var(--line)"><button class="out" data-act="logout">登出</button>`:`<button data-act="login">用 LINE／Google 登入（示範）</button>`;
+ $('menu').innerHTML=S.loggedIn?`<h4>🏠 我的登記 ${S.mode==='devotee'?'· 目前在這裡':''}</h4><button data-act="mode" data-v="devotee">回到網站 <span>${S.mode==='devotee'?'':'切換 ›'}</span></button><h4>🔒 管理員 ${S.mode==='admin'?'· 目前在這裡':''}</h4><button data-act="mode" data-v="admin">後台 <span>${S.mode==='admin'?'':'切換 ›'}</span></button><button data-act="mode" data-v="pos">櫃檯收款 <span>${S.mode==='pos'?'目前在這裡':'切換 ›'}</span></button><hr style="border:0;border-top:1px solid var(--line)"><button class="out" data-act="logout">登出</button>`:`<button data-act="login">用 LINE／Google 登入</button>`;
  $('big-btn').setAttribute('aria-pressed',S.big);$('big-btn').textContent=S.big?'標準':'大字';$('big-btn').setAttribute('aria-label',S.big?'切換回標準字級':'切換為大字模式');
  document.documentElement.classList.toggle('bigtext',S.big);
 }
@@ -699,7 +699,7 @@ function itemCard(it){
 function vHome(){
  const f=S.fests.filter(x=>x.on)[0],lt=gT('lamp')||'home',dh=gT('dharma')||'home';
  return `<section class="hero2"><div class="hl"><h1 class="vt" aria-label="為民祈福">為民祈福</h1><p class="slogan">為國修道，天下太平</p>
- <p class="intro">唯心聖教在彰化和美的道場，辦理祈安消災法會、點燈祈福與易經風水課程（內容依公開資料整理，正式介紹請道場提供）。法會、課程、活動皆可先於網站登記，再至道場或以轉帳方式繳費。</p>
+ <p class="intro">唯心聖教在彰化和美的道場，辦理祈安消災法會、點燈祈福與易經風水課程。法會、課程、活動皆可先於網站登記，再至道場或以轉帳方式繳費。</p>
  <div class="row"><button class="pri" data-tab="${lt==='home'?'home':'apply'}">線上申請點燈</button><button data-tab="about">認識道場</button>${S.loggedIn?'':'<button data-act="login">用 LINE／Google 登入</button>'}</div></div><img class="himg" src="${IMG.hero}" alt="和美道場山門、燈籠與蓮池"></section>
  ${f?`<section class="nowbar" aria-label="近期法會"><span class="lb2">${ic('calendar-days')}近期法會</span><b>${esc(f.name.replace(/（.*$/,''))}</b><span class="meta">${esc(f.date)}</span><span class="acts"><button class="lnk" data-tab="${dh}">活動詳情 →</button><button class="pri" data-tab="${dh}">線上報名</button></span></section>`:''}
  <section class="sec split"><div><h2>最新消息</h2><ul class="news">${S.news.filter(n=>n.on).sort((a,b)=>a.date<b.date?1:-1).slice(0,6).map(n=>`<li><time>${n.date}</time>${esc(n.text)}</li>`).join('')||'<li class="meta">目前沒有消息。</li>'}</ul></div>
@@ -718,16 +718,16 @@ function vAbout(){
  return `<section class="abt"><div><div class="lblrule"><h1>認識道場</h1><i></i></div>
  <h2>${T.name}</h2>
  <p>${T.name}（英文名 Weixin Shengjiao Hemei Branch Temple）是唯心聖教在彰化縣和美鎮的分寺道場。公開資料顯示，道場辦理週年祈安消災法會、祈福餐會、易經風水學初級班、鬼谷文化古智今用暨心靈昇華講座與戶外教學。</p>
- <p class="meta">成立時間、住持與法師、開放時間、交通與參拜規矩，目前沒有查到可靠來源，先空白，請道場提供後填入。</p></div>
+</div>
  <figure><img src="${IMG.hall}" alt="和美道場大殿正面"><figcaption>和美道場大殿</figcaption></figure></section>
- <section class="sec split"><div><h2>唯心聖教</h2><p>唯心聖教由混元禪師在 1984 年於台中創立，以易經風水學為核心。教團在台灣設有約四十處分寺道場；總本山為南投縣國姓鄉的禪機山仙佛寺（這一點目前只有 Google 摘要與維基百科可佐證，請道場確認）。</p></div>
+ <section class="sec split"><div><h2>唯心聖教</h2><p>唯心聖教由混元禪師在 1984 年於台中創立，以易經風水學為核心。教團在台灣設有約四十處分寺道場；總本山為南投縣國姓鄉的禪機山仙佛寺。</p></div>
  <div class="panel"><h2>聯絡資料</h2><div><b>${ic('location-dot')}地址</b>　${esc(S.info.addr)}<br><b>${ic('phone')}電話</b>　${esc(S.info.tel)}<br>${S.info.fax?`<b>${ic('phone')}傳真</b>　${esc(S.info.fax)}<br>`:''}<b>${ic('clock')}開放時間</b>　${tbd(S.info.hours)}</div></div></section>
  <section class="sec"><h2>常辦活動</h2><div class="gods">
   <div class="card"><span class="tag" style="align-self:start">法會</span><h3>週年祈安消災法會</h3><p class="meta">2024 年公告的日期是國曆 1 月 12 日至 14 日（農曆臘月初十至十一），每年日期以道場最新公告為準。</p></div>
   <div class="card"><span class="tag" style="align-self:start">點燈</span><h3>點燈祈福</h3><p class="meta">太歲燈、事業光明燈、文昌光明燈、藥師燈、闔家平安燈，功德金隨喜。農曆正月初九誦經開燈，十二月廿四日（子時）圓燈（依丁未年啟事，每年以道場公告為準）。</p></div>
-  <div class="card"><span class="tag" style="align-self:start">課程</span><h3>易經風水學初級班</h3><p class="meta">隸屬易經大學系統，曾在這個地址開班。開課日期與費用待道場提供。</p></div>
-  <div class="card"><span class="tag" style="align-self:start">講座</span><h3>鬼谷文化與心靈昇華講座</h3><p class="meta">古智今用主題講座。日期與費用待道場提供。</p></div>
-  <div class="card"><span class="tag" style="align-self:start">活動</span><h3>祈福餐會・戶外教學</h3><p class="meta">道場過往辦理過，是否固定舉辦待道場確認。</p></div>
+  <div class="card"><span class="tag" style="align-self:start">課程</span><h3>易經風水學初級班</h3><p class="meta">隸屬易經大學系統，曾在這個地址開班。</p></div>
+  <div class="card"><span class="tag" style="align-self:start">講座</span><h3>鬼谷文化與心靈昇華講座</h3><p class="meta">古智今用主題講座。</p></div>
+  <div class="card"><span class="tag" style="align-self:start">活動</span><h3>祈福餐會・戶外教學</h3><p class="meta">道場過往辦理過，</p></div>
  </div></section>`;
 }
 function vKind(k){
@@ -738,10 +738,10 @@ function vKind(k){
  let body;
  if(k==='lamp'){
   body=`<div class="irows">${its.map(it=>`<div class="irow"><b>${esc(it.name)}</b><span>${esc(it.desc)}</span>${S.loggedIn?`<button class="sm" data-act="add" data-id="${it.id}">從家人名冊登記</button>`:'<span></span>'}</div>`).join('')||'<p class="empty">目前沒有開放的項目。</p>'}</div>
-  <p style="letter-spacing:.06em;margin:16px 0 4px">${esc(kd(k).tip||'')}</p><p class="meta" style="margin:0 0 12px">頁面所列金額為示範，正式金額由道場提供。</p>
+  <p style="letter-spacing:.06em;margin:16px 0 4px">${esc(kd(k).tip||'')}</p>
   <button class="pri cta2" data-tab="apply">線上申請 →</button>`;
  }else{
-  body=`<p style="color:var(--mute);margin:0 0 4px">${esc(kd(k).tip||'')}</p><p class="meta" style="margin:0 0 12px">頁面所列金額為示範，正式金額由道場提供。</p>
+  body=`<p style="color:var(--mute);margin:0 0 4px">${esc(kd(k).tip||'')}</p>
   <div class="irows">${its.map(it=>{const l=left(it,'online');return `<div class="irow g"><div><b>${esc(it.name)}</b><span class="meta">${esc(it.period)}　${esc(it.desc)}</span><span class="meta">${l==null?'不限名額':l>0?`線上剩 ${l} 個名額`:'線上名額已滿，可以排候補或到道場現場登記'}</span></div><div class="amt">${amtText(it)}</div>${S.loggedIn?`<button class="pri sm" data-act="add" data-id="${it.id}">${l===0?'排候補':'選要祈福的人'}</button>`:`<button class="sm" data-act="login">登入後登記</button>`}</div>`}).join('')||'<p class="empty">目前沒有開放的項目。</p>'}</div>`;
  }
  return hd+`<div class="feat"><figure><img src="${lg?IMG.ritual2:IMG.ritual1}" alt="道場活動紀實"><figcaption>道場活動紀實</figcaption></figure><div>${body}</div></div>`;
@@ -757,14 +757,14 @@ function vApply(){
   <div id="ap-sol">${sol}</div><div id="ap-lun" hidden>${lun}</div><p class="meta" id="f-conv"></p>
   <div class="row"><label>出生時辰（選填）<select id="ap-h"><option value="">不知道</option>${ZHI.split('').map(z=>`<option>${z}時</option>`).join('')}</select></label><label>住址（選填）<input id="ap-a" maxlength="80"></label></div>
   <fieldset><legend>選擇燈別</legend><div class="lamps">${lamps.map(it=>`<label class="chk"><input type="checkbox" class="ap-l" value="${it.id}"> ${esc(it.name)}</label>`).join('')||'<span class="meta">目前沒有開放的燈別。</span>'}</div></fieldset>
-  ${lamps.some(it=>cycOf(it).length)?`<label class="chk" style="display:grid;gap:4px">繳費方式（金額為示範，以道場公告為準）<select id="ap-cy"><option value="year">年繳（一次繳全年）</option><option value="quarter">季繳（每季一期，共 4 期）</option><option value="month">月繳（每月一期，共 12 期）</option></select></label>`:''}
+  ${lamps.some(it=>cycOf(it).length)?`<label class="chk" style="display:grid;gap:4px">繳費方式<select id="ap-cy"><option value="year">年繳（一次繳全年）</option><option value="quarter">季繳（每季一期，共 4 期）</option><option value="month">月繳（每月一期，共 12 期）</option></select></label>`:''}
   <p id="ap-err" style="color:#a3221b;margin:0" role="alert"></p>
   <div class="row apfoot"><label class="chk" style="flex:0 1 auto"><input type="checkbox" id="ap-ok"> 我已閱讀<button type="button" class="lnk" data-act="privacy">個人資料使用說明</button></label><button type="button" class="pri" data-act="apply">確認資料 →</button></div>
  </form></div>`;
 }
 function vService(){
  return `<div class="pghd"><h1>信眾服務</h1></div><div class="irows">
- ${S.loggedIn?`<button class="irow lk" data-tab="mine"><b>我的登記</b><span>查看登記單、繳費狀況、收據與家人名冊</span><span>→</span></button>`:`<button class="irow lk" data-act="login"><b>登入</b><span>用 LINE 或 Google 登入後，可查看我的登記與家人名冊（示範）</span><span>→</span></button>`}
+ ${S.loggedIn?`<button class="irow lk" data-tab="mine"><b>我的登記</b><span>查看登記單、繳費狀況、收據與家人名冊</span><span>→</span></button>`:`<button class="irow lk" data-act="login"><b>登入</b><span>用 LINE 或 Google 登入後，可查看我的登記與家人名冊</span><span>→</span></button>`}
  <button class="irow lk" data-tab="faq"><b>常見問題</b><span>登記、繳費、退費與防詐提醒</span><span>→</span></button>
  <div class="irow"><b>聯絡道場</b><span>${esc(S.info.tel)}　${esc(S.info.addr)}</span><span></span></div></div>`;
 }
@@ -853,7 +853,7 @@ function vLedger(){
  <div class="stats"><div><div class="meta">${label} 收入</div><div class="big" style="color:var(--ok)">${money(inM)}</div></div><div><div class="meta">${label} 支出</div><div class="big" style="color:var(--red)">${money(outM)}</div></div><div><div class="meta">${label} 結餘</div><div class="big">${money(inM-outM)}</div></div></div>
  <div class="split"><div class="scroll">${yv?yearTbl():entTbl()}</div>
  <aside class="panel"><h2>${label} 各科目</h2>${Object.entries(bySub).map(([k,v])=>`<div style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><span>${esc(k)}</span><b>${money(v)}</b></div><div class="bar"><i style="width:${Math.abs(v)/mx*100}%;background:${k.startsWith('收入')?'var(--ok)':'var(--red)'}"></i></div></div>`).join('')||'<p class="empty">沒有資料。</p>'}
- <p class="meta">科目是示範用，正式使用前請道場會計確認。</p>
+ 
  <h3 style="margin-top:20px">月結關帳</h3>
  <p class="meta">${S.closedThru?`🔒 已關帳到 <b>${S.closedThru}</b>（含以前）：不能再手動記帳，更正記在本月。`:'還沒有關過帳。'}</p>
  <div class="row"><button class="sm" data-act="close-new">關帳</button>${S.closedThru?'<button class="sm" data-act="close-undo">解除關帳（最高管理者）</button>':''}</div>
@@ -1117,7 +1117,7 @@ function vPayMethods(){
  <td><label class="chk"><input type="checkbox" id="pm-on-${i}" ${m.on?'checked':''}> ${m.on?'啟用':'停用'}</label></td>
  <td><button class="sm pri" data-act="pm-save" data-i="${i}">存</button></td></tr>`).join('')}
  </tbody></table></div>
- <p class="meta">示範：LINE Pay、刷卡先停用，打勾、按「存」後，櫃檯就會出現。</p>`;
+ `;
 }
 
 function crumb(){
@@ -1406,7 +1406,7 @@ function rptHtml(pre,title){
  const meth={};rows.filter(e=>e.dir==='in').forEach(e=>{const k=e.pm||e.method;meth[k]=(meth[k]||0)+e.amount});
  const tbl=(h,arr,t)=>`<table><thead><tr><th>${h}</th><th style="text-align:right">金額</th></tr></thead><tbody>${arr.map(([k,v])=>`<tr><td>${esc(k)}</td><td style="text-align:right">${money(v)}</td></tr>`).join('')||'<tr><td colspan="2">無</td></tr>'}<tr><th>合計</th><th style="text-align:right">${money(t)}</th></tr></tbody></table>`;
  const monthly=pre.length===4?`<br>${'<table><thead><tr><th>月份</th><th style="text-align:right">收入</th><th style="text-align:right">支出</th><th style="text-align:right">結餘</th></tr></thead><tbody>'+Array.from({length:12},(_,i)=>{const m=pre+'-'+String(i+1).padStart(2,'0'),l=rows.filter(e=>e.date.startsWith(m)),a=l.filter(e=>e.dir==='in').reduce((x,e)=>x+e.amount,0),b=l.filter(e=>e.dir==='out').reduce((x,e)=>x+e.amount,0);return `<tr><td>${m}</td><td style="text-align:right">${money(a)}</td><td style="text-align:right">${money(b)}</td><td style="text-align:right">${money(a-b)}</td></tr>`}).join('')+'</tbody></table>'}`:'';
- return `<div class="sheet">${prHead(title,'製表日期 '+today())}${tbl('收入科目',grp('in'),ti)}<br>${tbl('支出科目',grp('out'),to)}<br><p><b>結餘 ${money(ti-to)}</b></p>${tbl('收入依收款方式',Object.entries(meth),ti)}${monthly}<p class="meta">更正與退款已併入各科目淨額。科目與格式為示範，正式版依道場會計要求。</p><p style="margin-top:28px">製表：＿＿＿＿＿　會計：＿＿＿＿＿　負責人：＿＿＿＿＿</p></div>`;
+ return `<div class="sheet">${prHead(title,'製表日期 '+today())}${tbl('收入科目',grp('in'),ti)}<br>${tbl('支出科目',grp('out'),to)}<br><p><b>結餘 ${money(ti-to)}</b></p>${tbl('收入依收款方式',Object.entries(meth),ti)}${monthly}<p class="meta">更正與退款已併入各科目淨額。</p><p style="margin-top:28px">製表：＿＿＿＿＿　會計：＿＿＿＿＿　負責人：＿＿＿＿＿</p></div>`;
 }
 /* 櫃檯交班 */
 function shiftExpect(){
@@ -1460,7 +1460,7 @@ function cellDlg(k,seat,oid,li){
  if(oid){const o=S.orders.find(y=>y.id===oid);x={o,l:o.lines[li]}}else x=bestBySeat(k)[String(seat)];
  if(!x){toast((kd(k).slotLabel||'位置')+' '+seat+' 是空位。要使用請先「代登記」，再到登記單排這個位置。');return}
  const {o,l}=x,it=item(l.itemId),d=dev(o.devId),t=termSt(o,l),td=today(),sl=kd(k).slotLabel||'位置';
- const msg=`${l.ben} 您好，您在${T.name}點的${kn(k)}（${sl} ${l.seat||'未排'}）${l.end<td?'已於 '+l.end+' 到期':'將於 '+l.end+' 到期'}${t&&t.k==='arr'?'，目前'+t.t:''}，歡迎到道場或匯款續點。（示範文字，正式用語請道場確認）`;
+ const msg=`${l.ben} 您好，您在${T.name}點的${kn(k)}（${sl} ${l.seat||'未排'}）${l.end<td?'已於 '+l.end+' 到期':'將於 '+l.end+' 到期'}${t&&t.k==='arr'?'，目前'+t.t:''}，歡迎到道場或匯款續點。`;
  openDlg(`<h2>${esc(sl)} ${esc(l.seat||'未排')}：${esc(l.ben)}</h2><p>${stTag(t)}</p>
  <div class="card" style="margin-bottom:10px"><b>聯絡</b><div class="meta">歸戶 ${esc(d?.name||'')}（${esc(d?.id||'')}）</div>
  <div>電話　${d?.phone?`<a href="tel:${esc(d.phone)}">${esc(d.phone)}</a>`:'沒有'}</div><div>地址　${d?.addr?esc((d.zip||'')+' '+d.addr):'沒有'}</div></div>
@@ -1507,7 +1507,7 @@ function adminAct(a,b){
  if(a==='hh-pick'){S.hh=id;render();return true}
  if(a==='legacy'){legacyDlg();return true}
  if(a==='print-labels'){const n=S.devotees.filter(d=>d.mail&&d.addr).length;printDlg(labelsHtml(b.dataset.v),'只印「郵寄＝是」而且有地址的戶，共 '+n+' 戶。標籤尺寸依實際標籤紙調整。');return true}
- if(a==='print-plaque'){printDlg(plaqueHtml(b.dataset.v),'依「會印薦牌」的品項整理；類別可在登記時選（一般、亡生未滿一年、亡生他鄉）。牌位格式每間道場不同，這裡是示範版面。');return true}
+ if(a==='print-plaque'){printDlg(plaqueHtml(b.dataset.v),'依「會印薦牌」的品項整理；類別可在登記時選（一般、亡生未滿一年、亡生他鄉）。');return true}
  if(a==='hh-del'){const d=dev(id);if(S.orders.some(o=>o.devId===id)){toast('這一戶已經有登記紀錄，不能刪（可以改成不郵寄、或修改資料）');return true}openDlg(`<h2>刪除這一戶？</h2><p>「${esc(d.name)}」整戶與家人資料都會刪除，無法復原。</p>`,()=>{S.devotees=S.devotees.filter(x=>x.id!==id);delete S.family[id];if(S.hh===id)S.hh=null;audit('刪除歸戶',d.code||'');render();toast('已刪除')},'刪除');return true}
  if(a==='bk-del'){const k=S.books.find(x=>x.id===id);openDlg(`<h2>刪除這筆收據本紀錄？</h2><p>${esc(k.prefix)}${k.from}–${k.to}，領用人 ${esc(k.holder)}。</p>`,()=>{S.books=S.books.filter(x=>x.id!==id);audit('刪除收據本紀錄',k.prefix+k.from);render();toast('已刪除')},'刪除');return true}
  if(a==='ord-del'){const o=S.orders.find(x=>x.id===id);if(S.payments.some(x=>x.orderId===id)){toast('已經收過款，不能刪；請用「取消」並退款');return true}openDlg(`<h2>刪除登記 ${o.id}？</h2><p>整張登記單會刪除，無法復原。</p>`,()=>{S.orders=S.orders.filter(x=>x.id!==id);S.selOrder=null;audit('刪除登記',o.id);render();toast('已刪除')},'刪除');return true}
@@ -1523,7 +1523,7 @@ function adminAct(a,b){
  if(a==='close-undo'){unclosedDlg();return true}
  if(a==='import'){importDlg();return true}
  if(a==='print-list'){printDlg(listHtml(b.dataset.k),kd(b.dataset.k).extra==='attend'?'簽到欄留白，現場親簽。':'顯示已繳費、未繳費與候補。');return true}
- if(a==='print-tags'){const k=b.dataset.k;if(!kindLines(k,true).length){toast('還沒有「已繳費」的登記可以印名牌');return true}printDlg(tagsHtml(k),'只印已繳費的人。牌位、疏文格式每間道場不同，這裡是示範版面，正式版依道場範本做。');return true}
+ if(a==='print-tags'){const k=b.dataset.k;if(!kindLines(k,true).length){toast('還沒有「已繳費」的登記可以印名牌');return true}printDlg(tagsHtml(k),'只印已繳費的人。');return true}
  if(a==='cancel-line'){cancelDlg(S.orders.find(x=>x.id===b.dataset.o),+b.dataset.i);return true}
  if(a==='ts-new'){tsDlg(null);return true}if(a==='ts-edit'){tsDlg(id);return true}
  if(a==='ts-use'){S.tsCur=id;audit('切換太歲年度',tsNow().y);render();toast('已切換，登記太歲燈會依這一年標示');return true}
@@ -1569,7 +1569,7 @@ document.addEventListener('click',e=>{
  else if(a==='walk'){const w=$('walk'),c=w.firstElementChild;w.scrollBy({left:(+b.dataset.v)*(c.getBoundingClientRect().width+16),behavior:'smooth'})}
  else if(a==='proxy'){const its=S.items.filter(i=>i.kind===b.dataset.k&&i.on!==false);openDlg(`<h2>現場代登記</h2><p class="meta">用現場名額。</p><label>品項<select id="f-it">${its.map(i=>`<option value="${i.id}">${esc(i.name)}</option>`).join('')}</select></label>`,()=>{const it=item($('f-it').value);setTimeout(()=>addDlg(it,true),0)},'下一步')}
  else if(a==='rmcart'){S.cart.splice(+b.dataset.i,1);render()}
- else if(a==='privacy'){openDlg(`<h2>個人資料使用說明</h2><p>蒐集項目：姓名、聯絡電話、出生日期與時辰、住址（選填）。</p><p>用途：辦理點燈登記、通知繳費、寄送相關資料。</p><p>保存期間、查詢與刪除方式：請道場確認後填入。</p><p class="meta">以上為示範文字，正式版由道場提供。</p>`,null)}
+ else if(a==='privacy'){openDlg(`<h2>個人資料使用說明</h2><p>蒐集項目：姓名、聯絡電話、出生日期與時辰、住址（選填）。</p><p>用途：辦理點燈登記、通知繳費、寄送相關資料。</p>`,null)}
  else if(a==='apply'){
   const v=x=>$(x).value.trim(),err=m=>{$('ap-err').textContent=m},name=v('ap-n'),ph=v('ap-p').replace(/[\s-]/g,'');
   const ids=[...document.querySelectorAll('.ap-l:checked')].map(c=>c.value);
@@ -1600,7 +1600,7 @@ document.addEventListener('click',e=>{
   const dup=v&&seatBusy(item(o.lines[i].itemId),v,o.lines[i]);
   if(dup){toast((kd(item(o.lines[i].itemId).kind).slotLabel||'位置')+' '+v+' 已經有人了');return}o.lines[i][key]=v;render();toast('已存')}
  else if(a==='rcpt')rcptDlg(id)
- else if(a==='cert'){const o=S.orders.find(x=>x.id===b.dataset.o),l=o.lines[+b.dataset.i],it=item(l.itemId);openDlg(`<div class="cert"><h2>感謝狀</h2><p>茲感謝<br><b style="font-size:24px">${esc(l.ben)}</b><br>於 ${esc(it.period)} 敬點<b>${esc(it.name)}</b>一盞${l.seat?'（燈位 '+esc(l.seat)+'）':''}<br>祈求${esc(it.desc.replace(/^祈求/,''))}</p><p>${T.name}（示範）　敬謝<br><span class="meta">${o.id}</span></p></div><p class="meta">正式版可以下載 PDF 列印。</p>`,null)}
+ else if(a==='cert'){const o=S.orders.find(x=>x.id===b.dataset.o),l=o.lines[+b.dataset.i],it=item(l.itemId);openDlg(`<div class="cert"><h2>感謝狀</h2><p>茲感謝<br><b style="font-size:24px">${esc(l.ben)}</b><br>於 ${esc(it.period)} 敬點<b>${esc(it.name)}</b>一盞${l.seat?'（燈位 '+esc(l.seat)+'）':''}<br>祈求${esc(it.desc.replace(/^祈求/,''))}</p><p>${T.name}　敬謝<br><span class="meta">${o.id}</span></p></div><p class="meta">正式版可以下載 PDF 列印。</p>`,null)}
  else if(a==='fix'){const en=S.ledger.find(x=>x.id===id);openDlg(`<h2>更正 ${en.id}</h2><p>會另記一筆 ${money(-en.amount)} 沖銷原本這筆，原本的不刪。</p>${isClosed(en.date)?`<p class="meta">這筆在已關帳的 ${monthOf(en.date)}，更正會記在本月（${today()}），不動舊月份。</p>`:''}<label>原因（必填）<input id="f-why"></label><p id="f-err" style="color:var(--red)"></p>`,()=>{const why=$('f-why').value.trim();if(!why){$('f-err').textContent='請寫原因';return false}addLedger({date:today(),dir:en.dir,subject:en.subject,amount:-en.amount,method:en.method,by:'總務（示範）',ref:en.ref,payer:en.payer,receipt:'',rtype:'',corrects:en.id,reason:why});audit('更正帳',en.id+'：'+why);render();toast('已記更正')})}
  else if(a==='entry'){const dir=b.dataset.v,subs=dir==='in'?['香油錢','捐款','其他收入']:subjOut;openDlg(`<h2>記一筆${dir==='in'?'收入':'支出'}</h2><div class="row"><label>日期<input id="f-dt" type="date" value="${today()}" max="${today()}"></label><label>科目<select id="f-sub">${subs.map(s=>`<option>${s}</option>`).join('')}</select></label></div><div class="row"><label>金額<input id="f-amt" type="number" min="1"></label><label>${dir==='in'?'捐款人':'付給'}<input id="f-who"></label></div><div class="row"><label>方式<select id="f-m">${pmOn().map(m=>`<option>${esc(m.name)}</option>`).join('')}</select></label><label>備註／憑證號碼（選填）<input id="f-note" maxlength="60"></label></div>${S.closedThru?`<p class="meta">已關帳到 ${S.closedThru}，只能記在 ${S.closedThru} 之後。</p>`:''}<p id="f-err" style="color:var(--red)"></p>`,()=>{const amt=Math.round(+$('f-amt').value);if(!(amt>0)){$('f-err').textContent='請填金額';return false}const dt=$('f-dt').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(dt)||dt>today()){$('f-err').textContent='日期不對（不能是未來）';return false}if(isClosed(dt)){$('f-err').textContent=monthOf(dt)+' 已關帳，不能記在這天；請記在本月，備註寫明';return false}const sub=$('f-sub').value,don=dir==='in';addLedger({date:dt,dir,subject:sub,amount:amt,method:$('f-m').value,by:'總務（示範）',ref:'',payer:$('f-who').value.trim()||(don?'善心人士':''),receipt:don?next('R'):'',rtype:don?'donation':'',note:$('f-note').value.trim()});audit('記帳',(don?'收入':'支出')+'・'+sub+'・'+money(amt)+'・'+dt);render();toast('已記帳')})}
  else if(a==='newdev'){openDlg(`<h2>新增信眾</h2><label>姓名<input id="f-n"></label><label>手機<input id="f-p" inputmode="tel"></label><label>地址（選填，寄收據用）<input id="f-a"></label><p id="f-err" style="color:var(--red)"></p>`,()=>{const n=$('f-n').value.trim(),p=$('f-p').value.trim();if(!n||!p){$('f-err').textContent='姓名和手機必填';return false}if(S.devotees.some(d=>d.phone===p)){$('f-err').textContent='這支手機已經在名冊裡';return false}S.devotees.push({id:next('D'),name:n,phone:p,addr:$('f-a').value.trim()});render()})}
