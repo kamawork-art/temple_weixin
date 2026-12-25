@@ -12,7 +12,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;overflow-x:clip}
-html.bigtext body{zoom:1.25}
+html.bigtext body{zoom:1.25}html.smalltext body{zoom:.9}html.smalltext header{zoom:1.1111}
 h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.15;margin:0 0 .4em}
 button,input,select,textarea{font:inherit;font-size:16px}
 button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
@@ -70,7 +70,7 @@ html.bigtext header{zoom:.8}html.bigtext header .wrap{max-width:1500px;padding-i
 <div class="brand"><svg id="logo-img" class="lg" role="img" aria-label="唯心聖教標誌" width="44" height="44"><use href="#wx-logo"/></svg><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M4 14 18 5l14 9" fill="none" stroke="#e2b54a" stroke-width="3"/><rect x="8" y="14" width="20" height="16" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="18" cy="22" r="3.5" fill="#e2b54a"/></svg><div>唯心聖教和美道場<small class="en">Weixin Shengjiao Hemei Branch Temple</small><small id="who-line">官方網站</small></div></div>
 <nav class="tabs" id="tabs"></nav>
 <div class="moremenu" id="more" hidden></div>
-<div class="acct"><button id="cta-btn" class="pri cta" data-tab="dharma">線上報名</button><button id="big-btn" class="hb" aria-pressed="false" aria-label="大字模式" title="大字模式">大字</button><button id="acct-btn" aria-haspopup="true">登入 ▾</button><div class="menu" id="menu" hidden></div></div>
+<div class="acct"><span class="fsz" id="fsz" role="group" aria-label="文字大小"><button data-fs="l" aria-pressed="false">大</button><button data-fs="m" aria-pressed="true">中</button><button data-fs="s" aria-pressed="false">小</button></span><button id="acct-btn" aria-haspopup="true">登入 ▾</button><div class="menu" id="menu" hidden></div></div>
 </div></header>
 
 <style>
@@ -169,8 +169,7 @@ body.dv .tabs button[aria-current=page]{background:none;color:var(--ink);font-we
 body.dv .tabs button:not([aria-current=page]):hover{background:rgba(0,0,0,.05)}
 body.dv .acct>button{background:none;border-color:var(--line);color:var(--ink)}
 body.dv .acct>.hb[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-body.dv .acct>#cta-btn{background:var(--red);border-color:var(--red);color:#fff;letter-spacing:.2em;padding:0 20px}
-#cta-btn{display:none}body.dv #cta-btn{display:inline-block}
+body.dv .acct>#acct-btn{background:var(--red);border-color:var(--red);color:#fff;letter-spacing:.12em;padding:0 20px}
 body.dv footer{background:#2f2e22;color:#efe9dc}
 body.dv main{padding-block:36px 64px}
 body.dv .crumb button{color:var(--ink)}
@@ -219,7 +218,7 @@ button.irow.lk:hover{background:rgba(0,0,0,.04)}
 .apfoot{justify-content:flex-end;align-items:center;border-top:1px solid var(--line);padding-top:16px}
 .apfoot .pri{min-width:220px;min-height:52px;letter-spacing:.2em}
 @media(max-width:600px){body.dv .tabs{justify-content:flex-start;gap:0}body.dv .tabs button{padding:0 7px;letter-spacing:.02em;font-size:15px}body.dv .brand{font-size:16px;letter-spacing:.04em;white-space:nowrap;gap:6px}body.dv .brand .en{display:none}body.dv .brand img{width:30px;height:30px;flex:none;object-fit:cover}body.dv .acct{gap:5px}body.dv .acct>button{padding:0 8px;font-size:14px;min-height:40px}body.dv .acct>#cta-btn{padding:0 10px;letter-spacing:.08em}body.dv .acct>.hb{min-width:0}}
-@media(max-width:430px){body.dv .brand{font-size:15px;letter-spacing:0}body.dv .brand .lg{width:26px;height:26px}body.dv .acct{gap:4px}body.dv .acct>button{padding:0 6px;font-size:13px}body.dv .acct>#cta-btn{padding:0 8px;letter-spacing:.04em}body.dv .tabs button{padding:0 5px;font-size:14px;letter-spacing:0}body.dv .top{padding-inline:12px}}
+@media(max-width:430px){body.dv .brand{font-size:15px;letter-spacing:0}body.dv .brand .lg{width:26px;height:26px}body.dv .acct{gap:4px}body.dv .acct>button{padding:0 6px;font-size:13px}body.dv .acct>#acct-btn{padding:0 8px;letter-spacing:.04em}body.dv .tabs button{padding:0 5px;font-size:14px;letter-spacing:0}body.dv .top{padding-inline:12px}}
 @media(max-width:380px){body.dv .brand .lg{display:none}body.dv .brand{font-size:14px}}
 @media(max-width:820px){.hero2,.feat,.abt,.applyg{grid-template-columns:1fr}.hero2 .vt{writing-mode:horizontal-tb;letter-spacing:.2em;grid-row:auto}.hero2 .hl{grid-template-columns:1fr}.applyg aside{padding:0 0 20px;border:0}.apf{padding-left:0}.irow,.irow.g{grid-template-columns:1fr auto}.irow>span{grid-column:1/-1}.nowbar .lb2{border:0;padding:0}.nowbar .acts{margin-left:0}body.dv .tabs button{padding:0 8px;letter-spacing:.06em}body.dv .brand{font-size:17px;letter-spacing:.12em}}
 </style>
@@ -267,7 +266,7 @@ body.posmode{font-size:18px}body.posmode footer{display:none}
 .tg-name{display:block;font-family:"Noto Serif TC",serif;font-size:30px;margin:6px 0}.tg-sm{font-size:12px;color:#777}
 .prv{max-height:60vh;overflow:auto;border:1px dashed var(--line);border-radius:8px;padding:12px}
 @media print{body>*:not(#pr){display:none!important}#pr{display:block!important;color:#000;background:#fff}#pr .meta{color:#444}html.bigtext body{zoom:1}}
-body.posmode{background:#f5f3ed}body.posmode #cta-btn{display:none}
+body.posmode{background:#f5f3ed}
 .ps-steps{display:flex;gap:10px;list-style:none;padding:0;margin:0 0 14px;flex-wrap:wrap}
 .ps-steps li{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--mute)}
 .ps-steps .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);font-weight:700}
@@ -399,6 +398,8 @@ h3{font-size:18px}
 .yg-in.yg-l{border-left:2px solid #d01f1f}
 .yg-in.yg-r{border-right:2px solid #d01f1f}
 html.seen #enter{display:none}
+.fsz{display:inline-flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}.fsz button{min-height:44px;min-width:40px;padding:0 10px;border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;color:inherit;font-size:16px}.fsz button:last-child{border-right:0}.fsz button[aria-pressed=true]{background:var(--ink,#222);color:#fff}
+body:not(.dv) .fsz{border-color:rgba(255,255,255,.3)}body:not(.dv) .fsz button{border-right-color:rgba(255,255,255,.3)}body:not(.dv) .fsz button[aria-pressed=true]{background:#fff;color:#222}
 </style>
 <main class="wrap" id="app"></main>
 <dialog id="dlg"><div id="dlg-body"></div></dialog>
@@ -414,7 +415,7 @@ html.seen #enter{display:none}
 <script>
 {
 const S0={
- v:14,mode:'devotee',hh:null,view:'home',loggedIn:true,meId:'D-0001',adminTab:'dharma',filter:'all',selOrder:null,big:false,
+ v:14,mode:'devotee',hh:null,view:'home',loggedIn:true,meId:'D-0001',adminTab:'dharma',filter:'all',selOrder:null,big:false,fs:'m',
  seq:{O:7,R:4,L:5,D:6,F:1,S:1,N:5,E:6,A:1,TS:2},
  news:[
   {id:'N1',date:'2026-12-15',text:'丁未年點燈開始受理：太歲燈、事業光明燈、文昌光明燈、藥師燈、闔家平安燈，功德金隨喜（依道場啟事）',on:true},
@@ -683,15 +684,15 @@ function renderTop(){
  if(S.mode!=='devotee')$('tabs').innerHTML=vis.map(tb).join('')+(more.length?`<button data-act="more" aria-haspopup="true" aria-expanded="${moreOpen}"${inMore?' aria-current="page"':''}>${inMore?esc(more.find(([k])=>k===cur)[1]):'更多'} ▾</button>`:'');
  $('more').hidden=!(more.length&&moreOpen);$('more').innerHTML=more.map(tb).join('');
  document.body.classList.toggle('dv',S.mode==='devotee'||S.mode==='pos');document.body.classList.toggle('adm',S.mode==='admin');
- if(S.mode==='devotee'){const g=dvGroup(S.view);$('tabs').innerHTML=dvNav().map(([id,n,t])=>`<button data-tab="${t}"${id===g?' aria-current="page"':''}>${n}</button>`).join('');$('more').hidden=true;$('cta-btn').dataset.tab=gT('dharma')||'home'}
+ if(S.mode==='devotee'){const g=dvGroup(S.view);$('tabs').innerHTML=dvNav().map(([id,n,t])=>`<button data-tab="${t}"${id===g?' aria-current="page"':''}>${n}</button>`).join('');$('more').hidden=true}
  const allp=[...list,['about','認識道場'],['faq','常見問題'],['apply','祈福點燈申請'],['service','信眾服務']];const curName=((allp.find(([k])=>k===cur)||[0,'道場'])[1]).replace(/ \(\d+\)$/,'');
  document.title=curName+'｜'+T.name;
  $('who-line').textContent=S.mode==='devotee'?'官方網站':S.mode==='pos'?'櫃檯收款（示範人員）':'🔒 管理員（總務示範）';
  const me=dev(S.meId);
- $('acct-btn').textContent=S.loggedIn?me.name+' ▾':'登入 ▾';
+ $('acct-btn').textContent=S.mode==='devotee'?'線上報名 ▾':S.loggedIn?me.name+' ▾':'登入 ▾';
  $('menu').innerHTML=S.loggedIn?`<h4>🏠 我的登記 ${S.mode==='devotee'?'· 目前在這裡':''}</h4><button data-act="mode" data-v="devotee">回到網站 <span>${S.mode==='devotee'?'':'切換 ›'}</span></button><h4>🔒 管理員 ${S.mode==='admin'?'· 目前在這裡':''}</h4><button data-act="mode" data-v="admin">後台 <span>${S.mode==='admin'?'':'切換 ›'}</span></button><button data-act="mode" data-v="pos">櫃檯收款 <span>${S.mode==='pos'?'目前在這裡':'切換 ›'}</span></button><hr style="border:0;border-top:1px solid var(--line)"><button class="out" data-act="logout">登出</button>`:`<button data-act="login">用 LINE／Google 登入</button>`;
- $('big-btn').setAttribute('aria-pressed',S.big);$('big-btn').textContent=S.big?'標準':'大字';$('big-btn').setAttribute('aria-label',S.big?'切換回標準字級':'切換為大字模式');
- document.documentElement.classList.toggle('bigtext',S.big);
+ if(!S.fs)S.fs=S.big?'l':'m';S.big=S.fs==='l';document.querySelectorAll('#fsz button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fs===S.fs));
+ document.documentElement.classList.toggle('bigtext',S.fs==='l');document.documentElement.classList.toggle('smalltext',S.fs==='s');
 }
 
 /* ---------- 前台：道場官網 ---------- */
@@ -1714,7 +1715,7 @@ document.addEventListener('change',e=>{if(!e.target.closest('dialog'))birthChang
 document.addEventListener('change',e=>{if(e.target.name==='ap-cal'){const lun=e.target.value==='lun';$('ap-sol').hidden=lun;$('ap-lun').hidden=!lun}});
 document.addEventListener('change',e=>{const c=e.target.closest('[data-act=att]');if(!c)return;S.orders.find(x=>x.id===c.dataset.o).lines[+c.dataset.i].att=c.checked;render()});
 $('acct-btn').addEventListener('click',()=>{$('menu').hidden=!$('menu').hidden});
-$('big-btn').addEventListener('click',()=>{S.big=!S.big;render()});
+$('fsz').addEventListener('click',e=>{const b=e.target.closest('[data-fs]');if(b){S.fs=b.dataset.fs;S.big=S.fs==='l';render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('menu').hidden=true;const w=e.target.closest?.('#walk');if(w&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();w.scrollBy({left:(e.key==='ArrowRight'?1:-1)*(w.firstElementChild.getBoundingClientRect().width+16),behavior:'smooth'})}});
 
 function start(d){S=d&&d.v===S0.v?d:JSON.parse(JSON.stringify(S0));if(!S.tsList){S.tsList=[{id:'TS1',...(S.taisui||{y:'丁未年',sit:'羊',clash:'牛'})}];S.tsCur='TS1';S.seq.TS=2;delete S.taisui}S.pos={...P0(),...(S.pos||{})};if(!['find','svc','info','pay','done'].includes(S.pos.step))S.pos=P0();S.posTab=S.posTab||'pay';render()}
