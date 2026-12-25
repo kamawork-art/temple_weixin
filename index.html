@@ -159,10 +159,10 @@ body.dv .sec>h2:after,body.dv .sec>div>h2:after{content:"";position:absolute;lef
 
 body.dv .warnbox{border-color:#a3221b}
 body.dv header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
-body.dv .brand{font-family:"Noto Serif TC",serif;letter-spacing:.2em;font-size:20px;font-weight:600;line-height:1.3}
+body.dv .brand{font-family:"Noto Serif TC",serif;letter-spacing:.2em;font-size:26px;font-weight:600;line-height:1.3}
 body.dv .brand .lg{display:block;color:var(--ink);fill:currentColor;flex:none}
 body.dv .brand svg:not(.lg),body.dv #who-line{display:none}
-body.dv .brand .en{display:block;font-size:12px;letter-spacing:.04em;font-weight:400;opacity:.9}
+body.dv .brand .en{display:block;font-size:12px;letter-spacing:.02em;font-weight:400;opacity:.9}
 body.dv .tabs{justify-content:flex-end;gap:4px}
 body.dv .tabs button{color:var(--ink);opacity:1;font-family:"Noto Serif TC",serif;letter-spacing:.14em;border-radius:0;padding:0 14px}
 body.dv .tabs button[aria-current=page]{background:none;color:var(--ink);font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
@@ -398,6 +398,8 @@ h3{font-size:18px}
 html.seen #enter{display:none}
 .fsz{display:inline-flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}.fsz button{min-height:44px;min-width:40px;padding:0 10px;border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;color:inherit;font-size:16px}.fsz button:last-child{border-right:0}.fsz button[aria-pressed=true]{background:var(--ink,#222);color:#fff}
 body:not(.dv) .fsz{border-color:rgba(255,255,255,.3)}body:not(.dv) .fsz button{border-right-color:rgba(255,255,255,.3)}body:not(.dv) .fsz button[aria-pressed=true]{background:#fff;color:#222}
+@media(max-width:600px){.fsz button{min-width:30px;padding:0 5px;font-size:14px}body.dv .brand{min-width:0;overflow:hidden}body.dv .acct>#acct-btn{font-size:13px;padding:0 8px;letter-spacing:.02em}}
+@media(max-width:430px){body.dv .brand{font-size:14px;letter-spacing:.02em}body.dv .brand .lg{width:24px;height:24px}}
 </style>
 <main class="wrap" id="app"></main>
 <dialog id="dlg"><div id="dlg-body"></div></dialog>
