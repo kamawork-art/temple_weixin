@@ -55,7 +55,7 @@ header{background:var(--redbg);color:#fff}
 .trow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}.trow h1{margin:0}.trow .row{align-items:center}
 .crumb{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;font-size:14px;color:var(--mute);margin:0 0 4px}.crumb button{min-height:44px;padding:0 6px;border:0;background:none;color:var(--red);text-decoration:underline;border-radius:6px}.crumb [aria-current]{font-weight:700;color:var(--ink)}
 .gridw{max-height:none;overflow:visible}.gg{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))!important;min-width:0!important}.gg .lm small,.lm small{font-size:12px}.gg .lm{min-height:68px}
-html.bigtext header{zoom:.8}html.bigtext header .wrap{max-width:1500px;padding-inline:20px}
+html.bigtext header{zoom:.8}html.bigtext .wrap{max-width:960px}html.bigtext header .wrap{max-width:1200px}html.smalltext .wrap{max-width:1333px}html.smalltext header .wrap{max-width:1200px}
 @media (max-width:900px){.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;min-height:0;padding-block:6px}.brand{font-size:17px;gap:8px}.brand svg{width:30px;height:30px}.brand small{display:none}.acct>button{min-height:40px;padding:0 12px;font-size:15px}.tabs button{min-height:44px;font-size:16px}.tabs button{padding:0 9px}.tabs{grid-column:1/-1;order:3;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.brand{min-width:0}}
 .acct{position:relative}
 .acct>button{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
@@ -383,10 +383,10 @@ body.posmode dialog input[type=checkbox]{min-height:0}
 h3{font-size:18px}
 /* v14.31 元神燈燈位表：照名冊的格式（直長格、姓名直排、日期在下、藍紅字、同戶粗紅框、欄號） */
 .ysheet{overflow:auto;margin-top:8px;border:1px solid var(--line);background:#fff;max-height:78vh}
-.yg{display:grid;grid-template-columns:repeat(var(--c),minmax(54px,1fr));min-width:calc(var(--c)*54px)}
-.yh{font-style:normal;text-align:center;font-size:14px;color:#222;padding:4px 0;border-bottom:1px solid #d7d7d7;border-right:1px solid #ececec;background:#fff;position:sticky;top:0;z-index:2}
-.yb{border-right:1px solid #ececec;border-bottom:1px solid #ececec}
-.yc{display:flex;flex-direction:column;align-items:center;min-height:156px;padding:8px 2px 6px;border:0;border-right:1px solid #ececec;border-bottom:1px solid #ececec;border-radius:0;background:#fff;color:#111;cursor:pointer;gap:6px;position:relative}
+.yg{display:grid;gap:6px;padding:8px;grid-template-columns:repeat(var(--c),minmax(58px,1fr));min-width:calc(var(--c)*64px+16px)}
+.yh{font-style:normal;text-align:center;font-size:14px;color:#222;padding:4px 0;background:#fff;position:sticky;top:0;z-index:2}
+.yb{display:none}
+.yc{display:flex;flex-direction:column;align-items:center;min-height:156px;padding:8px 2px 6px;border:1px solid #d7d7d7;border-radius:2px;background:#fff;color:#111;cursor:pointer;gap:6px;position:relative}
 .yc:hover{background:#fbf7ea}
 .yc-empty{cursor:pointer;min-height:44px}
 .yn{writing-mode:vertical-rl;text-orientation:upright;font-size:16px;line-height:1.2;letter-spacing:.04em;height:96px;font-weight:500;flex:none}
@@ -394,9 +394,7 @@ h3{font-size:18px}
 .yt{font-size:14px;line-height:1.25;color:#1a3cff;text-align:center;min-height:0}
 .yc-m .yd,.yc-q .yd{color:#1a3cff}
 .yc-open:after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:#d01f1f}
-.yg-in{border-top:2px solid #d01f1f;border-bottom:2px solid #d01f1f}
-.yg-in.yg-l{border-left:2px solid #d01f1f}
-.yg-in.yg-r{border-right:2px solid #d01f1f}
+.yg-in{border-color:#d01f1f;background:#fff6f4}
 html.seen #enter{display:none}
 .fsz{display:inline-flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}.fsz button{min-height:44px;min-width:40px;padding:0 10px;border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;color:inherit;font-size:16px}.fsz button:last-child{border-right:0}.fsz button[aria-pressed=true]{background:var(--ink,#222);color:#fff}
 body:not(.dv) .fsz{border-color:rgba(255,255,255,.3)}body:not(.dv) .fsz button{border-right-color:rgba(255,255,255,.3)}body:not(.dv) .fsz button[aria-pressed=true]{background:#fff;color:#222}
@@ -1472,7 +1470,7 @@ function yGrid(k){
   if(c0&&c0.status==='說會續點')notes.push('繼續點');if(c0&&c0.status==='已匯款待確認')notes.push('匯款');
   h+=`<button class="yc yc-${cat}${hh?' yg-in':''}${hh&&gl?' yg-l':''}${hh&&gr?' yg-r':''}${open?' yc-open':''}" data-act="cell" data-k="${k}" data-seat="${n}" title="${esc(K.slotLabel||'位置')} ${n}　${esc(x.l.ben)}" aria-label="${esc(K.slotLabel||'位置')} ${n}，${esc(x.l.ben)}，${mdOf(x.l.end)}${notes.length?'，'+esc(notes.join(' ')):''}"><span class="yn">${esc(x.l.ben)}</span><span class="yd">${mdOf(x.l.end)}</span><span class="yt">${notes.map(esc).join('<br>')}</span></button>`}
  const extra=Object.keys(best).filter(v=>!(+v>=1&&+v<=N&&String(+v)===v));
- return `<p class="meta">照名冊的樣子：一格一個${esc(K.slotLabel||'位置')}，姓名直排、下面是到期日（國曆，月／日）。紅字＝年繳，藍字＝月繳或三個月；粗紅框圈起來的是同一戶；格子下方小字是狀況（月繳第幾期、到期、沒繳錢、匯款、繼續點）。上面的數字是欄號，點格子看聯絡電話、記處理狀況，空格是空位。</p><div class="ysheet"><div class="yg" style="--c:${C}">${h}</div></div>${extra.length?`<p class="meta">另外有不在 1～${N} 範圍的${esc(K.slotLabel||'位置')}：${extra.map(esc).join('、')}</p>`:''}`;
+ return `<p class="meta">照名冊的樣子：一格一個${esc(K.slotLabel||'位置')}，姓名直排、下面是到期日（國曆，月／日）。紅字＝年繳，藍字＝月繳或三個月；格子紅框加淡紅底的是同一戶；格子下方小字是狀況（月繳第幾期、到期、沒繳錢、匯款、繼續點）。上面的數字是欄號，點格子看聯絡電話、記處理狀況，空格是空位。</p><div class="ysheet"><div class="yg" style="--c:${C}">${h}</div></div>${extra.length?`<p class="meta">另外有不在 1～${N} 範圍的${esc(K.slotLabel||'位置')}：${extra.map(esc).join('、')}</p>`:''}`;
 }
 function yNotice(k){
  const nd=S.noticeDays||30,only=S.nopen!==false,sl=kd(k).slotLabel||'位置';
