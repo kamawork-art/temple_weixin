@@ -346,6 +346,35 @@ body.dv .lb2 .ic{color:#8a6d2b}
 /* 信眾端統一行距：全站一個值，不在各區塊另設 */
 body.dv{line-height:1.8}
 body.dv p,body.dv .meta,body.dv li{line-height:1.8}
+/* v14.28 後台改版：跟前台同一套外觀（橄欖綠、襯線標題、2px 小方角、清楚的表格與欄位），不顯示前台頁尾 */
+body.adm{--bg:#f8f4ee;--ink:#2b2a22;--mute:#5f5a4d;--line:#d9d2c6;--pane:#f1ece3;--gold:#8a6d2b;color-scheme:light;line-height:1.7}
+body.adm header{background:#3f4a30;color:#f7f1e3}
+body.adm .brand{font-family:"Noto Serif TC",serif;letter-spacing:.14em;font-weight:600}
+body.adm .brand svg:not(.lg){display:none}
+body.adm .brand .lg{display:block;width:38px;height:38px;color:#f4ecd8;fill:currentColor;flex:none}
+body.adm .tabs button[aria-current=page]{background:#f8f4ee;color:#3f4a30;box-shadow:inset 0 -4px 0 #8a6d2b}
+body.adm .tabs button:not([aria-current=page]):hover{background:rgba(255,255,255,.12)}
+body.adm .moremenu button[aria-current=page]{box-shadow:inset 4px 0 0 #3f4a30}
+body.adm button.pri{background:#3f4a30;border-color:#3f4a30;color:#f7f1e3;letter-spacing:.08em}
+body.adm button.pri:hover:not(:disabled){background:#556441;border-color:#556441}
+body.adm .crumb button{color:#3f4a30}
+body.adm footer{display:none}
+body.adm h1,body.adm h2,body.adm h3{letter-spacing:.08em;font-weight:600}
+body.adm h1{font-size:30px;margin:6px 0 14px}
+body.adm .panel>h2,body.adm section>h2{font-size:21px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line);position:relative}
+body.adm .panel>h2:after,body.adm section>h2:after{content:"";position:absolute;left:0;bottom:-2px;width:48px;height:3px;background:#4a5a3a}
+body.adm .panel,body.adm .stats>div,body.adm .card,body.adm dialog,body.adm .moremenu,body.adm .menu,body.adm .warnbox,body.adm .tag,body.adm .toast,body.adm .rcpt{border-radius:2px}
+body.adm .panel{padding:20px;background:#fffdf9;border-color:var(--line)}
+body.adm button,body.adm input,body.adm select,body.adm textarea{border-radius:2px}
+body.adm input,body.adm select,body.adm textarea{border-color:#bdb6a8;background:#fffdf9}
+body.adm label{font-size:15px;color:var(--ink);font-weight:500}
+body.adm table{background:#fffdf9;border:1px solid var(--line)}
+body.adm th{background:#efe9dc;color:var(--ink);font-size:14px;font-weight:600;letter-spacing:.06em;padding:10px 12px;border-bottom:1px solid #cfc6b2}
+body.adm td{padding:10px 12px}
+body.adm tbody tr:nth-child(even) td,body.adm table tr:nth-child(even) td{background:#fbf8f1}
+body.adm .tag{font-size:13px;padding:1px 9px}
+body.adm .stats>div{background:#fffdf9;border-top:3px solid #4a5a3a}
+body.adm .panel>.row:first-child{align-items:center;margin-bottom:12px}body.adm .panel>.row:first-child>h2{margin:0}
 </style>
 <main class="wrap" id="app"></main>
 <dialog id="dlg"><div id="dlg-body"></div></dialog>
@@ -629,7 +658,7 @@ function renderTop(){
  const inMore=more.some(([k])=>k===cur);
  if(S.mode!=='devotee')$('tabs').innerHTML=vis.map(tb).join('')+(more.length?`<button data-act="more" aria-haspopup="true" aria-expanded="${moreOpen}"${inMore?' aria-current="page"':''}>${inMore?esc(more.find(([k])=>k===cur)[1]):'更多'} ▾</button>`:'');
  $('more').hidden=!(more.length&&moreOpen);$('more').innerHTML=more.map(tb).join('');
- document.body.classList.toggle('dv',S.mode==='devotee'||S.mode==='pos');
+ document.body.classList.toggle('dv',S.mode==='devotee'||S.mode==='pos');document.body.classList.toggle('adm',S.mode==='admin');
  if(S.mode==='devotee'){const g=dvGroup(S.view);$('tabs').innerHTML=dvNav().map(([id,n,t])=>`<button data-tab="${t}"${id===g?' aria-current="page"':''}>${n}</button>`).join('');$('more').hidden=true;$('cta-btn').dataset.tab=gT('dharma')||'home'}
  const allp=[...list,['about','認識道場'],['faq','常見問題'],['apply','祈福點燈申請'],['service','信眾服務']];const curName=((allp.find(([k])=>k===cur)||[0,'道場'])[1]).replace(/ \(\d+\)$/,'');
  document.title=curName+'｜'+T.name;
