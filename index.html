@@ -373,14 +373,14 @@ const S0={
   {id:'E3',date:'農曆十二月廿四日（子時）',name:'點燈：圓燈（丁未年啟事）',on:true},
   {id:'E4',date:'每月農曆初一、十五',name:'道場誦經祈福（啟事）',on:true}
  ],
- info:{rcptTitle:'禪機山唯心聖教仙佛寺彰化和美道場',hours:'',hoursNote:'',addr:'彰化縣和美鎮大佃路799巷41弄15號',tel:'04-756-6590',telNote:'',traffic:''},
+ info:{rcptTitle:'禪機山唯心聖教仙佛寺彰化和美道場',hours:'',hoursNote:'',addr:'彰化縣和美鎮大佃路799巷41弄15號',tel:'04-756-6590',fax:'04-756-6580',telNote:'',traffic:''},
  audit:[],closedThru:'',closings:[],shifts:[],rcptVoid:{},reprints:{},
  items:[
-  {id:'T1',kind:'lamp',name:'太歲燈',price:300,cyc:{month:30,quarter:80,year:300},cap:null,needBirth:true,period:'農曆正月初九誦經開燈，十二月廿四日（子時）圓燈',desc:'丁未年啟事：屬羊坐太歲、屬牛正沖。'},
-  {id:'T2',kind:'lamp',name:'事業光明燈',price:300,cyc:{month:30,quarter:80,year:300},cap:null,needBirth:true,period:'農曆正月初九誦經開燈，十二月廿四日（子時）圓燈',desc:''},
-  {id:'T3',kind:'lamp',name:'文昌光明燈',price:300,cyc:{month:30,quarter:80,year:300},cap:null,needBirth:true,period:'農曆正月初九誦經開燈，十二月廿四日（子時）圓燈',desc:''},
-  {id:'T4',kind:'lamp',name:'藥師燈',price:500,cyc:{month:50,quarter:140,year:500},cap:null,needBirth:true,period:'農曆正月初九誦經開燈，十二月廿四日（子時）圓燈',desc:''},
-  {id:'T5',kind:'lamp',name:'闔家平安燈',price:300,cyc:{month:30,quarter:80,year:300},cap:null,needBirth:true,period:'農曆正月初九誦經開燈，十二月廿四日（子時）圓燈',desc:''},
+  {id:'T1',kind:'lamp',name:'太歲燈',price:0,free:true,cap:null,needBirth:true,period:'農曆正月初九誦經開燈，十二月廿四日（子時）圓燈',desc:'丁未年啟事：屬羊坐太歲、屬牛正沖。'},
+  {id:'T2',kind:'lamp',name:'事業光明燈',price:0,free:true,cap:null,needBirth:true,period:'農曆正月初九誦經開燈，十二月廿四日（子時）圓燈',desc:''},
+  {id:'T3',kind:'lamp',name:'文昌光明燈',price:0,free:true,cap:null,needBirth:true,period:'農曆正月初九誦經開燈，十二月廿四日（子時）圓燈',desc:''},
+  {id:'T4',kind:'lamp',name:'藥師燈',price:0,free:true,cap:null,needBirth:true,period:'農曆正月初九誦經開燈，十二月廿四日（子時）圓燈',desc:''},
+  {id:'T5',kind:'lamp',name:'闔家平安燈',price:0,free:true,cap:null,needBirth:true,period:'農曆正月初九誦經開燈，十二月廿四日（子時）圓燈',desc:''},
   {id:'I1',kind:'dharma',name:'拔薦祖先牌位',price:0,free:true,plaque:true,cap:null,needBirth:false,period:'週年祈安消災大法會（日期待道場公告）',desc:'供養金隨喜。'},
   {id:'I2',kind:'dharma',name:'個人牌位',price:0,free:true,plaque:true,cap:null,needBirth:false,period:'週年祈安消災大法會（日期待道場公告）',desc:'供養金隨喜。'},
   {id:'I3',kind:'dharma',name:'大蓮位',price:0,free:true,plaque:true,cap:null,needBirth:false,period:'週年祈安消災大法會（日期待道場公告）',desc:'啟事註明需供養普渡桌三桌；供養金隨喜。'},
@@ -418,7 +418,7 @@ const S0={
   {id:'L-0004',date:'2026-12-18',dir:'out',subject:'祭品',amount:3500,method:'現金',by:'總務（示範）',ref:'',payer:'',receipt:'',rtype:''}
  ],
  kinds:[
-  {id:'lamp',name:'點燈',title:'點燈祈福',home:'太歲燈、事業光明燈、文昌光明燈、藥師燈、闔家平安燈，可月繳、季繳或年繳。',tip:'金額為示範，正式金額由道場公告，可月繳、季繳或年繳。可以到道場、郵寄、傳真或電話登記，要提供姓名、住址、生辰八字。',extra:'',slotLabel:'',slotPh:'',cert:false,verb:'點燈',on:true},
+  {id:'lamp',name:'點燈',title:'點燈祈福',home:'太歲燈、事業光明燈、文昌光明燈、藥師燈、闔家平安燈，功德金隨喜。',tip:'功德金隨喜，登記時填金額。可以到道場、郵寄、傳真或電話登記，要提供姓名、住址、生辰八字。',extra:'',slotLabel:'',slotPh:'',cert:false,verb:'點燈',on:true},
   {id:'yuan',name:'元神燈',title:'元神燈（長年燈）',home:'長年供奉的元神燈：年繳、月繳（訂一年，每月繳）、三個月一次，到期前提醒續點。',tip:'選一種繳費方式。月繳是訂一年、每個月繳一次；三個月一次到期後可以續點。燈位由道場安排。',extra:'slot',slotLabel:'燈位',slotPh:'例：12',slotMax:300,cert:false,verb:'點燈',on:true},
   {id:'dharma',name:'法會',title:'法會祈福',home:'週年祈安消災大法會：牌位、蓮位、超渡、普渡桌。供養金隨喜，普渡桌一桌 2,000 元。',tip:'法會日期以道場公告為準。可到道場、郵寄、傳真或電話登記；法會前可列印名單、簽到表與薦牌。',extra:'attend',slotLabel:'',slotPh:'',cert:false,verb:'登記',on:true},
   {id:'event',name:'活動',title:'講座與活動',home:'道場辦理的講座與活動（內容請道場提供）。',tip:'報名後依道場通知繳費；名額滿了可以排候補。',extra:'attend',slotLabel:'',slotPh:'',cert:false,verb:'報名',on:true},
@@ -684,7 +684,7 @@ function vAbout(){
  <p class="meta">成立時間、住持與法師、開放時間、交通與參拜規矩，目前沒有查到可靠來源，先空白，請道場提供後填入。</p></div>
  <figure><img src="${IMG.hall}" alt="和美道場大殿正面"><figcaption>和美道場大殿</figcaption></figure></section>
  <section class="sec split"><div><h2>唯心聖教</h2><p>唯心聖教由混元禪師在 1984 年於台中創立，以易經風水學為核心。教團在台灣設有約四十處分寺道場；總本山為南投縣國姓鄉的禪機山仙佛寺（這一點目前只有 Google 摘要與維基百科可佐證，請道場確認）。</p></div>
- <div class="panel"><h2>聯絡資料</h2><div><b>${ic('location-dot')}地址</b>　${esc(S.info.addr)}<br><b>${ic('phone')}電話</b>　${esc(S.info.tel)}<br><b>${ic('clock')}開放時間</b>　${tbd(S.info.hours)}</div></div></section>
+ <div class="panel"><h2>聯絡資料</h2><div><b>${ic('location-dot')}地址</b>　${esc(S.info.addr)}<br><b>${ic('phone')}電話</b>　${esc(S.info.tel)}<br>${S.info.fax?`<b>${ic('phone')}傳真</b>　${esc(S.info.fax)}<br>`:''}<b>${ic('clock')}開放時間</b>　${tbd(S.info.hours)}</div></div></section>
  <section class="sec"><h2>常辦活動</h2><div class="gods">
   <div class="card"><span class="tag" style="align-self:start">法會</span><h3>週年祈安消災法會</h3><p class="meta">2024 年公告的日期是國曆 1 月 12 日至 14 日（農曆臘月初十至十一），每年日期以道場最新公告為準。</p></div>
   <div class="card"><span class="tag" style="align-self:start">點燈</span><h3>點燈祈福</h3><p class="meta">太歲燈、事業光明燈、文昌光明燈、藥師燈、闔家平安燈，功德金隨喜。農曆正月初九誦經開燈，十二月廿四日（子時）圓燈（依丁未年啟事，每年以道場公告為準）。</p></div>
@@ -1166,7 +1166,7 @@ function vSite(){
  const f=S.info,nl=S.news.slice().sort((a,b)=>a.date<b.date?1:-1);
  const fld=(k,l)=>`<label>${l}<input id="si-${k}" value="${esc(f[k])}" maxlength="60"></label>`;
  return `<h1>官網內容</h1><p style="color:var(--mute)">這裡改的字，存了就出現在官網首頁與頁尾，不用改程式。</p>
- <section class="panel"><h2>基本資料</h2><div class="row">${fld('hours','開放時間')}${fld('hoursNote','開放時間補充')}</div><div class="row">${fld('addr','地址')}${fld('tel','電話')}</div><div class="row">${fld('telNote','櫃檯時間')}${fld('traffic','交通')}</div><div class="row">${fld('rcptTitle','收據抬頭')}</div>
+ <section class="panel"><h2>基本資料</h2><div class="row">${fld('hours','開放時間')}${fld('hoursNote','開放時間補充')}</div><div class="row">${fld('addr','地址')}${fld('tel','電話')}${fld('fax','傳真')}</div><div class="row">${fld('telNote','櫃檯時間')}${fld('traffic','交通')}</div><div class="row">${fld('rcptTitle','收據抬頭')}</div>
  <div class="row" style="margin-top:8px"><button class="pri" data-act="info-save">存基本資料</button><span class="meta">道場名稱、簡介這類大改的內容，正式版會做成內容管理。</span></div></section>
  <section class="panel" style="margin-top:16px"><h2>太歲對照（安太歲標示用）</h2><p class="meta">道場啟事每年公布一次，換年時在這裡改。登記太歲燈時，依生肖自動標示。</p><div class="row"><label>年份（例：丁未年）<input id="ts-y" value="${esc(S.taisui.y)}"></label><label>坐太歲，屬<input id="ts-s" value="${esc(S.taisui.sit)}" maxlength="1"></label><label>正沖，屬<input id="ts-c" value="${esc(S.taisui.clash)}" maxlength="1"></label></div><button class="pri" data-act="ts-save">存太歲對照</button></section>
  <section class="panel" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">最新消息</h2><button class="pri" data-act="news-new">新增消息</button></div>
@@ -1477,7 +1477,7 @@ function adminAct(a,b){
  if(a==='print-tags'){const k=b.dataset.k;if(!kindLines(k,true).length){toast('還沒有「已繳費」的登記可以印名牌');return true}printDlg(tagsHtml(k),'只印已繳費的人。牌位、疏文格式每間道場不同，這裡是示範版面，正式版依道場範本做。');return true}
  if(a==='cancel-line'){cancelDlg(S.orders.find(x=>x.id===b.dataset.o),+b.dataset.i);return true}
  if(a==='ts-save'){S.taisui={y:$('ts-y').value.trim(),sit:$('ts-s').value.trim(),clash:$('ts-c').value.trim()};audit('修改太歲對照',S.taisui.y);render();toast('已存');return true}
- if(a==='info-save'){const v=k=>$('si-'+k).value.trim(),f={hours:v('hours'),hoursNote:v('hoursNote'),addr:v('addr'),tel:v('tel'),telNote:v('telNote'),traffic:v('traffic'),rcptTitle:v('rcptTitle')||S.info.rcptTitle};
+ if(a==='info-save'){const v=k=>$('si-'+k).value.trim(),f={hours:v('hours'),hoursNote:v('hoursNote'),addr:v('addr'),tel:v('tel'),fax:v('fax'),telNote:v('telNote'),traffic:v('traffic'),rcptTitle:v('rcptTitle')||S.info.rcptTitle};
   if(!f.addr||!f.tel){toast('地址、電話不能空白');return true}Object.assign(S.info,f);audit('修改官網基本資料','');render();toast('已存，官網首頁與頁尾已更新');return true}
  if(a==='news-new'){newsDlg(null);return true}if(a==='news-edit'){newsDlg(id);return true}
  if(a==='fest-new'){festDlg(null);return true}if(a==='fest-edit'){festDlg(id);return true}
