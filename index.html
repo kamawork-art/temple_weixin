@@ -382,6 +382,22 @@ body.posmode dialog label,body.posmode dialog .lb legend{font-size:18px}
 body.posmode dialog input,body.posmode dialog select,body.posmode dialog textarea,body.posmode .pin{font-size:22px;min-height:56px}
 body.posmode dialog input[type=checkbox]{min-height:0}
 h3{font-size:18px}
+/* v14.31 元神燈燈位表：照名冊的格式（直長格、姓名直排、日期在下、藍紅字、同戶粗紅框、欄號） */
+.ysheet{overflow:auto;margin-top:8px;border:1px solid var(--line);background:#fff;max-height:78vh}
+.yg{display:grid;grid-template-columns:repeat(var(--c),minmax(54px,1fr));min-width:calc(var(--c)*54px)}
+.yh{font-style:normal;text-align:center;font-size:14px;color:#222;padding:4px 0;border-bottom:1px solid #d7d7d7;border-right:1px solid #ececec;background:#fff;position:sticky;top:0;z-index:2}
+.yb{border-right:1px solid #ececec;border-bottom:1px solid #ececec}
+.yc{display:flex;flex-direction:column;align-items:center;min-height:156px;padding:8px 2px 6px;border:0;border-right:1px solid #ececec;border-bottom:1px solid #ececec;border-radius:0;background:#fff;color:#111;cursor:pointer;gap:6px;position:relative}
+.yc:hover{background:#fbf7ea}
+.yc-empty{cursor:pointer;min-height:44px}
+.yn{writing-mode:vertical-rl;text-orientation:upright;font-size:16px;line-height:1.2;letter-spacing:.04em;height:96px;font-weight:500;flex:none}
+.yd{font-size:14px;line-height:1.2;color:#d01f1f;flex:none}
+.yt{font-size:14px;line-height:1.25;color:#1a3cff;text-align:center;min-height:0}
+.yc-m .yd,.yc-q .yd{color:#1a3cff}
+.yc-open:after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:#d01f1f}
+.yg-in{border-top:2px solid #d01f1f;border-bottom:2px solid #d01f1f}
+.yg-in.yg-l{border-left:2px solid #d01f1f}
+.yg-in.yg-r{border-right:2px solid #d01f1f}
 </style>
 <main class="wrap" id="app"></main>
 <dialog id="dlg"><div id="dlg-body"></div></dialog>
@@ -1437,13 +1453,24 @@ function yTabs(k){
 const bestBySeat=k=>{const best={};linesOf(k).filter(x=>!x.o.cancelled&&x.l.st==='active'&&x.l.seat).forEach(x=>{const c=best[x.l.seat];if(!c||(x.l.end||'9')>(c.l.end||'9'))best[x.l.seat]=x});return best};
 const mdOf=iso=>iso?(+iso.slice(5,7))+'/'+(+iso.slice(8,10)):'';
 function yGrid(k){
- const K=kd(k),N=K.slotMax||300,C=K.slotCols||27,best=bestBySeat(k),lab={ok:'',soon:'將到期',exp:'已到期',arr:'欠繳',new:'未繳',done:''};
- let h='';for(let n=1;n<=N;n++){const x=best[String(n)];
-  if(!x){h+=`<button class="lm lm-empty" data-act="cell" data-k="${k}" data-seat="${n}"><b>${n}</b></button>`;continue}
-  const t=termSt(x.o,x.l),c=lastCase(x.l),open=t&&['soon','exp','arr'].includes(t.k)&&!c;
-  h+=`<button class="lm lm-${t?t.k:'ok'}" data-act="cell" data-k="${k}" data-seat="${n}" title="${esc(x.l.ben)}"><b>${n}${open?' <span style="color:#b00">●</span>':c?' ✓':''}</b><span>${esc(x.l.ben)}</span><small>${mdOf(x.l.end)} ${lab[t?t.k:'ok']}</small></button>`}
+ const K=kd(k),N=K.slotMax||300,C=K.slotCols||27,best=bestBySeat(k),R=Math.ceil(N/C);
+ const catOf=l=>{const it=item(l.itemId);return it.months===3?'q':it.times>1?'m':'y'};
+ const CATN={y:'',m:'月繳',q:'一次三個月'};
+ const devAt=n=>{const x=n>=1&&n<=N?best[String(n)]:null;return x?x.o.devId:null};
+ const same=(n,m,r)=>{const d=devAt(n);return d&&m>=1&&m<=C&&Math.floor((m-1+r*C)/C)===r&&devAt(m+r*C)===d};
+ let h='<i class="yh"></i>'.repeat(0);for(let c=1;c<=C;c++)h+=`<i class="yh">${c}</i>`;
+ for(let r=0;r<R;r++)for(let c=1;c<=C;c++){const n=r*C+c;if(n>N){h+='<i class="yb"></i>';continue}
+  const x=best[String(n)];
+  if(!x){h+=`<button class="yc yc-empty" data-act="cell" data-k="${k}" data-seat="${n}" title="${esc(K.slotLabel||'位置')} ${n}（空位）" aria-label="${esc(K.slotLabel||'位置')} ${n} 空位"></button>`;continue}
+  const t=termSt(x.o,x.l),c0=lastCase(x.l),open=t&&['soon','exp','arr'].includes(t.k)&&!c0,cat=catOf(x.l);
+  const g=x.o.devId,gl=!same(n,c-1,r),gr=!same(n,c+1,r),hh=(c>1&&same(n,c-1,r))||(c<C&&same(n,c+1,r));
+  const notes=[];if(CATN[cat])notes.push(CATN[cat]);
+  if(cat==='m'){const pt=paidTimes(x.o,x.l);if(pt)notes.push('第'+pt+'期')}
+  if(t&&t.k==='exp')notes.push('到期');if(t&&t.k==='soon')notes.push('將到期');if(t&&t.k==='arr')notes.push('沒繳錢');if(t&&t.k==='new')notes.push('未繳');
+  if(c0&&c0.status==='說會續點')notes.push('繼續點');if(c0&&c0.status==='已匯款待確認')notes.push('匯款');
+  h+=`<button class="yc yc-${cat}${hh?' yg-in':''}${hh&&gl?' yg-l':''}${hh&&gr?' yg-r':''}${open?' yc-open':''}" data-act="cell" data-k="${k}" data-seat="${n}" title="${esc(K.slotLabel||'位置')} ${n}　${esc(x.l.ben)}" aria-label="${esc(K.slotLabel||'位置')} ${n}，${esc(x.l.ben)}，${mdOf(x.l.end)}${notes.length?'，'+esc(notes.join(' ')):''}"><span class="yn">${esc(x.l.ben)}</span><span class="yd">${mdOf(x.l.end)}</span><span class="yt">${notes.map(esc).join('<br>')}</span></button>`}
  const extra=Object.keys(best).filter(v=>!(+v>=1&&+v<=N&&String(+v)===v));
- return `<p class="meta">每一格＝一個${esc(K.slotLabel||'位置')}：編號、姓名、到期日（國曆）。點格子看聯絡電話、記處理狀況。顏色：綠＝使用中、黃＝快到期、紅＝已到期或欠繳、灰＝尚未繳費、白＝空位。紅點＝到期或欠繳、還沒聯絡過；✓＝已有處理紀錄。</p><div class="gridw"><div class="gg" style="--c:${C}">${h}</div></div>${extra.length?`<p class="meta">另外有不在 1～${N} 範圍的${esc(K.slotLabel||'位置')}：${extra.map(esc).join('、')}</p>`:''}`;
+ return `<p class="meta">照名冊的樣子：一格一個${esc(K.slotLabel||'位置')}，姓名直排、下面是到期日（國曆，月／日）。紅字＝年繳，藍字＝月繳或三個月；粗紅框圈起來的是同一戶；格子下方小字是狀況（月繳第幾期、到期、沒繳錢、匯款、繼續點）。上面的數字是欄號，點格子看聯絡電話、記處理狀況，空格是空位。</p><div class="ysheet"><div class="yg" style="--c:${C}">${h}</div></div>${extra.length?`<p class="meta">另外有不在 1～${N} 範圍的${esc(K.slotLabel||'位置')}：${extra.map(esc).join('、')}</p>`:''}`;
 }
 function yNotice(k){
  const nd=S.noticeDays||30,only=S.nopen!==false,sl=kd(k).slotLabel||'位置';
