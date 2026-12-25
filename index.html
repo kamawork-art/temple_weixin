@@ -362,7 +362,7 @@ body.dv p,body.dv .meta,body.dv li{line-height:1.8}
 {
 const S0={
  v:14,mode:'devotee',hh:null,view:'home',loggedIn:true,meId:'D-0001',adminTab:'dharma',filter:'all',selOrder:null,big:false,
- seq:{O:7,R:4,L:5,D:6,F:1,S:1,N:5,E:6,A:1},
+ seq:{O:7,R:4,L:5,D:6,F:1,S:1,N:5,E:6,A:1,TS:2},
  news:[
   {id:'N1',date:'2026-12-15',text:'丁未年點燈開始受理：太歲燈、事業光明燈、文昌光明燈、藥師燈、闔家平安燈，功德金隨喜（依道場啟事）',on:true},
   {id:'N2',date:'2026-12-15',text:'週年祈安消災大法會開放登記，日期請以道場公告為準',on:true}
@@ -431,7 +431,7 @@ const S0={
   {id:'linepay',name:'LINE Pay',type:'ref',refLabel:'交易序號末 4 碼',refLen:4,hint:'看收款手機的入帳通知',on:false},
   {id:'card',name:'刷卡',type:'ref',refLabel:'簽單末 4 碼',refLen:4,hint:'刷卡機印出簽單後再輸入',on:false}
  ],
- cart:[],taisui:{y:'丁未年',sit:'羊',clash:'牛'},books:[],log:[]
+ cart:[],tsList:[{id:'TS1',y:'丁未年',sit:'羊',clash:'牛'}],tsCur:'TS1',books:[],log:[]
 };
 let S;
 const T={name:'唯心聖教和美道場',god:''};
@@ -505,7 +505,8 @@ const srcName=o=>o.source==='信眾線上'?'線上':o.source==='道場代登記'
 const roc=iso=>{const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?`民國${+m[1]-1911}/${m[2]}/${m[3]}`:''};
 const zod=b=>{const m=String(b||'').match(/([子丑寅卯辰巳午未申酉戌亥])年/);return m?'鼠牛虎兔龍蛇馬羊猴雞狗豬'['子丑寅卯辰巳午未申酉戌亥'.indexOf(m[1])]:''};
 const ageOf=iso=>{const m=String(iso||'').match(/^(\d{4})/);return m?new Date().getFullYear()-+m[1]:''};
-const tsTag=(l,it)=>{if(!it||!/太歲/.test(it.name)||!l.birth)return'';const z=zod(l.birth),t=S.taisui;return z&&z===t.sit?`・${t.y}屬${z}坐太歲`:z&&z===t.clash?`・${t.y}屬${z}正沖`:''};
+const ZO='鼠牛虎兔龍蛇馬羊猴雞狗豬',tsNow=()=>S.tsList.find(x=>x.id===S.tsCur)||S.tsList[0]||{y:'',sit:'',clash:''};
+const tsTag=(l,it)=>{if(!it||!/太歲/.test(it.name)||!l.birth)return'';const z=zod(l.birth),t=tsNow();return z&&z===t.sit?`・${t.y}屬${z}坐太歲`:z&&z===t.clash?`・${t.y}屬${z}正沖`:''};
 (function seedYuan(){
  const td=today(),mk=(devId,ben,item,seat,start,paidN,src)=>{const it=S0.items.find(x=>x.id===item),oid='O-2027-'+pad(S0.seq.O++);
   S0.orders.push({id:oid,devId,source:src||'道場代登記',created:start,cancelled:false,fulfilled:false,lines:[{itemId:item,ben,birth:'',qty:1,price:it.price*it.times,free:false,cat:'',st:'active',seat,table:'',start,end:addM(start,it.months),unit:it.price,times:it.times}]});
@@ -1168,7 +1169,8 @@ function vSite(){
  return `<h1>官網內容</h1><p style="color:var(--mute)">這裡改的字，存了就出現在官網首頁與頁尾，不用改程式。</p>
  <section class="panel"><h2>基本資料</h2><div class="row">${fld('hours','開放時間')}${fld('hoursNote','開放時間補充')}</div><div class="row">${fld('addr','地址')}${fld('tel','電話')}${fld('fax','傳真')}</div><div class="row">${fld('telNote','櫃檯時間')}${fld('traffic','交通')}</div><div class="row">${fld('rcptTitle','收據抬頭')}</div>
  <div class="row" style="margin-top:8px"><button class="pri" data-act="info-save">存基本資料</button><span class="meta">道場名稱、簡介這類大改的內容，正式版會做成內容管理。</span></div></section>
- <section class="panel" style="margin-top:16px"><h2>太歲對照（安太歲標示用）</h2><p class="meta">道場啟事每年公布一次，換年時在這裡改。登記太歲燈時，依生肖自動標示。</p><div class="row"><label>年份（例：丁未年）<input id="ts-y" value="${esc(S.taisui.y)}"></label><label>坐太歲，屬<input id="ts-s" value="${esc(S.taisui.sit)}" maxlength="1"></label><label>正沖，屬<input id="ts-c" value="${esc(S.taisui.clash)}" maxlength="1"></label></div><button class="pri" data-act="ts-save">存太歲對照</button></section>
+ <section class="panel" style="margin-top:16px"><div class="row" style="justify-content:space-between;align-items:center"><h2>太歲對照（安太歲標示用）</h2><button class="pri" data-act="ts-new">新增年度</button></div><p class="meta">道場啟事每年公布一次，換年時新增一個年度、按「設為使用中」。登記太歲燈時，依生肖自動標示「坐太歲」或「正沖」。</p>
+ <div class="scroll"><table><tr><th>年度</th><th>坐太歲（屬）</th><th>正沖（屬）</th><th>狀態</th><th></th></tr>${S.tsList.map(t=>`<tr><td>${esc(t.y)}</td><td>${esc(t.sit)}</td><td>${esc(t.clash)}</td><td>${t.id===tsNow().id?'<span class="tag">使用中</span>':`<button class="sm" data-act="ts-use" data-id="${t.id}">設為使用中</button>`}</td><td><button class="sm" data-act="ts-edit" data-id="${t.id}">修改</button></td></tr>`).join('')}</table></div></section>
  <section class="panel" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">最新消息</h2><button class="pri" data-act="news-new">新增消息</button></div>
  <div class="scroll"><table class="stack"><thead><tr><th>日期</th><th>內容</th><th>官網</th><th></th></tr></thead><tbody>${nl.map(n=>`<tr><td>${n.date}</td><td>${esc(n.text)}</td><td>${n.on?'顯示中':'<span class="meta">已隱藏</span>'}</td><td><button class="sm" data-act="news-edit" data-id="${n.id}">修改</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">還沒有消息。</td></tr>'}</tbody></table></div></section>
  <section class="panel" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">年度祭典（農曆）</h2><button class="pri" data-act="fest-new">新增祭典</button></div>
@@ -1177,6 +1179,17 @@ function vSite(){
 function vAudit(){
  return `<h1>操作紀錄</h1><p style="color:var(--mute)">誰、什麼時候、做了什麼。收款、退款、更正、收據作廢、關帳、交班、匯入、官網修改都會記；只能看，不能改。保留最近 300 筆（內容不記電話、地址等個資）。</p>
  <div class="scroll"><table class="stack"><thead><tr><th>時間</th><th>人員</th><th>動作</th><th>內容</th></tr></thead><tbody>${S.audit.map(a=>`<tr><td>${a.at}</td><td>${esc(a.by)}</td><td>${esc(a.act)}</td><td>${esc(a.detail)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">還沒有紀錄。</td></tr>'}</tbody></table></div>`;
+}
+function tsDlg(id){
+ const n=id?S.tsList.find(x=>x.id===id):{y:'',sit:'',clash:''};
+ const sel=(k,v)=>`<select id="f-${k}"><option value="">請選</option>${[...ZO].map(z=>`<option ${z===v?'selected':''}>${z}</option>`).join('')}</select>`;
+ openDlg(`<h2>${id?'修改太歲年度':'新增太歲年度'}</h2><label>年度（例：戊申年）<input id="f-y" value="${esc(n.y)}" maxlength="8"></label><div class="row"><label>坐太歲，屬${sel('s',n.sit)}</label><label>正沖，屬${sel('c',n.clash)}</label></div><p class="meta">選了坐太歲，正沖會自動帶出對面的生肖，啟事不同時可再改。</p>${id&&S.tsList.length>1&&id!==S.tsCur?`<button class="sm" data-del="ts:${id}" style="color:var(--red);margin-top:8px">刪除這個年度</button>`:''}<p id="f-err" style="color:var(--red)"></p>`,()=>{
+  const y=$('f-y').value.trim(),sit=$('f-s').value,c=$('f-c').value;
+  if(!y){$('f-err').textContent='請填年度';return false}if(!sit||!c){$('f-err').textContent='坐太歲和正沖都要選';return false}
+  if(S.tsList.some(x=>x!==n&&x.y===y)){$('f-err').textContent='這個年度已經有了';return false}
+  if(id)Object.assign(n,{y,sit,clash:c});else{const r={id:nid('TS'),y,sit,clash:c};S.tsList.push(r);}
+  audit(id?'修改太歲年度':'新增太歲年度',y);render();toast('已存')});
+ const sS=$('f-s');if(sS)sS.addEventListener('change',()=>{if(sS.value)$('f-c').value=ZO[(ZO.indexOf(sS.value)+6)%12]});
 }
 function newsDlg(id){
  const n=id?S.news.find(x=>x.id===id):{date:today(),text:'',on:true};
@@ -1476,7 +1489,8 @@ function adminAct(a,b){
  if(a==='print-list'){printDlg(listHtml(b.dataset.k),kd(b.dataset.k).extra==='attend'?'簽到欄留白，現場親簽。':'顯示已繳費、未繳費與候補。');return true}
  if(a==='print-tags'){const k=b.dataset.k;if(!kindLines(k,true).length){toast('還沒有「已繳費」的登記可以印名牌');return true}printDlg(tagsHtml(k),'只印已繳費的人。牌位、疏文格式每間道場不同，這裡是示範版面，正式版依道場範本做。');return true}
  if(a==='cancel-line'){cancelDlg(S.orders.find(x=>x.id===b.dataset.o),+b.dataset.i);return true}
- if(a==='ts-save'){S.taisui={y:$('ts-y').value.trim(),sit:$('ts-s').value.trim(),clash:$('ts-c').value.trim()};audit('修改太歲對照',S.taisui.y);render();toast('已存');return true}
+ if(a==='ts-new'){tsDlg(null);return true}if(a==='ts-edit'){tsDlg(id);return true}
+ if(a==='ts-use'){S.tsCur=id;audit('切換太歲年度',tsNow().y);render();toast('已切換，登記太歲燈會依這一年標示');return true}
  if(a==='info-save'){const v=k=>$('si-'+k).value.trim(),f={hours:v('hours'),hoursNote:v('hoursNote'),addr:v('addr'),tel:v('tel'),fax:v('fax'),telNote:v('telNote'),traffic:v('traffic'),rcptTitle:v('rcptTitle')||S.info.rcptTitle};
   if(!f.addr||!f.tel){toast('地址、電話不能空白');return true}Object.assign(S.info,f);audit('修改官網基本資料','');render();toast('已存，官網首頁與頁尾已更新');return true}
  if(a==='news-new'){newsDlg(null);return true}if(a==='news-edit'){newsDlg(id);return true}
@@ -1490,7 +1504,7 @@ dlg.addEventListener('click',e=>{
  const rp=e.target.closest('[data-rp]');if(rp){const en=S.ledger.find(x=>x.id===rp.dataset.rp),cur=rcptCur(en.receipt),n=S.reprints[cur.no]||0;printHtml(rcptBody(en,n));S.reprints[cur.no]=n+1;audit(n?'補印收據':'列印收據',cur.no);dlg._cancel=null;dlg.close();rcptDlg(rp.dataset.rp);save();return}
  const rv=e.target.closest('[data-rv]');if(rv){const i=rv.dataset.rv;dlg._cancel=null;dlg.close();rcptVoidDlg(i);return}
  const dl=e.target.closest('[data-del]');if(dl){if(!dl.dataset.sure){dl.dataset.sure='1';dl.textContent='再按一次，確定刪除';return}
-  const [t,i]=dl.dataset.del.split(':');if(t==='news'){const n=S.news.find(x=>x.id===i);S.news=S.news.filter(x=>x!==n);audit('刪除最新消息',n.text.slice(0,20))}else{const f=S.fests.find(x=>x.id===i);S.fests=S.fests.filter(x=>x!==f);audit('刪除祭典',f.date+' '+f.name)}
+  const [t,i]=dl.dataset.del.split(':');if(t==='ts'){const x=S.tsList.find(q=>q.id===i);if(x&&i!==S.tsCur){S.tsList=S.tsList.filter(q=>q!==x);audit('刪除太歲年度',x.y)}}else if(t==='news'){const n=S.news.find(x=>x.id===i);S.news=S.news.filter(x=>x!==n);audit('刪除最新消息',n.text.slice(0,20))}else{const f=S.fests.find(x=>x.id===i);S.fests=S.fests.filter(x=>x!==f);audit('刪除祭典',f.date+' '+f.name)}
   dlg._cancel=null;dlg.close();render();toast('已刪除')}
 });
 dlg.addEventListener('input',e=>{if(e.target.id==='f-imp'){dlg._imp=null;const pv=$('imp-pv');if(pv)pv.innerHTML='';const okb=dlg.querySelector('[data-dlg=ok]');if(okb)okb.textContent='先看預覽'}});
@@ -1639,7 +1653,7 @@ $('acct-btn').addEventListener('click',()=>{$('menu').hidden=!$('menu').hidden})
 $('big-btn').addEventListener('click',()=>{S.big=!S.big;render()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('menu').hidden=true;const w=e.target.closest?.('#walk');if(w&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();w.scrollBy({left:(e.key==='ArrowRight'?1:-1)*(w.firstElementChild.getBoundingClientRect().width+16),behavior:'smooth'})}});
 
-function start(d){S=d&&d.v===S0.v?d:JSON.parse(JSON.stringify(S0));S.pos={...P0(),...(S.pos||{})};if(!['find','svc','info','pay','done'].includes(S.pos.step))S.pos=P0();S.posTab=S.posTab||'pay';render()}
+function start(d){S=d&&d.v===S0.v?d:JSON.parse(JSON.stringify(S0));if(!S.tsList){S.tsList=[{id:'TS1',...(S.taisui||{y:'丁未年',sit:'羊',clash:'牛'})}];S.tsCur='TS1';S.seq.TS=2;delete S.taisui}S.pos={...P0(),...(S.pos||{})};if(!['find','svc','info','pay','done'].includes(S.pos.step))S.pos=P0();S.posTab=S.posTab||'pay';render()}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 
