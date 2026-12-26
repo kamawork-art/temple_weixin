@@ -1,0 +1,29 @@
+{
+  "name": "和美道場",
+  "note": "照原型 v14.35 信眾前台的實際色碼。先存成檔案；正式版接上 appearance 後用這份建立自定義模板並套用。",
+  "tokens": {
+    "primary": "#3b3a22",
+    "accent": "#8a6d2b",
+    "bg": "#f8f4ee",
+    "surface": "#f8f4ee",
+    "ink": "#2b2a22",
+    "topbar": "#f8f4ee",
+    "radius": "none",
+    "font": "system",
+    "shadow": "none",
+    "pattern": "none",
+    "illustrations": false,
+    "mode": "custom",
+    "tone": "off",
+    "ownColors": true,
+    "form": "thin",
+    "line": "thin",
+    "lineColor": "soft",
+    "depth": "none",
+    "gloss": "flat",
+    "double": false,
+    "btnFx": "auto",
+    "btnColor": "primary",
+    "btnSemantic": false
+  }
+}
